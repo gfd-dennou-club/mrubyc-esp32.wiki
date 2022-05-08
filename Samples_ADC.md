@@ -29,3 +29,11 @@ mrblib/loops/master.rb に以下のように書く.
 * 13 行目: 出力
 
 コンパイルと実行を行う.
+
+コンパイルと実行を行う.
+
+   $ make spiffs
+
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+
+   $ screen /dev/ttyUSB0 115200
