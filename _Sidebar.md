@@ -3,6 +3,7 @@
   + [[環境構築|Users_環境構築]]
 + クラス定義
   + [[mruby/c IO 各クラス|Class_定義]]
+  + [[GPIO|Class_GPIO]]
 + サンプルプログラム
   + GPIO
   + PWM
