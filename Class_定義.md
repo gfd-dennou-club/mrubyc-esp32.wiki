@@ -13,9 +13,9 @@ https://www.s-itoc.jp/activity/research/mrubyc/mrubyc_docs/library
 + [PIN](#PIN)
 + [PWM](#PWM)
 + [ADC](#ADC)
-+ [UART](#UART)
-+ [I2C](#I2C)
-+ [SPI](#SPI)
++ [シリアル通信 UART](#シリアル通信 UART)
++ [シリアル通信 I2C](#シリアル通信 I2C)
++ [シリアル通信 SPI](#シリアル通信 SPI)
 
 <!------------------------------------------------------------------------->
 # GPIO
@@ -151,7 +151,7 @@ example
 
 例 
 ```
-pwm1 = PWM( 15 )     # create PWM object from a GPIO 15
+pwm1 = PWM.new( 15 )     # create PWM object from a GPIO 15
 ```
 
 ## 周波数を指定する方法
