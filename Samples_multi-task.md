@@ -72,8 +72,12 @@ mrblib/ 以下に master.rb と slave.rb の 2 つのファイルを作成し，
 
 コンパイルと実行を行う. コマンドが multi-task になっていることに注意．
 
-   $ make multi-task
+```
+$ make multi-task
+```
 
 モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
 
-   $ screen /dev/ttyUSB0 115200
+```
+$ screen /dev/ttyUSB0 115200
+```
