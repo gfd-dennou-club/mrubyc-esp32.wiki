@@ -28,7 +28,11 @@ mrblib/master.rb に以下のように書く. これは 1 番目の LED (GPIO 13
 
 コンパイルと実行を行う.
 
-   $ make spiffs monitor
+   $ make spiffs
+
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+
+   $ screen /dev/ttyUSB0 115200
 
 == L チカ (2)
 
@@ -53,6 +57,10 @@ PIN クラスを用いて同様のプログラムを作成できる．
 
    $ make spiffs monitor
 
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+
+   $ screen /dev/ttyUSB0 115200
+
 == L チカとスイッチ
 
 スイッチと LED を連動させたプログラムを書く.
@@ -76,7 +84,10 @@ mrblib/master.rb に以下のように書く.
 * 2 行目: スイッチの接続されているピン (GPIO 34) を入力に設定. プルアップする.
 * 4~13 行目: while 文でスイッチがオン (値が1) の時に led を on にしている.
 
-
 コンパイルと実行を行う.
 
-   $ make spiffs monitor
+   $ make spiffs
+
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+
+   $ screen /dev/ttyUSB0 115200
