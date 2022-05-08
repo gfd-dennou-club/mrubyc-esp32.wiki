@@ -12,3 +12,11 @@ mrblib/master.rb を以下のように編集する．HTTPClient の引数に適�
 7  HTTPClient.invoke()                           # URLにアクセス
 8  HTTPClient.cleanup()                          # clean up
 ```
+
+コンパイルと実行を行う.
+
+   $ make spiffs
+
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+
+   $ screen /dev/ttyUSB0 115200
