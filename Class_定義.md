@@ -4,29 +4,41 @@ https://www.s-itoc.jp/activity/research/mrubyc/mrubyc_docs/library
 
 本リポジトリで定義しているクラスは，mruby/c 開発者が公開している [[mruby/c IO API 仕様提案書|https://github.com/mrubyc/dev/blob/master/mrubyc_io_api.md]] (https://github.com/mrubyc/dev/blob/master/mrubyc_io_api.md) に準拠しています．
 
+また，一部のクラスには，micropython 準拠のメソッドを定義している．
+
 # GPIO
 
 汎用デジタル入出力  
-基本は1bitずつですが、機器によっては数ビットまとめて入出力ができる場合もあるでしょう。
 
 ## コンストラクタ
-### GPIO.new( machine dependent parameters )
+### GPIO.new( pin, mode, pull_mode )
 
-例 (mruby/c devkit 02)
++ pin : GPIO PIN number
++ mode : GPIO::IN or GPIO::OUT
++ pull_mode : use GPIO::PULL_UP if necessary
+
+例 
 ```
-gpio1 = GPIO.new( 1 )	# param: grove pin number.
+led1 = GPIO.new( 13, GPIO::OUT ) # create output pin on GPIO13
+sw1  = GPIO.new( 34, GPIO::IN, GPIO::PULL_UP )  # create output pin on GPIO34 (enable internal pull-up resistor)
 ```
+
+（注意）基本的にコンストラクタの引数で入出力の設定も併せて行い，実行途中は変更しないことにしている．
 
 
 ## 入出力方向設定
-### setmode( machine dependent parameters )
+### setmode( mode, pull_mode )
 
-例 (mruby/c devkit 02)
++ mode : GPIO::IN or GPIO::OUT
++ pull_mode : use GPIO::PULL_UP if necessary
+
+例 
 ```
-gpio1.setmode( GPIO::IN )	# GPIO::IN or GPIO::OUT
+led1.setmode( GPIO::OUT ) # create output pin on GPIO13
+sw1.setmode( GPIO::IN, GPIO::PULL_UP )  # create output pin on GPIO34 (enable internal pull-up resistor)
 ```
 
-（参考）機器によってはコンストラクタの引数で入出力の設定も併せて行い、実行途中では変更できないという方法が良いでしょう。
+（注意）基本的にコンストラクタの引数で入出力の設定も併せて行い，実行途中は変更しないことにしている．そのため，setmode は定義されているが，ユーザが使うことはない．
 
 
 ## 出力
@@ -45,7 +57,9 @@ gpio1.write( 1 )
 val = gpio1.read()			# val = 0 or 1
 ```
 
+# PIN
 
+汎用デジタル入出力．役割やメソッドは GPIO と同じ．
 
 # ADC
 
