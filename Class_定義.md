@@ -9,14 +9,14 @@ https://www.s-itoc.jp/activity/research/mrubyc/mrubyc_docs/library
 <!------------------------------------------------------------------------->
 # 目次
 
-+ [GPIO|Class_GPIO]
-+ [PIN|Class_PIN]
-+ [PWM|Class_PWM]
-+ [ADC|Class_ADC]
++ [[GPIO|Class_GPIO]]
++ [[PIN|Class_PIN]]
++ [[PWM|Class_PWM]]
++ [[ADC|Class_ADC]]
 + シリアル通信
-  + [UART|Class_UART]
-  + [I2C|Class_I2C]
-  + [SPI|Class_SPI]
+  + [[UART|Class_UART]]
+  + [[I2C|Class_I2C]]
+  + [[SPI|Class_SPI]]
 + Wi-FI
 
 
