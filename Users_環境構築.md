@@ -1,6 +1,6 @@
 # はじめに
 
-本ドキュメントは OS として Linux (Debian) や Raspberry を用いることを想定しています．
+本ドキュメントは OS として Linux (Debian) や Raspberry Pi を用いることを想定しています．
 
 ## Debian パッケージのインストール
 
