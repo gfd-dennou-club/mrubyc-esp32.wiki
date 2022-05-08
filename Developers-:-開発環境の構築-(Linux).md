@@ -123,7 +123,7 @@ $ cat mrblib/master.rb
 make spiffs で書き込み，make monitor でモニタ出力，を行うことができる．
 モニタ出力を止めるときは Ctrl-] を打鍵する．
 ```shell
-$ make spiffs 
+$ make spiffs monitor
 ```
 なお，Flashの領域は partition.csv で管理されており、ESP32 の SPIFFS で設定できる最小サイズである 16KB(0x4000) に設定してある．
 
