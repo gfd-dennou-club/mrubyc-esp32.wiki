@@ -6,7 +6,8 @@
       2
       3 pwm0.freq(5000)
       4 pwm0.duty(512)
-
+      5 sleep 10
+      6 pwm0.deinit
 
 * 1 行目: インスタンスの作成. スピーカの接続されているピン (GPIO 15) を使う設定に.
   * クラスの定義は mrblib/models/pwm.rb
