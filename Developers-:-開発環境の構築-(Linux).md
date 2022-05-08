@@ -1,8 +1,10 @@
 # はじめに
 
-Linux (Debian) 環境における開発者向け環境構築方法を述べる．
+本ドキュメントでは Linux (Debian) 環境における開発者向け環境構築方法を述べる．
 
-# ESP-IDF 環境の構築
+# 依存するソフトウェアのインストール
+
+## ESP-IDF 環境の構築
 
 ESP32 マイコンの標準開発環境である ESP-IDF をインストールする．ESP-IDF のバージョンは 4.2 系 (2022/04/15 現在の最新は v4.2.3) にすること．
 
@@ -76,13 +78,13 @@ SPIFFS configuration:
 $ sudo cp ./mkspiffs /usr/local/bin/
 ```
 
-## 動作確認
+# 動作確認
 
 動作確認前に，ESP32 のデバイス名を調べることが必要です．
 Linux では，/dev/ttyUSB0 といった名前となるのが通例です．
 
 
-### VM のコンパイルと書き込み
+## VM のコンパイルと書き込み
 
 リポジトリをクローンする．
 
@@ -107,7 +109,7 @@ $ make menuconfig
 $ make
 $ make flash         
 ```
-### メインプログラム (master.rb) のコンパイルと書き込み
+## メインプログラム (master.rb) のコンパイルと書き込み
 
 master.rb をコンパイル・実行してみる．"Hello World" を定期的に表示するだけのプログラムとなっている．
 
@@ -127,7 +129,7 @@ $ make spiffs monitor
 ```
 なお，Flashの領域は partition.csv で管理されており、ESP32 の SPIFFS で設定できる最小サイズである 16KB(0x4000) に設定してある．
 
-### 補足
+## 補足
 
 mkspiffs を利用せず，従来のファームウェアに戻すには，make menuconfig で "USE ESP32 Firmware Flash" にチェックを入れる
 
