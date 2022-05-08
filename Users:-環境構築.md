@@ -16,9 +16,9 @@ Debian 系の場合は，ユーザを dialout グループに入れておかな�
 ## esptool.py のインストール
 
 VM の書き込みで使う epstool.py をインストール．
-
+```
 $ sudo pip install esptool 
-
+```
 ## mruby/c 環境の構築
 
 mruby は ver. 2.1.0 をインストールする．本 mrubyc-esp32 リポジトリが mruby-2.1.0 に依存しているからである．
