@@ -13,9 +13,10 @@ https://www.s-itoc.jp/activity/research/mrubyc/mrubyc_docs/library
 + [PIN](#PIN)
 + [PWM](#PWM)
 + [ADC](#ADC)
-+ [シリアル通信 UART](#シリアル通信 UART)
-+ [シリアル通信 I2C](#シリアル通信 I2C)
-+ [シリアル通信 SPI](#シリアル通信 SPI)
++ シリアル通信
+  + [UART](#UART)
+  + [I2C](#I2C)
+  + [SPI](#SPI)
 
 <!------------------------------------------------------------------------->
 # GPIO
@@ -310,36 +311,44 @@ uart1.clear_rx_buffer()
 
 <!------------------------------------------------------------------------->
 
-# シリアル通信 I2C
-I2Cシリアルインターフェースを扱います。
+# I2C
+I2C シリアルインターフェースを扱います。
 
 ## コンストラクタ
-### I2C.new( machine dependent parameters )
+### I2C.new( scl, sda, port, freq )
+
++ scl: SCL PIN
++ sda: SDA PIN
++ port: port (default 0)
++ freq: frequency (default 40000)
 
 例 (mruby/c devkit 02)
 ```
-i2c = I2C.new()
+i2c = I2C.new(22,21)
 ```
 
 ## 出力
-### write( i2c_adrs_7, data1, data2,... )
+### I2C.write( i2c_adrs_7, [data1, data2,...] )
++ i2c_adrs_7: I2C address
++ [data1, data2, ...]: data array
+​
 指定されたバイトを順次出力します。
 
 例 (mruby/c devkit 02)
 ```
-i2c.write( ADRS, 0x02, 0x16, 0x00 )
+i2c.write( i2c_ADRS_7, 0x02, 0x16, 0x00 )
 ```
 
-### write( i2c_adrs_7, "string" )
+### write( i2c_adrs_7, "string" ) (!未定義)
 指定された文字列を出力します。
 
-例 (mruby/c devkit 02)
+例
 ```
 i2c.write( ADRS, "string" )
 ```
 
 ## 入力
-### read( i2c_adrs_7, read_bytes, *params ) -> String
+### read( i2c_adrs_7, read_bytes, *params ) -> String   (未定義)
 指定されたバイト数のデータを読み込みます。指定されたバイト数のデータが到着していない場合、ブロックします。  
 paramsを指定することで、read前にparamsを出力します。すなわち、以下のシーケンスとなります。
 
@@ -353,10 +362,20 @@ paramsを指定することで、read前にparamsを出力します。すなわ�
 例 (mruby/c devkit 02)
 ```
 s = i2c.read( ADRS, 2, 0xfe )		# 0xfeレジスタから2バイト取得
+
+
+### I2C.read_integer( i2c_adrs_7, read_bytes ) -> integer
+* i2c_adrs_7: I2C address
+* read_bytes: read_bytes (integer)
+
+
+例 
+```
+s = i2c.read_integer( ADRS, 2) #指定されたバイト数のデータを読み込む.
 ```
 
 <!------------------------------------------------------------------------->
-# シリアル通信 SPI
+# SPI
 SPIシリアルインターフェースを扱います。
 
 ## コンストラクタ
