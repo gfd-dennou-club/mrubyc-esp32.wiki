@@ -17,6 +17,7 @@ https://www.s-itoc.jp/activity/research/mrubyc/mrubyc_docs/library
   + [UART](#UART)
   + [I2C](#I2C)
   + [SPI](#SPI)
++ Wi-FI
 
 <!------------------------------------------------------------------------->
 # GPIO
