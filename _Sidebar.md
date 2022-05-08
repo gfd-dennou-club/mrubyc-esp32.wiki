@@ -11,11 +11,11 @@
   + [[SPI|Class_SPI]]
   + [[Wi-Fi|Class_wifi]]
 + サンプルプログラム
-  + GPIO
-  + PWM
-  + ADC
-  + I2C
-  + UART
+  + [[GPIO|Samples_GPIO]]
+  + [[PWM|Samples_PWM]]
+  + [[ADC|Samples_ADC]]
+  + [[UART|Samples_UART]]
+  + [[I2C|Samples_I2C]]
   + その他
 
 開発者向け
