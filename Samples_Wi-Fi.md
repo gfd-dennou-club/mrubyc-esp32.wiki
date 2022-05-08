@@ -14,9 +14,11 @@ mrblib/master.rb を以下のように編集する．HTTPClient の引数に適�
 ```
 
 コンパイルと実行を行う.
-
-   $ make spiffs
+```
+$ make spiffs
+```
 
 モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
-
-   $ screen /dev/ttyUSB0 115200
+```
+$ screen /dev/ttyUSB0 115200
+```
