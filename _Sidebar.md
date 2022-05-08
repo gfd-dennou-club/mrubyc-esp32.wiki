@@ -14,6 +14,7 @@
   + [[GPIO|Samples_GPIO]]
   + [[PWM|Samples_PWM]]
   + [[ADC|Samples_ADC]]
+  + [[Wi-Fi|Samples_Wi-Fi]]
   + [[UART|Samples_UART]]
   + [[I2C|Samples_I2C]]
   + その他
