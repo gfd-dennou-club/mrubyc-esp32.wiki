@@ -11,30 +11,23 @@ mrblib/ 以下に master.rb と slave.rb の 2 つのファイルを作成し，
 
 ### master.rb
 
-[[ADC のサンプル|Samples_ADC]] を若干変更する．
+[[ADC のサンプル|Samples_ADC]] を若干変更する．10 秒間隔でループを回している．
 
 ```
-1  # coding: utf-8
-2  # A/D 変換 初期化
-3  adc1 = ADC.new( 39, ADC::ATTEN_11DB, ADC::WIDTH_12BIT ) 
-4  adc2 = ADC.new( 4, ADC::ATTEN_11DB, ADC::WIDTH_12BIT ) 
-5  
-6  #温度計測用変数初期化
-7  B = 3435.0
-8  To = 25.0
-9  V = 3300.0
-10 Rref = 10.0
-11 
-12 #グローバル変数
-13 $status = "COLD"
-14 
-15 while true
-16   voltage1 = adc1.read()
-17   voltage2 = adc2.read()
-18   temp = 1.0 / ( 1.0 / B * Math.log( (V - voltage1) / (voltage1/ Rref) / Rref) + 1.0 / (To + 273.0) ) - 273.0
-19   puts "adc1 : #{voltage1} mV, #{temp} °C"
-20   puts "adc2 : #{voltage2} mV"
-21 
+1  # A/D 変換 初期化
+2  adc = ADC.new( 39, ADC::ATTEN_11DB, ADC::WIDTH_12BIT )
+3
+4  #温度計測用変数初期化
+5  B = 3435.0
+6  To = 25.0
+7  V = 3300.0
+8  Rref = 10.0
+9
+10 while true
+11   voltage = adc.read()
+12   temp = 1.0 / ( 1.0 / B * Math.log( (V - voltage) / (voltage/ Rref) / Rref) + 1.0 / (To + 273.0) ) - 273.0
+13   puts "#{voltage} mV, #{temp} K"
+14   
 22   if temp > 30.0
 23     $status = "HOT"
 24   else
@@ -49,7 +42,7 @@ mrblib/ 以下に master.rb と slave.rb の 2 つのファイルを作成し，
 
 ### slave.rb
 
-[[GPIO のサンプル|Samples_GPIO]] を若干変更する．
+[[GPIO のサンプル|Samples_GPIO]] を若干変更する．master.rb とは異なり，1 秒間隔でループを回している．
 
 ```
 1 
