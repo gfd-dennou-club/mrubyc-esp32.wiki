@@ -6,7 +6,16 @@ https://www.s-itoc.jp/activity/research/mrubyc/mrubyc_docs/library
 
 また，一部のクラスには，micropython 準拠のメソッドを定義しています．
 
+# 目次
+
 + [GPIO](#GPIO)
++ [PIN](#PIN)
++ [ADC](#ADC)
++ [PWM](#PWM)
++ [UART](#UART)
++ [I2C](#I2C)
++ [SPI](#SPI)
+
 
 # GPIO
 
@@ -128,6 +137,49 @@ example
 
 汎用デジタル入出力．役割やメソッドは GPIO と同じ．
 
+
+
+# パルス幅変調 PWM
+パルス幅変調(Pulse Width Modulation)を扱います。
+周波数を指定する方法と、周期を指定する方法があります。
+
+## コンストラクタ
+### PWM.new( machine dependent parameters )
+
+例 (mruby/c devkit 02)
+```
+pwm = PWM.new()
+```
+
+## 周波数を指定する方法
+
+### frequency( n )
+指定した周波数の信号を出力します。最大値は利用する機器に依存します。0を指定すると出力を停止します。
+
+### duty( n )
+デューティー比を、0（全オフ）から1023（全オン）までで指定します。
+
+例 (mruby/c devkit 02)
+```
+pwm.frequency( 440 )   # 440Hz
+pwm.duty( 512 )        # 50%
+```
+
+## 周期を指定する方法
+
+### period_us( n )
+周期を指定して信号を出力します。単位はマイクロ秒 (uS) です。
+最大値は利用する機器に依存します。0を指定すると出力を停止します。
+
+例 (mruby/c devkit 02)
+```
+pwm.period_us( 2273 )   # 440Hz
+pwm.duty( 512 )         # 50%
+```
+
+（参考）機器によっては、上記のパラメータ設計では解像度が不足するかもしれません。その場合、浮動小数点でパラメータを与える事も考慮すべきだと考えます。
+
+
 # ADC
 
 汎用の電圧入力．analog to digital conversion.
@@ -166,6 +218,8 @@ ADC が出力した整数値を返します。
 ```
 val = adc1.raw_read()		# value : 0 ~ 4095 (ADC::WIDTH_12BIT の場合)
 ```
+
+
 
 
 # シリアル通信 UART
@@ -329,44 +383,3 @@ s = spi.read( 2 )
 d1,d2...を送信し、その後recv_size分の 0x00 を送信します。  
 戻り値は、受信した長さ recv_size バイトの文字列となります。
 
-
-
-# パルス幅変調 PWM
-パルス幅変調(Pulse Width Modulation)を扱います。
-周波数を指定する方法と、周期を指定する方法があります。
-
-## コンストラクタ
-### PWM.new( machine dependent parameters )
-
-例 (mruby/c devkit 02)
-```
-pwm = PWM.new()
-```
-
-## 周波数を指定する方法
-
-### frequency( n )
-指定した周波数の信号を出力します。最大値は利用する機器に依存します。0を指定すると出力を停止します。
-
-### duty( n )
-デューティー比を、0（全オフ）から1023（全オン）までで指定します。
-
-例 (mruby/c devkit 02)
-```
-pwm.frequency( 440 )   # 440Hz
-pwm.duty( 512 )        # 50%
-```
-
-## 周期を指定する方法
-
-### period_us( n )
-周期を指定して信号を出力します。単位はマイクロ秒 (uS) です。
-最大値は利用する機器に依存します。0を指定すると出力を停止します。
-
-例 (mruby/c devkit 02)
-```
-pwm.period_us( 2273 )   # 440Hz
-pwm.duty( 512 )         # 50%
-```
-
-（参考）機器によっては、上記のパラメータ設計では解像度が不足するかもしれません。その場合、浮動小数点でパラメータを与える事も考慮すべきだと考えます。
