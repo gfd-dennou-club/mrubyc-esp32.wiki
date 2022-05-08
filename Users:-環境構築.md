@@ -38,6 +38,7 @@ rubyのバイナリデータをSPIFFS用のイメージにする「[mkspiffs](ht
 $ git clone --recursive https://github.com/igrr/mkspiffs
 $ cd mkspiffs
 $ ./build_all_configs.sh --esp-idf
+$ sudo cp ./mkspiffs /usr/local/bin/
 ```
 
 mkspiffs の確認. SPIFFS_OBJ_META_LEN の数字が 4 であることを確認すること．
@@ -53,5 +54,4 @@ SPIFFS configuration:
   SPIFFS_USE_MAGIC: 1
   SPIFFS_USE_MAGIC_LENGTH: 1
   SPIFFS_ALIGNED_OBJECT_INDEX_TABLES: 0
-$ sudo cp ./mkspiffs /usr/local/bin/
 ```
