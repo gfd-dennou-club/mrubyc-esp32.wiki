@@ -6,6 +6,8 @@ https://www.s-itoc.jp/activity/research/mrubyc/mrubyc_docs/library
 
 また，一部のクラスには，micropython 準拠のメソッドを定義しています．
 
++ [GPIO](#GPIO)
+
 # GPIO
 
 汎用デジタル入出力  
