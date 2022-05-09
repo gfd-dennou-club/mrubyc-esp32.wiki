@@ -18,6 +18,7 @@
   + [[Wi-Fi|Samples_Wi-Fi]]
   + [[UART|Samples_UART]]
   + [[I2C|Samples_I2C]]
+  + [[Wi-Fi|Sample_wlan]]
   + その他
     + [[マルチタスク|Samples_multi-task]]
 
