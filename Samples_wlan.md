@@ -1,6 +1,6 @@
 ## Wi-Fi の接続
 
-mrblib/master.rb を以下のように編集する．HTTPClient の引数に適当な URL を与え, その URL が make monitor で表示されることを確認する.
+mrblib/master.rb を以下のように編集する．make monitor でネットワークパラメタが表示されることを確認する.
 
 ```ruby
 wlan = WLAN.new('STA')
@@ -10,12 +10,6 @@ wlan.active(true)
 wlan.scan
 
 # connection
-wlan.connect("essid", "pass")
-
-HTTPClient.init("http://www.gfd-dennou.org/")
-HTTPClient.invoke()
-HTTPClient.cleanup()
-
 while true
   # メインループ
   puts wlan.ifconfig
