@@ -10,7 +10,7 @@ wlan.active(true)
 wlan.scan
 
 # connection
-wlan.connect("BFW6K-G-1DF00", "v7fykw68sebv")
+wlan.connect("essid", "pass")
 
 HTTPClient.init("http://www.gfd-dennou.org/")
 HTTPClient.invoke()
