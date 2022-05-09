@@ -15,7 +15,7 @@ mrblib/ 以下に master.rb と slave.rb の 2 つのファイルを作成し，
 
 [[ADC のサンプル|Samples_ADC]] を若干変更する．10 秒間隔でループを回している．
 
-```
+```{r, attr.source='.numberLines'}
 # A/D 変換 初期化
 adc1 = ADC.new( 39, ADC::ATTEN_11DB, ADC::WIDTH_12BIT )
 
@@ -50,7 +50,7 @@ end
 
 [[GPIO のサンプル|Samples_GPIO]] を若干変更する．master.rb とは異なり，1 秒間隔でループを回している．
 
-```
+```{r, attr.source='.numberLines'}
 sleep 2  #時間調整
 
 led1 = GPIO.new( 13, GPIO::OUT )
