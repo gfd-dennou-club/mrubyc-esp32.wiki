@@ -50,7 +50,7 @@ end
 
 [[GPIO のサンプル|Samples_GPIO]] を若干変更する．master.rb とは異なり，1 秒間隔でループを回している．
 
-```{r, attr.source='.numberLines'}
+```ruby
 sleep 2  #時間調整
 
 led1 = GPIO.new( 13, GPIO::OUT )
