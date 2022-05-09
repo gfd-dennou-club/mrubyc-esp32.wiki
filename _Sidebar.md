@@ -10,7 +10,7 @@
   + [[UART|Class_UART]]
   + [[I2C|Class_I2C]]
   + [[SPI|Class_SPI]]
-  + [[Wi-Fi|Class_wifi]]
+  + [[Wi-Fi|Class_wlan]]
 + サンプルプログラム
   + [[GPIO|Samples_GPIO]]
   + [[PWM|Samples_PWM]]
