@@ -24,7 +24,13 @@
 ### インタフェースの MAC アドレスを取得      
 #### wlan.config('mac')       
     
+### 実行
+#### invoke( url )
+* url : URL of a Web page
 
+```
+wlan.invoke( "http://www.gfd-dennou.org/" )
+```
 
 ## 注意
 現在はステーションインターフェイス (STA_IF, 端末) のみサポート．
