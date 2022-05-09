@@ -11,7 +11,7 @@ wlan.scan
 
 # connection
 while true
-  # メインループ
+  # ネットワークパラメタを定期的に表示
   puts wlan.ifconfig
   puts wlan.config('ip')
   puts wlan.config('mac')
