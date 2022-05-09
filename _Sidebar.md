@@ -10,12 +10,12 @@
   + [[UART|Class_UART]]
   + [[I2C|Class_I2C]]
   + [[SPI|Class_SPI]]
-  + [[Wi-Fi|Class_wlan]]
+  + [[WiFi|Class_wlan]]
 + サンプルプログラム
   + [[GPIO|Samples_GPIO]]
   + [[PWM|Samples_PWM]]
   + [[ADC|Samples_ADC]]
-  + [[Wi-Fi|Samples_Wi-Fi]]
+  + [[WiFi|Samples_WiFi]]
   + [[UART|Samples_UART]]
   + [[I2C|Samples_I2C]]
   + その他
