@@ -25,7 +25,7 @@ while true
   # WiFiの接続が切れたときに自動的に際接続する
   if( ! wlan.is_connected? )
     puts 'start reconnect....'
-    wlan.connect("BFW6K-G-1DF00", "v7fykw68sebv")
+    wlan.connect("essid", "pass")
     while true
       if( wlan.is_connected? )
         break
