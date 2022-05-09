@@ -3,24 +3,19 @@
 プログラムを書き込むためには，事前に「[[環境設定|Users_環境構築]]」をする必要があります．
 本ドキュメントは OS として Linux (Debian) や Raspberry Pi を用いることを想定しています．
 
-## VM の書き込み
+## Ruby コードの作成
 
-このコマンドで本リポジトリの firmware ディレクトリ以下に置かれている *.bin ファイルがマイコンへ書き込まれる．
-ESP32 マイコンに対して最初に 1 回実行すればよい．
-
-```
-$ make flash
-```
-
-### マルチタスク対応 VM の書き込み
+mrblib/master.rb にコード書く．
 
 ```
-$ make flash-vm-multi
+$ vi mrblib/master.rb
+
+   ....
 ```
 
 ## 作成した ruby コードのコンパイルと書き込み
 
-master.rb を書き換えるたびに実行すること．
+master.rb を書き換えるたびに以下を実行する．
 
 ```
 $ make spiffs
