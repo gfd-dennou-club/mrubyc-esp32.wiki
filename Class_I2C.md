@@ -37,7 +37,7 @@ i2c.write( ADRS, "string" )
 ```
 
 ## 入力
-### read( i2c_adrs_7, read_bytes, *params ) -> String   (未定義)
+### read( i2c_adrs_7, read_bytes, *params ) -> String 
 指定されたバイト数のデータを読み込みます。指定されたバイト数のデータが到着していない場合、ブロックします。  
 paramsを指定することで、read前にparamsを出力します。すなわち、以下のシーケンスとなります。
 
