@@ -25,7 +25,7 @@ i2c = I2C.new(22,21)
 
 例 
 ```
-i2c.write( i2c_ADRS_7, 0x02, 0x16, 0x00 )
+i2c.write( i2c_ADRS_7, [0x02, 0x16, 0x00] )
 ```
 
 ### write( i2c_adrs_7, "string" ) 
