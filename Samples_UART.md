@@ -1,3 +1,15 @@
+## UART の基礎
+
+UART は非同期のシリアル通信である. 非同期のためにクロック用のラインは存在しない.
+
++ 2 本の信号線で構成される (全二重通信)
+  + TX: データ出力
+  + RX: データ入力
++ クロック同期式と比べて伝送速度は低速 (最大 20 kbps)
++ UART にはクロック信号がないため, 通信をする前に送受信するデバイス間で通信速度 (ボーレート) を決める必要がある.
+
+![image](https://user-images.githubusercontent.com/32918854/167820329-ec4ed1fe-a1ae-4413-b614-961bb18b1bcb.png)
+
 ## GPS
 
 GPS GYSFDMAXB：https://akizukidenshi.com/catalog/g/gM-09990/
