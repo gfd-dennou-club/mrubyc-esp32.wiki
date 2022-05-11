@@ -14,7 +14,9 @@ UART は非同期のシリアル通信である. 非同期のためにクロッ�
 
 GPS GYSFDMAXB：https://akizukidenshi.com/catalog/g/gM-09990/
 
-GPS の使い方の詳細は，[[GPSプログラミングの基礎|Samples_UART_GPS_programming]]を参照のこと．
+GPS の使い方の詳細は以下を参照のこと
++ [[GPSのデータフォーマット|Samples_UART_GPS_format]]を参照のこと．
++ [[GPSのプログラミング (step by step)|Samples_UART_GPS_programming]]を参照のこと．
 
 ```ruby
 # GPS初期化 txPin = 17, rxPin = 16 のため uart_num = 2 とする
