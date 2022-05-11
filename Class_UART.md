@@ -5,18 +5,20 @@
 UARTシリアルインターフェースを扱います。
 
 ## コンストラクタ
-### UART.new( machine dependent parameters )
+### UART.new( uart_num, baud_rate )
++ uart_num : txPin=17, rxPin=16 --> uart_num = 2
++ baud_rate : default 9600
 
-例 (mruby/c devkit 02)
+例 
 ```
-uart1 = UART.new( 1 )	# param: grove pin number.
+uart1 = UART.new( 2 )	
 ```
 
 ## 出力
 ### write( string )
 指定された文字列を出力します。
 
-例 (mruby/c devkit 02)
+例
 ```
 uart1.write("Output string¥r¥n")
 ```
@@ -25,7 +27,7 @@ uart1.write("Output string¥r¥n")
 ### read( n_bytes ) -> String, Nil
 指定されたバイト数のデータを読み込みます。指定されたバイト数のデータが到着していない場合、nilを返します。
 
-例 (mruby/c devkit 02)
+例 
 ```
 val = uart1.read( 10 )
 ```
@@ -36,7 +38,7 @@ val = uart1.read( 10 )
 ### read_nonblock( maxlen ) -> String
 指定されたバイト数のデータを読み込みます。指定されたバイト数のデータが到着していない場合、到着している分のデータを返します。
 
-例 (mruby/c devkit 02)
+例
 ```
 val = uart1.read_nonblock( 1024 )
 ```
@@ -45,7 +47,7 @@ val = uart1.read_nonblock( 1024 )
 文字列を一行読み込みます。実際には受信キュー内の "\n" までのバイト列を返します。
 受信キューに "\n" が無い場合、nilを返します。
 
-例 (mruby/c devkit 02)
+例 
 ```
 val = uart1.gets()
 ```
@@ -57,7 +59,7 @@ val = uart1.gets()
 ### clear_tx_buffer()
 読み込みバッファをクリアします。
 
-例 (mruby/c devkit 02)
+例 
 ```
 uart1.clear_tx_buffer()
 ```
@@ -65,7 +67,7 @@ uart1.clear_tx_buffer()
 ### clear_rx_buffer()
 書き込みバッファをクリアします。
 
-例 (mruby/c devkit 02)
+例
 ```
 uart1.clear_rx_buffer()
 ```
