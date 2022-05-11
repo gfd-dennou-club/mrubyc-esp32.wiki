@@ -59,5 +59,5 @@ s = i2c.read( ADRS, 2, 0xfe )		# 0xfeレジスタから2バイト取得
 
 例 
 ```
-s = i2c.readfrom( ADRS, 2) #指定されたバイト数のデータを読み込む.
+array = i2c.readfrom( ADRS, 2) #指定されたバイト数のデータを読み込む.
 ```
