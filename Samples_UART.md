@@ -18,6 +18,7 @@ GPS の使い方の詳細は以下を参照のこと
 + [[GPSのデータフォーマット|Samples_UART_GPS_format]]を参照のこと．
 + [[GPSのプログラミング (step by step)|Samples_UART_GPS_programming]]を参照のこと．
 
+### サンプル
 ```ruby
 # GPS初期化 txPin = 17, rxPin = 16 のため uart_num = 2 とする
 gps = UART.new(2, 9600)
