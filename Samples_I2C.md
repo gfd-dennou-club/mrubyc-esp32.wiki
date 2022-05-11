@@ -5,7 +5,7 @@
 + 液晶ディスプレイ(LCD) AQM0802A-RN-GBW
 + リアルタイムクロック (RTC) RC-8035SA
 
-```
+```ruby
 @lcd_address = 0x3e
 @rtc_address = 0x32
 
