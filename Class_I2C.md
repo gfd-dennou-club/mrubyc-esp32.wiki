@@ -11,24 +11,24 @@ I2C シリアルインターフェースを扱います。
 + port: port (default 0)
 + freq: frequency (default 40000)
 
-例 (mruby/c devkit 02)
+例
 ```
 i2c = I2C.new(22,21)
 ```
 
 ## 出力
-### I2C.write( i2c_adrs_7, [data1, data2,...] )
+### I2C.write( i2c_adrs_7, [data1, data2,...] ), I2C.writeto( i2c_adrs_7, [data1, data2,...] )
 + i2c_adrs_7: I2C address
 + [data1, data2, ...]: data array
 ​
 指定されたバイトを順次出力します。
 
-例 (mruby/c devkit 02)
+例 
 ```
 i2c.write( i2c_ADRS_7, 0x02, 0x16, 0x00 )
 ```
 
-### write( i2c_adrs_7, "string" ) (!未定義)
+### write( i2c_adrs_7, "string" ) 
 指定された文字列を出力します。
 
 例
@@ -48,17 +48,16 @@ paramsを指定することで、read前にparamsを出力します。すなわ�
 	A : Ack	N : Nack
 ```
 
-例 (mruby/c devkit 02)
+例 
 ```
 s = i2c.read( ADRS, 2, 0xfe )		# 0xfeレジスタから2バイト取得
+```
 
-
-### I2C.read_integer( i2c_adrs_7, read_bytes ) -> integer
+### I2C.readfrom( i2c_adrs_7, read_bytes ) -> integer array
 * i2c_adrs_7: I2C address
 * read_bytes: read_bytes (integer)
 
-
 例 
 ```
-s = i2c.read_integer( ADRS, 2) #指定されたバイト数のデータを読み込む.
+s = i2c.readfrom( ADRS, 2) #指定されたバイト数のデータを読み込む.
 ```
