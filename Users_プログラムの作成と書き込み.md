@@ -21,7 +21,9 @@ master.rb を書き換えるたびに以下を実行する．
 $ make spiffs
 ```
 
-## モニタ出力の確認
+## モニタ出力の確認 
+
+### screen コマンドの利用 
 
 screen コマンドで確認する．/dev/ttyUSB0 は ESP32 マイコンのデバイス名であり，環境によっては異なる名前となる場合もあるので注意すること．通信速度 (baud rate) は 115200 で固定である．
 
@@ -33,4 +35,13 @@ screen コマンドを終了させる時は，Ctrl-a k (コントロールキー
 $ screen /dev/ttyUSB0 115200
 ```
 
+### ESP-IDF の idf_monitor.py コマンドの利用
 
+ESP-IDF 環境がインストール済の場合には，make monitor (idf_monitor.py コマンドの実行) でモニタ出力を確認することができる．
+
+以下の例の <ESP-IDF DIR> の部分は，自分の環境の ESP-IDF をインストールしたディレクトリに合わせて欲しい
+
+```shell
+$ source <ESP-IDF DIR>/export.sh
+$ make monitor
+```
