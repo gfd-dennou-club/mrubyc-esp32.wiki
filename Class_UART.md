@@ -10,7 +10,7 @@ UARTシリアルインターフェースを扱います。
 + baud_rate : default 9600
 
 例 
-```
+```ruby
 uart1 = UART.new( 2 )	
 ```
 
@@ -19,7 +19,7 @@ uart1 = UART.new( 2 )
 指定された文字列を出力します。
 
 例
-```
+```ruby
 uart1.write("Output string¥r¥n")
 ```
 
@@ -28,7 +28,7 @@ uart1.write("Output string¥r¥n")
 指定されたバイト数のデータを読み込みます。指定されたバイト数のデータが到着していない場合、nilを返します。
 
 例 
-```
+```ruby
 val = uart1.read( 10 )
 ```
 
@@ -39,7 +39,7 @@ val = uart1.read( 10 )
 指定されたバイト数のデータを読み込みます。指定されたバイト数のデータが到着していない場合、到着している分のデータを返します。
 
 例
-```
+```ruby
 val = uart1.read_nonblock( 1024 )
 ```
 
@@ -48,7 +48,7 @@ val = uart1.read_nonblock( 1024 )
 受信キューに "\n" が無い場合、nilを返します。
 
 例 
-```
+```ruby
 val = uart1.gets()
 ```
 
@@ -60,7 +60,7 @@ val = uart1.gets()
 読み込みバッファをクリアします。
 
 例 
-```
+```ruby
 uart1.clear_tx_buffer()
 ```
 
@@ -68,6 +68,6 @@ uart1.clear_tx_buffer()
 書き込みバッファをクリアします。
 
 例
-```
+```ruby
 uart1.clear_rx_buffer()
 ```
