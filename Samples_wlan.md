@@ -1,6 +1,7 @@
 ## Wi-Fi の接続
 
 mrblib/master.rb を以下のように編集する．make monitor でネットワークパラメタが表示されることを確認する.
+(うまく動かないときは，最初に 1 秒程度の sleep を入れると良い (= "sleep 1" を入れる)
 
 ```ruby
 wlan = WLAN.new('STA')
