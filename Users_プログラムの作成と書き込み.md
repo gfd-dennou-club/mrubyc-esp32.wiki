@@ -1,7 +1,7 @@
 # はじめに
 
-プログラムの作成と書き込みを行うためには，事前に「[[環境設定|Users_環境構築]]」と「[[VM書き込み|Users_VM書き込み]]」をする必要があります．
-本ドキュメントは OS として Linux (Debian) や Raspberry Pi を用いることを想定しています．
+プログラムの作成と書き込みを行うためには，事前に「[[環境設定|Users_環境構築]]」と「[[VM書き込み|Users_VM書き込み]]」をする必要がある．
+本ドキュメントは OS として Linux (Debian) や Raspberry Pi を用いることを想定しる．
 
 ## Ruby コードの作成
 
@@ -23,7 +23,7 @@ $ make spiffs
 
 ## モニタ出力の確認 
 
-### screen コマンドの利用 
+### screen コマンドを利用する場合 
 
 screen コマンドで確認する．/dev/ttyUSB0 は ESP32 マイコンのデバイス名であり，環境によっては異なる名前となる場合もあるので注意すること．通信速度 (baud rate) は 115200 で固定である．
 
@@ -35,7 +35,7 @@ screen コマンドを終了させる時は，Ctrl-a k (コントロールキー
 $ screen /dev/ttyUSB0 115200
 ```
 
-### ESP-IDF の idf_monitor.py コマンドの利用
+### ESP-IDF の idf_monitor.py コマンドを利用する場合
 
 ESP-IDF 環境がインストール済の場合には，make monitor (idf_monitor.py コマンドの実行) でモニタ出力を確認することができる．
 
