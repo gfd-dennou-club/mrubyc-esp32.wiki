@@ -28,7 +28,7 @@
 #### invoke( url )
 * url : URL of a Web page
 
-```
+```ruby
 wlan.invoke( "http://www.gfd-dennou.org/" )
 ```
 
