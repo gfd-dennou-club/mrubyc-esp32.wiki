@@ -41,7 +41,7 @@ i2c.write( ADRS, "string" )
 指定されたバイト数のデータを読み込みます。指定されたバイト数のデータが到着していない場合、ブロックします。  
 paramsを指定することで、read前にparamsを出力します。すなわち、以下のシーケンスとなります。
 
-```ruby
+```
 	(S) - ADRS7 (W)(A) - [params ...] - (Sr) - ADRS7 (R)(A) - data_1 (A)... data_n (A|N) - (P)
 	S : Start condition	P : Stop condition
 	Sr: Repeated start condition
