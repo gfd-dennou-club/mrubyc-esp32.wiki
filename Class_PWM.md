@@ -9,7 +9,7 @@
 + pin : GPIO PIN number
 
 例 
-```
+```ruby
 pwm1 = PWM.new( 15 )     # create PWM object from a GPIO 15
 ```
 
@@ -17,13 +17,13 @@ pwm1 = PWM.new( 15 )     # create PWM object from a GPIO 15
 
 ### frequency( n )
 指定した周波数の信号を出力します。最大値は利用する機器に依存します。0を指定すると出力を停止します。
-```
+```ruby
 pwm1.frequency(1000)         # set frequency
 ```
 
 ### freq (n)  (MicroPython 準拠)
 指定した周波数の信号を出力します。最大値は利用する機器に依存します。0を指定すると出力を停止します。
-```
+```ruby
 pwm1.freq(1000)         # set frequency
 ```
 
@@ -31,7 +31,7 @@ pwm1.freq(1000)         # set frequency
 デューティー比を、0（全オフ）から1023（全オン）までで指定します。
 
 例 
-```
+```ruby
 pwm.duty( 512 )        # 50%
 ```
 
@@ -42,7 +42,7 @@ pwm.duty( 512 )        # 50%
 最大値は利用する機器に依存します。0を指定すると出力を停止します。
 
 例 
-```
+```ruby
 pwm.period_us( 2273 )   # 440Hz
 pwm.duty( 512 )         # 50%
 ```
@@ -51,6 +51,6 @@ pwm.duty( 512 )         # 50%
 ### deinit()
 
 例 
-```
+```ruby
 pwm.deinit 
 ```
