@@ -16,6 +16,9 @@ while true
   puts wlan.config('ip')
   puts wlan.config('mac')
 
+  # Web ページ表示
+  wlan.invoke( "http://www.gfd-dennou.org/" )
+
   # WiFiの接続が切れたときに自動的に際接続する
   if( ! wlan.is_connected? )
     puts 'start reconnect....'
