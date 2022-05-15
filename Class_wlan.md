@@ -1,31 +1,63 @@
-## methods
+# WLAN
 
-### ステーションインタフェースを作成
-#### wlan = WLAN.new('STA') 
+## Constructor
+### wlan = WLAN.new( mode ) 
 
-### インタフェースをアクティブ化
-#### wlan.active(True)       
++ mode : STA or AP (現在は STA のみサポート)
 
-### アクセスポイントをスキャン
-#### wlan.scan()             
+例
+```ruby
+wlan = WLAN.new( mode ) 
+```
 
-### ステーションが AP に繋がったかをチェック
-#### wlan.is_connected?     
+## インタフェースをアクティブ化
+### wlan.active( flag )
++ flag : True
 
-### AP に接続
-#### wlan.connect('essid', 'password')
+```ruby
+wlan.active(True)
+```
 
-### インタフェースの IP/netmask/gw/DNS アドレスを取得 
-#### wlan.ifconfig()     
+## アクセスポイントをスキャン
+### wlan.scan()             
 
-### インタフェースの IP アドレスを取得
-#### wlan.config('ip')
+```ruby
+wlan.scan()   
+```
+## ステーションが AP に繋がったかをチェック
+### wlan.is_connected?   
+```ruby
+wlan.is_connected?     
+```
+## AP に接続
+### wlan.connect(essid, password)
++ essid : アクセスポイントの ESSID
++ password : アクセスポイントのパスワード
+```ruby
+wlan.connect('essid', 'password')
+```
 
-### インタフェースの MAC アドレスを取得      
-#### wlan.config('mac')       
+## インタフェースの IP/netmask/gw/DNS アドレスを取得 
+### wlan.ifconfig()     
+
+```ruby
+wlan.ifconfig()    
+```
+## インタフェースの情報取得
+#### wlan.config( parm )
++ parm : パラメタ
+
+例: IP アドレスを取得
+```ruby
+wlan.config('mac')     
+```
+例: インタフェースの MAC アドレスを取得   
+```ruby
+wlan.config('mac')       
+```
     
-### 実行
-#### invoke( url )
+## 実行
+### invoke( url )
 * url : URL of a Web page
 
 ```ruby
