@@ -11,7 +11,7 @@
 * width : set return values across voltage range 0.0v - 1.0v with WIDTH_9BIT, WIDTH_10BIT, WIDTH_11BIT, and WIDTH_12BIT
 
 例 
-```
+```ruby
 adc1 = ADC.new( 39, ADC::ATTEN_11DB, ADC::WIDTH_9BIT ) 
      # create ADC object on ADC pin
      # set 11dB input attenuation (voltage range roughly 0.0v - 3.6v)
@@ -26,7 +26,7 @@ adc1 = ADC.new( 39, ADC::ATTEN_11DB, ADC::WIDTH_9BIT )
 ADC が出力した整数値を、物理量（通常は電圧値）に変換して返します。
 
 例 
-```
+```ruby
 value = adc.read()    # read value using the newly configured attenuation and width
 ```
 
@@ -35,6 +35,6 @@ value = adc.read()    # read value using the newly configured attenuation and wi
 ADC が出力した整数値を返します。
 
 例 
-```
+```ruby
 val = adc1.raw_read()		# value : 0 ~ 4095 (ADC::WIDTH_12BIT の場合)
 ```
