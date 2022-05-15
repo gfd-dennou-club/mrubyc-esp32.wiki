@@ -4,7 +4,6 @@
   + [[環境構築|Users_環境構築]]
 + [[クラス定義|Class_定義]]
   + [[GPIO|Class_GPIO]]
-  + [[PIN|Class_PIN]]
   + [[PWM|Class_PWM]]
   + [[ADC|Class_ADC]]
   + [[UART|Class_UART]]
