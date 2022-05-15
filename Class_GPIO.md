@@ -26,7 +26,7 @@ sw1  = GPIO.new( 34, GPIO::IN, GPIO::PULL_UP )  # create output pin on GPIO34 (e
 + pull_mode : use GPIO::PULL_UP if necessary
 
 例 
-```
+```ruby
 led1.setmode( GPIO::OUT ) # create output pin on GPIO13
 sw1.setmode( GPIO::IN, GPIO::PULL_UP )  # create output pin on GPIO34 (enable internal pull-up resistor)
 ```
@@ -39,7 +39,7 @@ sw1.setmode( GPIO::IN, GPIO::PULL_UP )  # create output pin on GPIO34 (enable in
 * value : 0 (low) or 1 (high)
 
 例
-```
+```ruby
 led1.write(1)    # set pin to "high" level
 led1.write(0)    # set pin to "low" level
 ```
@@ -48,15 +48,15 @@ led1.write(0)    # set pin to "low" level
 ### on()
 
 例 (mruby/c devkit 02)
-```
+```ruby
 gpio1.on()    # set pin to "high" level
 ```
 
 ## 出力 (MicroPython 準拠)
 ### off()
 
-例 (mruby/c devkit 02)
-```
+例 
+```ruby
 gpio1.off()    # set pin to "low" level
 ```
 
@@ -64,7 +64,7 @@ gpio1.off()    # set pin to "low" level
 ### read() -> Integer
 
 例 
-```
+```ruby
 value = sw1.read()  # read from input pin (0 or 1)
 ```
 
@@ -72,7 +72,7 @@ value = sw1.read()  # read from input pin (0 or 1)
 ### value() -> Integer
 
 例 
-```
+```ruby
 value = sw1.value()  # read from input pin (0 or 1)
 ```
 
@@ -84,7 +84,7 @@ GPIO.setpullmode( mode )
 + mode : GPIO::PULL_HOLD or nil
 
 example
-```
+```ruby
    led1 = GPIO.new( 13, GPIO::OUT )
    sw1  = GPIO.new( 34, GPIO::IN, GPIO::PULL_UP )
    sw2  = GPIO.new( 35, GPIO::IN, GPIO::PULL_UP )
