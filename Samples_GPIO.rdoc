@@ -38,7 +38,7 @@ mrblib/master.rb に以下のように書く. これは 1 番目の LED (GPIO 13
 
 PIN クラスを用いて同様のプログラムを作成できる．
 
-      1 led1 = PIN.new( 13, PIN::OUT )
+      1 led1 = PIN.new( 12, PIN::OUT )
       2
       3 while true
       4   led1.on
