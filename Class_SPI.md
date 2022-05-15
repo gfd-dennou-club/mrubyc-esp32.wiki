@@ -7,7 +7,7 @@ SPIシリアルインターフェースを扱います。
 ### SPI.new( machine dependent parameters )
 
 例 (mruby/c devkit 02)
-```
+```ruby
 spi = SPI.new()
 ```
 
@@ -16,7 +16,7 @@ spi = SPI.new()
 指定されたバイトを順次出力します。
 
 例 (mruby/c devkit 02)
-```
+```ruby
 spi.write( 0x02, 0x16, 0x00 )
 ```
 
@@ -24,7 +24,7 @@ spi.write( 0x02, 0x16, 0x00 )
 指定された文字列を出力します。
 
 例 (mruby/c devkit 02)
-```
+```ruby
 spi.write( "string" )
 ```
 
@@ -35,7 +35,7 @@ spi.write( "string" )
 #### 戻り値
 
 例 (mruby/c devkit 02)
-```
+```ruby
 s = spi.read( 2 )
 ```
 
