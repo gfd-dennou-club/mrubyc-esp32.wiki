@@ -7,8 +7,7 @@ SNTP クラスのメソッドについては，[[Class_SNTP]] を参照された
 
 ```ruby
 sleep 0.1
-wlan = WLAN.new('STA')
-wlan.active(true)
+wlan = WLAN.new('STA', WLAN::ACTIVE)
 
 # connect
 wlan.connect("essid", "pass")
