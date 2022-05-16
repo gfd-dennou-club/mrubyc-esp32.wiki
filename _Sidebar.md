@@ -21,5 +21,8 @@
     + [[マルチタスク|Samples_multi-task]]
 
 開発者向け
-+ [[開発環境構築|Developers_開発環境構築]]
++ [[VM コンパイルと機能拡張|Developers_プログラムの作成と書き込み]]
+  + [[VM書き込み|Users_VM書き込み]]
+  + [[環境構築|Users_環境構築]]
+  + [[開発環境構築|Developers_開発環境構築]]
 + [[デバイス用クラスの追加|Developers_クラス追加]]
