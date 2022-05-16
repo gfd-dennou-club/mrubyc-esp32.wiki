@@ -1,69 +1,42 @@
-# WLAN
+# SNTP
+
+WLAN クラスでネットワーク接続することが前提
 
 ## Constructor
-### wlan = WLAN.new( mode ) 
+### sntp = SNTP.new( ) 
 
-+ mode : STA or AP (現在は STA のみサポート)
+コンストラクタの中で，SNTP サーバへの接続と時刻取得の両方を行う．
 
 例
 ```ruby
-wlan = WLAN.new( mode ) 
+sntp = SNTP.new( mode ) 
 ```
 
-## インタフェースをアクティブ化
-### wlan.active( flag )
-+ flag : True
+## 年 (4 桁)
+### sntp.year
 
-```ruby
-wlan.active(True)
-```
+## 年 (2 桁)
+### sntp.year2
 
-## アクセスポイントをスキャン
-### wlan.scan()             
+## 月
+### sntp.mon
 
-```ruby
-wlan.scan()   
-```
-## ステーションが AP に繋がったかをチェック
-### wlan.is_connected?   
-```ruby
-wlan.is_connected?     
-```
-## AP に接続
-### wlan.connect(essid, password)
-+ essid : アクセスポイントの ESSID
-+ password : アクセスポイントのパスワード
-```ruby
-wlan.connect('essid', 'password')
-```
+## 日
+### sntp.mday
 
-## インタフェースの IP/netmask/gw/DNS アドレスを取得 
-### wlan.ifconfig()     
+## 曜日
+### sntp.wday
+
+## 時
+### sntp.hour
+
+## 分
+### sntp\.min
+
+## 秒
+### sntp.sec
+
 
 ```ruby
-wlan.ifconfig()    
+puts sprintf("%04d-%02d-%02d %02d:%02d:%02d", time.year, time.mon, time.mday, time.hour, time.min, time.sec)
 ```
-## インタフェースの情報取得
-#### wlan.config( parm )
-+ parm : パラメタ
-
-例: IP アドレスを取得
-```ruby
-wlan.config('mac')     
-```
-例: インタフェースの MAC アドレスを取得   
-```ruby
-wlan.config('mac')       
-```
-    
-## 実行
-### invoke( url )
-* url : URL of a Web page
-
-```ruby
-wlan.invoke( "http://www.gfd-dennou.org/" )
-```
-
-## 注意
-現在はステーションインターフェイス (STA_IF, 端末) のみサポート．
-アクセスポイントインターフェイス (AP_IF) はサポートしていない．
