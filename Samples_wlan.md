@@ -9,8 +9,7 @@ mrblib/master.rb を以下のように編集する．make monitor でネット�
 (うまく動かないときは，最初に 1 秒程度の sleep を入れると良い (= "sleep 1" を入れる)
 
 ```ruby
-wlan = WLAN.new('STA')
-wlan.active(true)
+wlan = WLAN.new('STA', WLAN::ACTIVE)
 
 # scan
 wlan.scan
