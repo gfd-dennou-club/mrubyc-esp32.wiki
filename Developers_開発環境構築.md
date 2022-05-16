@@ -127,17 +127,3 @@ make spiffs で書き込み，make monitor でモニタ出力，を行うこと�
 ```shell
 $ make spiffs monitor
 ```
-なお，Flashの領域は partition.csv で管理されており、ESP32 の SPIFFS で設定できる最小サイズである 16KB(0x4000) に設定してある．
-
-## 補足
-
-mkspiffs を利用せず，従来のファームウェアに戻すには，make menuconfig で "USE ESP32 Firmware Flash" にチェックを入れる
-
-```shell
-$ cd iotex-esp32-mrubyc
-$ make menuconfig
-    mrubyc-esp32 Configuration  --->
-          [*] USE ESP32 Firmware Flash # チェックを入れて、Ctrl+Sで保存
-$ make 
-$ make flash
-```
