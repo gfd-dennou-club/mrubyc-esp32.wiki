@@ -1,10 +1,42 @@
+## はじめに
 
+デバイス用クラスとして以下を用意している (2022/05/16 現在)
+
+
+## 手順
 
 ```shell
-$ git clone 
+$ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
+$ cd mrubyc-esp32
+
+$ cd components/
+$ git clone https://github.com/gfd-dennou-club/mrubyc-gem-rx8035sa.git
+$ git clone https://github.com/gfd-dennou-club/mrubyc-gem-aqm0802a.git
+```
+
+```
+$ source  ~/esp/esp-idf/export.sh
+$ make gems
+
+   *** make links (.rb) ***
+   ../../components/mrubyc-gem-aqm0802a/mrblib/models/aqm0802a.rb -> mrblib/models/aqm0802a.rb
+   ../../components/mrubyc-gem-rx8035sa/mrblib/models/rc8035sa.rb -> mrblib/models/rc8035sa.rb
+
+   *** make links (.c, .h) ***
+
+   *** add following lines in main/main.c ***
+   #include "models/aqm0802a.h"
+   #include "models/rc8035sa.h"
+     mrbc_create_task( aqm0802a, 0 );
+     mrbc_create_task( rc8035sa, 0 );
+
+
+$ make
+$ make flash
 ```
 
 
+### プログラム例
 
 ```
 # coding: utf-8
