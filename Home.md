@@ -106,3 +106,6 @@ mruby/c の VM を make するためのソースコードは components 以下�
          └── class             クラス定義
 ```
 
+VM からコンパイルする場合の詳細については，ITOC のチュートリアル
+([[https://www.s-itoc.jp/support/technical-support/mrubyc/mrubyc-tutorial/ESP32/]])
+に詳しく書かれている．
