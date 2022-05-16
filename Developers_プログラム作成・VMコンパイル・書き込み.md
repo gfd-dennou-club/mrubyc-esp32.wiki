@@ -1,4 +1,4 @@
-#### VM のコンパイル
+## はじめに
 
 マイコンで mruby/c を使う場合，マイコンの開発環境に mruby/c 関連のソースを加えて，VM をコンパイルすることになる．
 本リポジトリでは，ESP32 マイコンの公式開発環境 (ESP-IDF 環境, C 言語) のソースツリーに mruby/c 関連のソースコードを
@@ -30,6 +30,48 @@ mruby/c の VM を make するためのソースコードは components 以下�
          └── class             クラス定義
 ```
 
-VM からコンパイルする場合の詳細については，ITOC のチュートリアル
-([[https://www.s-itoc.jp/support/technical-support/mrubyc/mrubyc-tutorial/ESP32/]])
-に詳しく書かれている．
+## VM のコンパイルと書き込み
+
+リポジトリをクローンする．
+
+```shell
+$ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git 
+$ cd mrubyc-esp32
+```
+
+ESP-IDF の環境変数を export する．上記の通りにインストールしていれば ~/esp/esp-idf/export.sh に
+環境変数設定用のスクリプトが存在する．別のディレクトリに esp-idf をインストールした場合には，
+~/esp/esp-idf の部分を適切に書き換えて欲しい．
+
+```shell
+$ source ~/esp/esp-idf/export.sh
+```
+
+make menuconfig で "Serial flasher config" と "mrubyc-esp32 Configuration" の項目を確認してから，make, make flash する．
+
++ "Serial flasher config" において，ESP32 マイコンのデバイス名を指定する．
++ "mrubyc-esp32 Configuration" において，ESP32 マイコンのどの機能を有効にするか選択する (動作確認の時は特に変更する必要はない)．
+
+```shell
+$ make menuconfig
+$ make
+$ make flash         
+```
+## メインプログラム (master.rb) のコンパイルと書き込み
+
+master.rb をコンパイル・実行してみる．"Hello World" を定期的に表示するだけのプログラムとなっている．
+
+```shell
+$ cat mrblib/master.rb
+
+  while true  
+    puts "Hello World!"  
+    sleep 5  
+  end  
+```
+
+make spiffs で書き込み，make monitor でモニタ出力，を行うことができる．
+モニタ出力を止めるときは Ctrl-] を打鍵する．
+```shell
+$ make spiffs monitor
+```
