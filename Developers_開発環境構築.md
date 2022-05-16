@@ -93,10 +93,12 @@ $ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
 $ cd mrubyc-esp32
 ```
 
-開発者モードへ変更. これは単に Makefile.dev を Makefile にリンクしているだけである．
+ESP-IDF の環境変数を export する．上記の通りにインストールしていれば ~/esp/esp-idf/export.sh に
+環境変数設定用のスクリプトが存在する．別のディレクトリに esp-idf をインストールした場合には，
+~/esp/esp-idf の部分を適切に書き換えて欲しい．
 
 ```shell
-$ make dev-mode
+$ source ~/esp/esp-idf/export.sh
 ```
 
 make menuconfig で "Serial flasher config" と "mrubyc-esp32 Configuration" の項目を確認してから，make, make flash する．
@@ -104,7 +106,7 @@ make menuconfig で "Serial flasher config" と "mrubyc-esp32 Configuration" の
 + "Serial flasher config" において，ESP32 マイコンのデバイス名を指定する．
 + "mrubyc-esp32 Configuration" において，ESP32 マイコンのどの機能を有効にするか選択する (動作確認の時は特に変更する必要はない)．
 
-```
+```shell
 $ make menuconfig
 $ make
 $ make flash         
