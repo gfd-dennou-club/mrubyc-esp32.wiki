@@ -54,6 +54,11 @@ master.rb を書き換えるたびに以下を実行する．
 
 ```
 $ make spiffs
+
+    Toolchain path: /home/user/.espressif/tools/xtensa-esp32-elf/esp-2020r3-8.4.0/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc
+    Toolchain version: esp-2020r3
+    Compiler version: 8.4.0
+    .... 以下略 ....
 ```
 
 ## モニタ出力の確認 
@@ -68,6 +73,14 @@ screen コマンドを終了させる時は，Ctrl-a k (コントロールキー
 
 ```
 $ screen /dev/ttyUSB0 115200
+
+  ...(中略)...
+
+  Hello World!
+  Hello World!
+  Hello World!
+
+  ...(以下略)...
 ```
 
 ### ESP-IDF の idf_monitor.py コマンドを利用する場合
@@ -79,4 +92,12 @@ ESP-IDF 環境がインストール済の場合には，make monitor (idf_monito
 ```shell
 $ source <ESP-IDF DIR>/export.sh
 $ make monitor
+
+  ...(中略)...
+
+  Hello World!
+  Hello World!
+  Hello World!
+
+  ...(以下略)...
 ```
