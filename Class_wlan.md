@@ -49,7 +49,7 @@ wlan.ifconfig()
 
 例: IP アドレスを取得
 ```ruby
-wlan.config('mac')     
+wlan.config('ip')     
 ```
 例: インタフェースの MAC アドレスを取得   
 ```ruby
