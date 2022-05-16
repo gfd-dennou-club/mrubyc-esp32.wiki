@@ -1,3 +1,8 @@
+## はじめに
+
+WLAN クラスのメソッドについては，[[Class_WLAN]] を参照されたい．
+
+
 ## Wi-Fi の接続
 
 mrblib/master.rb を以下のように編集する．make monitor でネットワークパラメタが表示されることを確認する.
