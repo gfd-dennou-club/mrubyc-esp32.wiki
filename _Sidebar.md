@@ -10,6 +10,7 @@
   + [[I2C|Class_I2C]]
   + [[SPI|Class_SPI]]
   + [[WiFi|Class_WLAN]]
+    + [[SNTP|Class_SNTP]]
 + サンプルプログラム
   + [[GPIO|Samples_GPIO]]
   + [[PWM|Samples_PWM]]
@@ -17,6 +18,7 @@
   + [[UART|Samples_UART]]
   + [[I2C|Samples_I2C]]
   + [[WiFi|Samples_WLAN]]
+    + [[SNTP|Samples_SNTP]]
   + その他
     + [[マルチタスク|Samples_multi-task]]
 
