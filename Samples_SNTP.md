@@ -14,8 +14,7 @@ time = SNTP.new()
 
 # 表示
 puts "現在時刻:"
-puts sprintf("%04d-%02d-%02d %02d:%02d:%02d", time.year, time.mon, time.mday, time.hour, time.m\
-in, time.sec)
+puts sprintf("%04d-%02d-%02d %02d:%02d:%02d", time.year, time.mon, time.mday, time.hour, time.min, time.sec)
 ```
 
 コンパイルと実行を行う.
