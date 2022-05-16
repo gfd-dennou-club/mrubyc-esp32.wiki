@@ -44,8 +44,8 @@ Ruby 1.9 以降は, Java と同様に, ソースコードをバイトコード
 
 mruby/c では Parser と Code Generator の部分 (mrbc コマンド) は mruby の実装をそのまま使用し,
 VM だけ独自のコンパクトな実装を用いている.
-詳細はmrubycで始めるオリジナルIoTデバイス作り(([[https://magazine.rubyist.net/articles/0059/0059-
-original_mrubyc_iot_device.html]])を参照のこと.
+詳細はmrubycで始めるオリジナルIoTデバイス作り
+([[https://magazine.rubyist.net/articles/0059/0059-original_mrubyc_iot_device.html]])を参照のこと.
 
 
 ## mruby/c による開発方法
@@ -74,18 +74,18 @@ mruby/c VM を書き込み済みのマイコンボードを使い, PC からバ�
 ![image](https://user-images.githubusercontent.com/32918854/168502038-e1801c58-9e26-428e-91c5-41def76cd765.png)
 
 
-## マイコン用の mruby/c の VM 作成
+#### VM のコンパイル
 
 マイコンで mruby/c を使う場合，マイコンの開発環境に mruby/c 関連のソースを加えて，VM をコンパイルすることになる．
-ESP32 マイコンの場合， ESP32 マイコンの公式開発環境 (ESP-IDF 環境, C 言語) のソースツリーに mruby/c 関連のソースコードを
-加え，C 言語と mruby/c コードを一緒にコンパイルする．この時，メインプログラムはあくまで C 言語側である．
+本リポジトリでは，ESP32 マイコンの公式開発環境 (ESP-IDF 環境, C 言語) のソースツリーに mruby/c 関連のソースコードを
+加え，C 言語と mruby/c コードを一緒にコンパイルしている．この時，メインプログラムはあくまで C 言語側である．
 なお，Ruby では RubyGems, mruby では mrbgems としてそれぞれライブラリ管理の仕組みが存在するが，
-mruby/c では同等な拡張ポイントはありません．
+mruby/c では同等な拡張ポイントはない．
 
-本リポジトリのディレクトリ構造は，ESP-IDF の標準形に準拠しています．
+本リポジトリのディレクトリ構造は，ESP-IDF の標準形に準拠している．
 main 以下に C 言語のファイル，components 以下にユーザの拡張ライブラリを置くことになっているため，
 mruby/c の VM を make するためのソースコードは components 以下に置いている．
-また，本リポジトリ独自の mruby/c ソースを置くためのディレクトリとして mrblib が用意されている．
+また，本リポジトリ独自の mruby/c ソースを置くためのディレクトリとして mrblib を用意している．
 
 ```
    $ tree -L 4 iotex-mrubyc-esp32/
