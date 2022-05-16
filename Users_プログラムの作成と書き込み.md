@@ -5,17 +5,48 @@
 
 ## 準備
 
-プログラムの作成と書き込みを行うためには，事前に「[[環境設定|Users_環境構築]]」を行う必要がある．と「[[VM書き込み|Users_VM書き込み]]」をする必要がある．
+プログラムの作成と書き込みを行うため，事前に以下を行う．
+
++「[[環境設定|Users_環境構築]]」
++「[[VM書き込み|Users_VM書き込み]]」
+
+### ESP32 マイコンのデバイス名の確認
+
+ESP32 マイコンは /dev/tty* というデバイス名で認識されていることが普通である. 
+/dev/tty* を調べ, "USB" と付くもの，もしくは，tty.<USB-Serial の型番> を探す. Linux の場合は /dev/ttyUSB0 となるのが普通である.
+
+```
+$ ls /dev/tty*
+
+  ...(略)...
+```
+
+もし，デバイス名が /dev/ttyUSB0 以外だった場合には，Makefile の "port0 = " の行を適切に修正する
+
+```
+# vi Makefile
+
+   # config
+   port0 = /dev/ttyUSB0    <--  ここを書き換える．
+```
+
 
 ## Ruby コードの作成
 
-mrblib/master.rb にコード書く．
+mrblib/master.rb にコード書く．とりあえず，定期的に Hello World を表示するプログラムを書いてみると良い．
 
 ```
 $ vi mrblib/master.rb
 
+     while true
+       puts "Hello World!"
+       sleep 5
+     end
+
    ....
 ```
+
+
 
 ## 作成した ruby コードのコンパイルと書き込み
 
