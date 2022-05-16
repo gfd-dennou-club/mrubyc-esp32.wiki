@@ -71,11 +71,11 @@ $ cat mrblib/master.rb
 VM に組み込む機能を選択する．
 make menuconfig で "Serial flasher config" と "mrubyc-esp32 Configuration" の項目を確認してから，make, make flash する．
 
-+ "Serial flasher config" において，ESP32 マイコンのデバイス名を指定する．
-+ "mrubyc-esp32 Configuration" において，ESP32 マイコンのどの機能を有効にするか選択する (動作確認の時は特に変更する必要はない)．
-
 ```shell
 $ make menuconfig
+
+   "Serial flasher config" において，ESP32 マイコンのデバイス名を指定する．
+   "mrubyc-esp32 Configuration" において，ESP32 マイコンのどの機能を有効にするか選択する (動作確認の時は特に変更する必要はない)．
 ```
 
 コンパイルする．make コマンドで実行できる．
@@ -84,18 +84,18 @@ $ make menuconfig
 $ make 
 ```
 
-## メインプログラム (master.rb) のコンパイルと書き込み
-
 ### マイコンへの書き込み
 
+マイコンの書き込み
+
 ```shell
-$ make menuconfig
-$ make
 $ make flash         
 ```
 
-make spiffs で書き込み，make monitor でモニタ出力，を行うことができる．
-モニタ出力を止めるときは Ctrl-] を打鍵する．
+make spiffs で master.rb をコンパイルしてマイコンに書き込む．
+さらに，make monitor でモニタ出力，を行うことができる．
+モニタ出力を止めるときは Ctrl-] を打鍵する．spiffs と monitor は同時に make の引数として与えることができる．
+
 ```shell
 $ make spiffs monitor
 ```
