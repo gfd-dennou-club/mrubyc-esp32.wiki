@@ -42,8 +42,6 @@ $ vi mrblib/master.rb
        puts "Hello World!"
        sleep 5
      end
-
-   ....
 ```
 
 
@@ -86,6 +84,7 @@ $ screen /dev/ttyUSB0 115200
 ### ESP-IDF の idf_monitor.py コマンドを利用する場合
 
 ESP-IDF 環境がインストール済の場合には，make monitor (idf_monitor.py コマンドの実行) でモニタ出力を確認することができる．
+monitor を終了するのは Ctrl-] (コントロールキーを押しながら ] キーを押す) である.
 
 以下の例の <ESP-IDF DIR> の部分は，自分の環境の ESP-IDF をインストールしたディレクトリに合わせて欲しい
 
