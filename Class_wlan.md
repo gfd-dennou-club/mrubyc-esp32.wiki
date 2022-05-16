@@ -36,7 +36,7 @@ sntp = SNTP.new( mode )
 ## 秒
 ### sntp.sec
 
-
+例
 ```ruby
 puts sprintf("%04d-%02d-%02d %02d:%02d:%02d", time.year, time.mon, time.mday, time.hour, time.min, time.sec)
 ```
