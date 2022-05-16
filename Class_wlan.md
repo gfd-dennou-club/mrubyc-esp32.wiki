@@ -1,13 +1,14 @@
 # WLAN
 
 ## Constructor
-### wlan = WLAN.new( mode ) 
+### wlan = WLAN.new( mode, flag ) 
 
 + mode : STA or AP (現在は STA のみサポート)
++ flag : インターフェイスのアクティブ化 (true or false)
 
 例
 ```ruby
-wlan = WLAN.new( mode ) 
+wlan = WLAN.new( mode, WLAN::ACTIVE )   
 ```
 
 ## インタフェースをアクティブ化
@@ -15,6 +16,7 @@ wlan = WLAN.new( mode )
 + flag : True
 
 ```ruby
+wlan = WLAN.new( mode ) 
 wlan.active(True)
 ```
 
