@@ -44,7 +44,7 @@ Ruby 1.9 以降は, Java と同様に, ソースコードをバイトコード
 
 mruby/c では Parser と Code Generator の部分 (mrbc コマンド) は mruby の実装をそのまま使用し,
 VM だけ独自のコンパクトな実装を用いている.
-詳細は[[mrubycで始めるオリジナルIoTデバイス作り|URL:https://magazine.rubyist.net/articles/0059/0059-
+詳細は[[mrubycで始めるオリジナルIoTデバイス作り|https://magazine.rubyist.net/articles/0059/0059-
 original_mrubyc_iot_device.html]]を参照のこと.
 
 
