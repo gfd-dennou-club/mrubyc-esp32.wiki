@@ -44,3 +44,22 @@ $ make spiffs
 ```
 $ screen /dev/ttyUSB0 115200
 ```
+
+## NTP サーバからの時刻取得
+
+```ruby
+sleep 0.1
+wlan = WLAN.new('STA')
+wlan.active(true)
+
+# connect
+wlan.connect("essid", "pass")
+
+# SNTP
+time = SNTP.new()
+
+# 表示
+puts "現在時刻:"
+puts sprintf("%04d-%02d-%02d %02d:%02d:%02d", time.year, time.mon, time.mday, time.hour, time.m\
+in, time.sec)
+```
