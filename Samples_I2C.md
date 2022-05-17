@@ -131,3 +131,28 @@ while true
   sleep(1)
 end
 ```
+
+### 補足
+
+RTC へ入力する時刻を，決め打ちではなく，メソッドの引数で指定する場合は，以下のように修正すると良い．
+但し，メソッドの入力値は 10 進数整数であることを前提としている．
+
+```
+def rtc2_set( i2c, year, mon, mday, wday, hour, min, sec )
+#  p year, mon, mday, wday, hour, min, sec
+
+  # BCDコードへ変換. 年(下2桁), 月, 日, 曜日, 時, 分, 秒
+  year0 = (year / 10).to_i(2) << 4 | (year % 10).to_i(2)
+  mon0  = (mon  / 10).to_i(2) << 4 | (mon  % 10).to_i(2)
+  mday0 = (mday / 10).to_i(2) << 4 | (mday % 10).to_i(2)
+  wday0 = (wday / 10).to_i(2) << 4 | (wday % 10).to_i(2)
+  hour0 = (hour / 10).to_i(2) << 4 | (hour % 10).to_i(2)
+  min0  = (min  / 10).to_i(2) << 4 | (min  % 10).to_i(2)
+  sec0  = (sec  / 10).to_i(2) << 4 | (sec  % 10).to_i(2)
+
+  i2c.writeto(@rtc_address, [0x00, sec0, min0, hour0|0x80, wday0, mday0, mon0, year0])
+  sleep 0.1
+  i2c.writeto(@rtc_address, [0xF0, 0x00])
+  sleep 0.1
+end
+```
