@@ -59,11 +59,12 @@ wlan.config('mac')
 ```
 
 ## 実行
-### invoke( url )
+### invoke( url ), access( url )
 * url : URL of a Web page
 
 ```ruby
 wlan.invoke( "http://www.gfd-dennou.org/" )
+wlan.access( "http://www.gfd-dennou.org/" )
 ```
 
 ## 注意
