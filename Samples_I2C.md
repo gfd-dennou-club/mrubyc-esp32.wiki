@@ -137,7 +137,7 @@ end
 RTC へ入力する時刻を，決め打ちではなく，メソッドの引数で指定する場合は，以下のように修正すると良い．
 但し，メソッドの入力値は 10 進数整数であることを前提としている．
 
-```
+```ruby
 def rtc2_set( i2c, year, mon, mday, wday, hour, min, sec )
 #  p year, mon, mday, wday, hour, min, sec
 
