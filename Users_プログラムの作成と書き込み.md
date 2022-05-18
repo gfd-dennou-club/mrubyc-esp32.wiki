@@ -30,6 +30,14 @@ $ ls /dev/tty*
    port0 = /dev/ttyUSB0    <--  ここを書き換える．
 ```
 
+## mrubyc-esp32 リポジトリへの移動
+
+VM の書き込みのために，すでに mrubyc-esp32 リポジトリを git clone していると思う．そのディレクトリに移動する．
+
+```
+$ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git    (既に行っていれば，再度行う必要はない)
+$ cd mrubyc-esp32
+```
 
 ## Ruby コードの作成
 
