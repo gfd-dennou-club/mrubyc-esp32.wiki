@@ -31,6 +31,9 @@ gps_pw.write(0)
 # GPS初期化 txPin = 17, rxPin = 16 のため uart_num = 2 とする
 gps = UART.new(2, 9600)
 
+# 出力をデフォルトに戻す
+gps.write("$PMTK314,-1*04\r\n")
+
 # データの到着まで少し待つ
 sleep 2
 
