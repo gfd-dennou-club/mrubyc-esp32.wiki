@@ -138,6 +138,7 @@ end
 
 上記の mrblib/loops/master.rb を修正し，10 秒間隔で UART.get してみる．
 
+```ruby
 # GPSの電源を入れる (高専ボードの場合に必要)
 gps_pw = GPIO.new(5, GPIO::OUT)
 gps_pw.write(0)
