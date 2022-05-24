@@ -22,7 +22,7 @@ GPS の使い方の詳細は以下を参照のこと
 + [[GPSのデータフォーマット|Samples_UART_GPS_format]]を参照のこと．
 + [[GPSのプログラミング (step by step)|Samples_UART_GPS_programming]]を参照のこと．
 
-### サンプル
+### サンプル (1)
 ```ruby
 # GPSの電源を入れる (高専ボードの場合に必要)
 gps_pw = GPIO.new(5, GPIO::OUT)
@@ -67,5 +67,51 @@ puts "> gps.gets"
 while true
   puts  gps.gets()
   sleep 1
+end
+```
+
+### サンプル (2)
+
+```ruby
+# GPS初期化 txPin = 17, rxPin = 16 のため uart_num = 2 とする
+gps = UART.new(2, 9600)
+
+# 出力を RMC に限定する.
+#gps.write("$PMTK314,-1*04\r\n")
+gps.write("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
+
+while true
+
+  # バッファをクリア
+  gps.clear_tx_buffer
+
+  # 3 秒間バッファに溜める
+  sleep 3
+
+  # データ取得・表示
+  lines = gps.read_nonblock(4096).split('$')
+  while true
+    line = lines.pop.split(',')
+    if line[0] == "GPRMC"
+      puts "*** #{line} ***"
+      puts "*** STATUS : #{line[2]} ***"
+      if line[2] == "A" && line.size == 13
+        puts "*** LAT  : #{line[3]} #{line[4]} ***"
+        puts "*** LNG  : #{line[5]} #{line[6]} ***"
+
+        year = "20#{line[9][4]}#{line[9][5]}"
+        mon  = "#{line[9][2]}#{line[9][3]}"
+        day  = "#{line[9][0]}#{line[9][1]}"
+
+        hour = "#{line[1][0]}#{line[1][1]}"
+        min  = "#{line[1][2]}#{line[1][3]}"
+        sec  = "#{line[1][4]}#{line[1][5]}"
+        puts "*** TIME : #{year}-#{mon}-#{day} #{hour}:#{min}:#{sec} UTC ***"
+      end
+      break
+    end
+  end
+
+  sleep 8
 end
 ```
