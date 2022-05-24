@@ -37,9 +37,14 @@ gps.write("$PMTK314,-1*04\r\n")
 # データの到着まで少し待つ
 sleep 2
 
-# read メソッドは最後の 1 行だけ表示される．
+# read メソッドで 100 バイト分のデータを受け取る
+# 指定したバイト数分のデータを受け取れない場合は nill が返る
 puts "> gps.read"
-p gps.read()
+p gps.read(100)
+
+# 入力データをclear_tx_bufferで消去する
+puts "> gps.clear_tx_buffer"
+gps.clear_tx_buffer
 
 # データの到着まで少し待つ
 sleep 2
@@ -56,4 +61,11 @@ gps.clear_tx_buffer
 # こちらは消去されているため何も表示されない
 puts "> gps.read_nonblock(4096)"
 puts gps.read_nonblock(4096)
+
+# 以下、到着したデータを 1 行ずつ読み込んで表示
+puts "> gps.gets"
+while true
+  puts  gps.gets()
+  sleep 1
+end
 ```
