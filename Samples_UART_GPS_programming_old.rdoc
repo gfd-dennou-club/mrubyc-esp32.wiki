@@ -333,3 +333,50 @@ mrblib/loops/master.rb を編集し，日時と緯度経度を LCD への出力�
      Latitude:   35.2982N
      Longitude:  133.015E
      .....(以下, 略).....
+
+
+### サンプル (2)
+
+```ruby
+# GPS初期化 txPin = 17, rxPin = 16 のため uart_num = 2 とする
+gps = UART.new(2, 9600)
+
+# 出力を RMC に限定する.
+#gps.write("$PMTK314,-1*04\r\n")
+gps.write("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
+
+while true
+
+  # バッファをクリア
+  gps.clear_tx_buffer
+
+  # 3 秒間バッファに溜める
+  sleep 3
+
+  # データ取得・表示
+  lines = gps.read_nonblock(4096).split('$')
+  while true
+    line = lines.pop.split(',')
+    if line[0] == "GPRMC"
+      puts "*** #{line} ***"
+      puts "*** STATUS : #{line[2]} ***"
+      if line[2] == "A" && line.size == 13
+        puts "*** LAT  : #{line[3]} #{line[4]} ***"
+        puts "*** LNG  : #{line[5]} #{line[6]} ***"
+
+        year = "20#{line[9][4]}#{line[9][5]}"
+        mon  = "#{line[9][2]}#{line[9][3]}"
+        day  = "#{line[9][0]}#{line[9][1]}"
+
+        hour = "#{line[1][0]}#{line[1][1]}"
+        min  = "#{line[1][2]}#{line[1][3]}"
+        sec  = "#{line[1][4]}#{line[1][5]}"
+        puts "*** TIME : #{year}-#{mon}-#{day} #{hour}:#{min}:#{sec} UTC ***"
+      end
+      break
+    end
+  end
+
+  sleep 8
+end
+```
