@@ -11,7 +11,7 @@ mrblib/master.rb を以下のように編集する．make monitor でネット�
 wlan = WLAN.new('STA', WLAN::ACTIVE)
 wlan.connect("essid", "pass")
 
-# ネットワークパラメタを定期的に表示
+# ネットワークパラメタを表示
 puts wlan.ifconfig
 puts wlan.config('ip')
 puts wlan.config('mac')
