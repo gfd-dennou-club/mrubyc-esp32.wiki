@@ -41,10 +41,10 @@ $ cd mrubyc-esp32
 
 ## Ruby コードの作成
 
-mrblib/master.rb にコード書く．とりあえず，定期的に Hello World を表示するプログラムを書いてみると良い．
+src/master.rb にコード書く．とりあえず，定期的に Hello World を表示するプログラムを書いてみると良い．
 
 ```
-$ vi mrblib/master.rb
+$ vi src/master.rb
 
      while true
        puts "Hello World!"
