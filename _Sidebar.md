@@ -25,5 +25,6 @@
 開発者向け
 + [[プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み]]
   + [[開発環境構築|Developers_開発環境構築]]
++ [[mruby/c のクラス作成チュートリアル (ESP32 マイコン版)|https://www.gfd-dennou.org/arch/iotex/es/mrubyc_2022/lecture_mrubyc-ext.htm]]
 + [[自作クラスの追加|Developers_自作クラスの追加]] 
 + [[他リポジトリで定義されたクラスの追加|Developers_gems]] 
