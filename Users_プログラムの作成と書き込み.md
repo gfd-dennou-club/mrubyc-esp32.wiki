@@ -39,9 +39,57 @@ $ cd mrubyc-esp32
 $ make vm-flash
 ```
 
-# プログラムの作成と実行
+# プログラムの作成と実行 [シングルタスク]
 
 mrubyc-esp32 ディレクトリ内でプログラムの作成・マイコンへの書き込み・モニタ出力を実行する．
+
+## Ruby コードの作成
+
+src/master.rb にコード書く．とりあえず，定期的に Hello World を表示するプログラムを書いてみると良い．
+
+```
+$ vi src/master.rb
+
+     while true
+       puts "Hello World!"
+       sleep 5
+     end
+```
+
+## 作成した ruby コードのコンパイルとマイコンへの書き込み
+
+master.rb を書き換えるたびにコンパイルとマイコンへの書き込みを実行する．これは make spiffs というコマンドでまとめて行うことができる．
+
+```
+$ make spiffs
+
+    Toolchain path: /home/user/.espressif/tools/xtensa-esp32-elf/esp-2020r3-8.4.0/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc
+    Toolchain version: esp-2020r3
+    Compiler version: 8.4.0
+    .... 以下略 ....
+```
+
+## モニタ出力の確認 
+
+モニタ出力の確認は make vm-monitor コマンドで行うことができる．なお，上記のコンパイルとマイコンへの書き込みと同時にモニタ出力を行いたい場合には，make spiffs vm-monitor とつなげて実行することができる．
+
+```
+$ make vm-monitor
+
+  ...(中略)...
+
+  Hello World!
+  Hello World!
+  Hello World!
+
+  ...(以下略)...
+```
+
+# プログラムの作成と実行 [マルチタスク]
+
+mrubyc-esp32 リポジトリで配布している VM はマルチタスクに対応している．
+src ディレクトリ以下の master.rb と slave.rb の 2 つに並行して動作させるプログラムを書きこめばよい．
+なお，シングルタスクでの動作に戻す場合は，src/slave.rb ファイルを空にすれば良い．
 
 ## Ruby コードの作成
 
