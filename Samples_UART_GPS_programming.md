@@ -2,7 +2,7 @@
 
 ## プログラム例と実行 (1)
 
-mrblib/loops/master.rb を以下のように編集して実行してみよ．
+src/master.rb を以下のように編集して実行してみよ．
 この例では, GPS のデフォルトの出力を確認する．
 
 ```ruby
@@ -36,7 +36,7 @@ end
 コンパイルと実行. デフォルトでは大量のセンテンスが表示されることがわかる.
 
 ```shell
-   $ make spiffs monitor
+   $ make spiffs vm-monitor
 
      ...(前略)......
      UART: driver was successfully installed
@@ -64,7 +64,7 @@ end
 
 ## プログラム例と実行 (2)
 
-上記の mrblib/loops/master.rb の 9 行目を修正し，RMC のセンテンスのみ表示する．
+上記の src/master.rb の 9 行目を修正し，RMC のセンテンスのみ表示する．
 GPS に送信するコマンド (UART.write の引数) の詳細は，
 ((<GPS のデータシート|URL:https://akizukidenshi.com/download/ds/taiyouyuden/GYSFDMAXB_spec_ae.pdf>))
 を参照すること．
@@ -101,7 +101,7 @@ end
 タイミングの問題で欠損が生じる (取り出したデータサイズがゼロ) の場合も見られる．
 
 ```shell
-   $ make spiffs monitor
+   $ make spiffs vm-monitor
 
      ...(前略)......
      start UART (mruby/c class)
@@ -136,7 +136,7 @@ end
 
 ## プログラム例と実行 (3)
 
-上記の mrblib/loops/master.rb を修正し，10 秒間隔で UART.get してみる．
+上記の src/master.rb を修正し，10 秒間隔で UART.get してみる．
 
 ```ruby
 # GPSの電源を入れる (高専ボードの場合に必要)
@@ -171,7 +171,7 @@ end
 これは GPS から受け取ったセンテンスはバッファに溜まっており，UART.get はバッファの最初の 1 行を読み出しているためである．
 
 ```shell
-   $ make spiffs monitor
+   $ make spiffs vm-monitor
 
      ...(前略)......
      UART: driver was successfully installed
@@ -187,7 +187,7 @@ end
 
 ## プログラム例と実行 (4)
 
-mrblib/loops/master.rb を編集し，バッファに溜まったセンテンスの最後の行を取り出して
+src/master.rb を編集し，バッファに溜まったセンテンスの最後の行を取り出して
 表示する. 具体的には，UART.read_nonblock でバッファに入っているデータを全部取り出し，
 $ 区切りで配列化し，配列の最後の要素だけを pop メソッドで取り出すようにしている.
 
@@ -227,7 +227,7 @@ end
 そのため，上記プログラムでは GPS からのデータの受け取りに 2 秒間費やしている．
 
 ```
-   $ make spiffs  monitor
+   $ make spiffs  vm-monitor
 
      ...(前略)......
      start RC8035SA (mruby/c class)
