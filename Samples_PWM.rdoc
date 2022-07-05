@@ -16,7 +16,7 @@ https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-
 
 == 圧電ブザー
 
-圧電ブザーが GPIO 15 ピンに接続している場合には，mrblib/master.rb に以下のように書く.
+圧電ブザーが GPIO 15 ピンに接続している場合には，src/master.rb に以下のように書く.
 
       1 pwm0 = PWM.new( 15 )
       2
@@ -35,14 +35,13 @@ https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-
 
    $ make spiffs
 
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 
-   $ screen /dev/ttyUSB0 115200
-
+   $ make vm-monitor
 
 == LED の明るさ変化
 
-LED が GPIO 13 に接続されている場合， LED の明るさを 10 秒間隔で変化させるためには mrblib/master.rb に以下のように書く.
+LED が GPIO 13 に接続されている場合， LED の明るさを 10 秒間隔で変化させるためには src/master.rb に以下のように書く.
 
      1  # LED の明るさを 10 秒間隔で変化させる．
      2
@@ -70,7 +69,6 @@ LED が GPIO 13 に接続されている場合， LED の明るさを 10 秒間�
 
    $ make spiffs
 
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 
-   $ screen /dev/ttyUSB0 115200
-
+   $ make vm-monitor
