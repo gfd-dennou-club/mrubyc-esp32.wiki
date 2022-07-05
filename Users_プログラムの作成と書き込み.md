@@ -20,8 +20,6 @@ $ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
 $ make flash-vm
 ```
 
-+ [[VM書き込み|Users_VM書き込み]]
-
 ### ESP32 マイコンのデバイス名の確認
 
 ESP32 マイコンは /dev/tty* というデバイス名で認識されていることが普通である. 
