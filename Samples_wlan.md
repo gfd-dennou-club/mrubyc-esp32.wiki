@@ -25,7 +25,7 @@ wlan.invoke( "http://www.gfd-dennou.org/" )
 $ make spiffs
 ```
 
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 ```
-$ screen /dev/ttyUSB0 115200
+$ make vm-monitor
 ```
