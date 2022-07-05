@@ -45,7 +45,7 @@ mrubyc-esp32 ディレクトリ内でプログラムの作成・マイコンへ�
 
 ## Ruby コードの作成
 
-src/master.rb にコード書く．とりあえず，定期的に Hello World を表示するプログラムを書いてみると良い．
+src/master.rb にコード書く．まずは定期的に Hello World を表示するプログラムを書いてみると良い．
 
 ```
 $ vi src/master.rb
@@ -71,7 +71,8 @@ $ make spiffs
 
 ## モニタ出力の確認 
 
-モニタ出力の確認は make vm-monitor コマンドで行うことができる．なお，上記のコンパイルとマイコンへの書き込みと同時にモニタ出力を行いたい場合には，make spiffs vm-monitor とつなげて実行することができる．
+モニタ出力の確認は make vm-monitor コマンドで行うことができる．モニタを終了する場合は Ctrl-] を打鍵すること (コントロールキーと ] キーを同時に押すこと)．
+なお，上記のコンパイルとマイコンへの書き込みと同時にモニタ出力を行いたい場合には，make spiffs vm-monitor とつなげて実行することができる．
 
 ```
 $ make vm-monitor
@@ -87,13 +88,14 @@ $ make vm-monitor
 
 # プログラムの作成と実行 [マルチタスク]
 
-mrubyc-esp32 リポジトリで配布している VM はマルチタスクに対応している．
-src ディレクトリ以下の master.rb と slave.rb の 2 つに並行して動作させるプログラムを書きこめばよい．
-なお，シングルタスクでの動作に戻す場合は，src/slave.rb ファイルを空にすれば良い．
+mrubyc-esp32 リポジトリで配布している VM はマルチタスクに対応している．マルチタスクで動かす場合には，
+src ディレクトリ以下の master.rb と slave.rb の 2 つに，並行して動作させるプログラムを書きこめばよい．
+なお，シングルタスクでの動作に戻す場合は，src/slave.rb ファイルの中身を全てコメントアウトすれば良い．
 
 ## Ruby コードの作成
 
-src/master.rb にコード書く．とりあえず，定期的に Hello World を表示するプログラムを書いてみると良い．
+src/master.rb にコード書く．マスターとスレーブで異なる周期で Hello World を表示するだけでなく，
+スレーブで設定した変数をマスターで表示するようにしてみる．なお，
 共有変数を使う場合は変数名の先頭に $ (ドル) 記号を付すこと．
 
 ```
@@ -102,7 +104,7 @@ $ vi src/master.rb
      $msg = "ESP32"
      while true 
        puts "hello world from #{$msg} (master)"
-       sleep 1
+       sleep 1   # 1 秒おき
      end
 
 $ vi src/slave.rb
@@ -117,7 +119,7 @@ $ vi src/slave.rb
          $msg = "peke"
        end
        i += 1
-       sleep 10
+       sleep 5   # 5 秒おき
      end
 ```
 
@@ -136,16 +138,39 @@ $ make spiffs
 
 ## モニタ出力の確認 
 
-モニタ出力の確認は make vm-monitor コマンドで行うことができる．なお，上記のコンパイルとマイコンへの書き込みと同時にモニタ出力を行いたい場合には，make spiffs vm-monitor とつなげて実行することができる．
+モニタ出力の確認は make vm-monitor コマンドで行うことができる．モニタを終了する場合は Ctrl-] を打鍵すること (コントロールキーと ] キーを同時に押すこと)．
+以下の例は，コンパイル・マイコンへの書き込み・モニタ出力を同時に行うものとなっている．
 
 ```
-$ make vm-monitor
+$ make spiffs vm-monitor
+
+  Toolchain path: /home/user/.espressif/tools/xtensa-esp32-elf/esp-2020r3-8.4.0/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc
+  Toolchain version: esp-2020r3
+  Compiler version: 8.4.0
 
   ...(中略)...
 
-  Hello World!
-  Hello World!
-  Hello World!
+   hello world from ESP32 (master)
+   hello world from ESP32 (slave) 1
+   hello world from peke (master)
+   hello world from peke (master)
+   hello world from peke (master)
+   hello world from peke (master)
+   hello world from ESP32 (slave) 2
+   hello world from hoge (master)
+   hello world from hoge (master)
+   hello world from hoge (master)
+   hello world from hoge (master)
+   hello world from hoge (master)
+   hello world from ESP32 (slave) 3
+   hello world from peke (master) 
+   hello world from peke (master)
+   hello world from peke (master)
+   hello world from peke (master)
+   hello world from peke (master)
+   hello world from ESP32 (slave) 4
+   hello world from hoge (master)
+   hello world from hoge (master)
 
   ...(以下略)...
 ```
