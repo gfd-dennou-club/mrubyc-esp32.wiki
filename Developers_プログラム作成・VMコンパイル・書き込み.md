@@ -16,6 +16,7 @@ mruby/c の VM を make するためのソースコードは components 以下�
 
      mrubyc-template-esp32/
      ├── Makefile
+     ├── bin                    実行ファイル
      ├── components             外部リポジトリから取り込んだソースの置き場
      │   └── mrubyc              mruby/c の VM のソースなど
    ..........(中略)...............
@@ -25,9 +26,14 @@ mruby/c の VM を make するためのソースコードは components 以下�
      │   └ mrbc_esp32_gpio.h
    ..........(中略)...............
      │   └── main.c            メインプログラム (C 言語側)
-     └── mrblib                リポジトリ独自の Ruby ソース置き場   
-         ├── master.rb　　　    メインプログラム (Ruby 側)
-         └── class             クラス定義
+     └── mrblib                リポジトリ独自の Ruby ソース置き場 (クラス定義)  
+     │   ├── adc.rb
+     │   ├── gpio.rb
+   ..........(中略)...............
+     └── src                   メインプログラム (Ruby 側)
+         ├── master.rb
+         └── slave.rb
+
 ```
 
 ## プログラム作成・VMコンパイル・書き込みのやり方
