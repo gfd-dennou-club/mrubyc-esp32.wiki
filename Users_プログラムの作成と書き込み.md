@@ -3,24 +3,13 @@
 また，本ドキュメントは OS として Linux (Debian) や Raspberry Pi を用いることを想定する．
 以下では初めの 1 歩として Hello World を表示させるための手順を示す．
 
-## 準備
+# 準備
 
 プログラムの作成と書き込みを行うため，事前に以下を行っておくこと．
 
 + [[実行環境設定|Users_環境構築]]
 
-
-## ライブラリの取得と VM の書き込み
-
-本リポジトリを git clone し，その後に firmware ディレクトリ以下に含まれている VM (*.bin) ファイルをマイコンへ書き込む．
-VM の書き込みは ESP32 マイコンに対して最初に 1 回実行すればよい． 
-
-```
-$ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
-$ make flash-vm
-```
-
-### ESP32 マイコンのデバイス名の確認
+## ESP32 マイコンのデバイス名の確認
 
 ESP32 マイコンは /dev/tty* というデバイス名で認識されていることが普通である. 
 /dev/tty* を調べ, "USB" と付くもの，もしくは，tty.<USB-Serial の型番> を探す. Linux の場合は /dev/ttyUSB0 となるのが普通である.
@@ -37,13 +26,20 @@ $ ls /dev/tty*
 $ export ESP32PORT=/dev/ttyUSB1
 ```
 
-## mrubyc-esp32 リポジトリへの移動
+## ライブラリの取得と VM の書き込み
 
-VM の書き込みのために，すでに mrubyc-esp32 リポジトリを git clone しているはずなので，そこに移動する．
+本リポジトリを git clone し，その後に firmware ディレクトリ以下に含まれている VM (*.bin) ファイルをマイコンへ書き込む．
+VM の書き込みは ESP32 マイコンに対して最初に 1 回実行すればよい． 
 
 ```
+$ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
 $ cd mrubyc-esp32
+$ make vm-flash
 ```
+
+# プログラムの作成と実行
+
+mrubyc-esp32 ディレクトリ内でプログラムの作成・マイコンへの書き込み・モニタ出力を実行する．
 
 ## Ruby コードの作成
 
@@ -58,9 +54,9 @@ $ vi src/master.rb
      end
 ```
 
-## 作成した ruby コードのコンパイルと書き込み
+## 作成した ruby コードのコンパイルとマイコンへの書き込み
 
-master.rb を書き換えるたびに以下を実行する．
+master.rb を書き換えるたびにコンパイルとマイコンへの書き込みを実行する．これは make spiffs というコマンドでまとめて行うことができる．
 
 ```
 $ make spiffs
@@ -73,8 +69,10 @@ $ make spiffs
 
 ## モニタ出力の確認 
 
+モニタ出力の確認は make vm-monitor コマンドで行うことができる．なお，上記のコンパイルとマイコンへの書き込みと同時にモニタ出力を行いたい場合には，make spiffs vm-monitor とつなげて実行することができる．
+
 ```
-$ make monitor-vm
+$ make vm-monitor
 
   ...(中略)...
 
