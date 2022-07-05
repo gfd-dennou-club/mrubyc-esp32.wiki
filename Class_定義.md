@@ -17,9 +17,8 @@ https://www.s-itoc.jp/activity/research/mrubyc/mrubyc_docs/library
   + [[UART|Class_UART]]
   + [[I2C|Class_I2C]]
   + [[SPI|Class_SPI]]
-+ Wi-FI
-
-
++ [[WiFi|Class_WLAN]]
+  + [[SNTP|Class_SNTP]]
 
 
 
