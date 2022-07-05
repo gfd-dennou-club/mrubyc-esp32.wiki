@@ -4,7 +4,7 @@ ADC クラスのメソッドについては，[[Class_ADC]] を参照された�
 
 == サーミスタ温度計での測定
 
-[[教育ボードのサーミスタ温度計|Board_サーミスタ温度計]] を使う場合には，mrblib/master.rb に以下のように書く.
+[[教育ボードのサーミスタ温度計|Board_サーミスタ温度計]] を使う場合には，src/master.rb に以下のように書く.
 
      1  # A/D 変換 初期化
      2  adc = ADC.new( 39, ADC::ATTEN_11DB, ADC::WIDTH_12BIT )
@@ -40,5 +40,5 @@ ADC クラスのメソッドについては，[[Class_ADC]] を参照された�
 
 モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
 
-   $ screen /dev/ttyUSB0 115200
+   $ make vm-monitor
 
