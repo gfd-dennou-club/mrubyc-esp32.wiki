@@ -33,6 +33,7 @@ $ make gems
 
 $ make
 $ make flash
+$ make spiffs monitor
 ```
 
 
@@ -46,7 +47,6 @@ i2c = I2C.new(22, 21)
 
 # LCD 初期化
 lcd = AQM0802A.new(i2c)
-lcd.setup
 
 # RTC 初期化. 時刻設定
 rtc = RX8035SA.new(i2c)
