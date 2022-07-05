@@ -6,7 +6,7 @@
 
 ```
 # apt update
-# apt install ruby screen
+# apt install ruby
 ```
 
 ## USB デバイスのアクセス権限の設定
