@@ -8,6 +8,18 @@
 プログラムの作成と書き込みを行うため，事前に以下を行う．
 
 + [[環境設定|Users_環境構築]]
+
+
+## ライブラリの取得と VM の書き込み
+
+本リポジトリを git clone し，その後に firmware ディレクトリ以下に含まれている VM (*.bin) ファイルをマイコンへ書き込む．
+VM の書き込みは ESP32 マイコンに対して最初に 1 回実行すればよい． 
+
+```
+$ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
+$ make flash-vm
+```
+
 + [[VM書き込み|Users_VM書き込み]]
 
 ### ESP32 マイコンのデバイス名の確認
