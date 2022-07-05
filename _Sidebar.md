@@ -18,8 +18,6 @@
   + [[I2C|Samples_I2C]]
   + [[WiFi|Samples_WLAN]]
     + [[SNTP|Samples_SNTP]]
-  + その他
-    + [[マルチタスク|Samples_multi-task]]
 
 開発者向け
 + [[プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み]]
