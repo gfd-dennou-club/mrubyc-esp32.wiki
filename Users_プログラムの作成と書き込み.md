@@ -94,13 +94,30 @@ src ディレクトリ以下の master.rb と slave.rb の 2 つに並行して�
 ## Ruby コードの作成
 
 src/master.rb にコード書く．とりあえず，定期的に Hello World を表示するプログラムを書いてみると良い．
+共有変数を使う場合は変数名の先頭に $ (ドル) 記号を付すこと．
 
 ```
 $ vi src/master.rb
 
+     $msg = "ESP32"
+     while true 
+       puts "hello world from #{$msg} (master)"
+       sleep 1
+     end
+
+$ vi src/slave.rb
+
+     i = 1
      while true
-       puts "Hello World!"
-       sleep 5
+       puts "hello world from ESP32 (slave) #{i}"
+
+       if ( i % 2 == 0 )
+         $msg = "hoge"
+       else
+         $msg = "peke"
+       end
+       i += 1
+       sleep 10
      end
 ```
 
