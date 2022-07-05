@@ -10,7 +10,7 @@ GPIO クラスのメソッドについては，[[Class_GPIO]] を参照された
 == L チカ
 
 電子工作における Hello World と言える L チカを実行するためのプログラムを作成する.
-mrblib/master.rb に以下のように書く. これは 1 番目の LED (GPIO 13) を
+src/master.rb に以下のように書く. これは 1 番目の LED (GPIO 13) を
 1 秒毎に点灯・消灯するプログラムになっている．
 
       1 led1 = GPIO.new( 13, GPIO::OUT )
@@ -32,13 +32,14 @@ mrblib/master.rb に以下のように書く. これは 1 番目の LED (GPIO 13
 
    $ make spiffs
 
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 
-   $ screen /dev/ttyUSB0 115200
+   $ make vm-monitor
 
 == L チカ (2)
 
 PIN クラスを用いて同様のプログラムを作成できる．
+src/master.rb に以下のように書く.
 
       1 led1 = PIN.new( 12, PIN::OUT )
       2
@@ -59,14 +60,14 @@ PIN クラスを用いて同様のプログラムを作成できる．
 
    $ make spiffs monitor
 
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 
-   $ screen /dev/ttyUSB0 115200
+   $ make vm-monitor
 
 == L チカとスイッチ
 
 スイッチと LED を連動させたプログラムを書く.
-mrblib/master.rb に以下のように書く.
+src/master.rb に以下のように書く.
 
      1  led1 = GPIO.new( 13, GPIO::OUT )
      2  sw1  = GPIO.new( 34, GPIO::IN, GPIO::PULL_UP )
@@ -90,6 +91,6 @@ mrblib/master.rb に以下のように書く.
 
    $ make spiffs
 
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
+モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 
-   $ screen /dev/ttyUSB0 115200
+   $ make vm-monitor
