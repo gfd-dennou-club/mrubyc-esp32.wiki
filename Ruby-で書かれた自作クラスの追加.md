@@ -25,10 +25,25 @@ while true
 end
 ```
 
-3. コンパイルとマイコンへの書き込み
+3. コンパイルとマイコンへの書き込み 
 
 ```shell
 $ make flash
-$ make spiffs monitor
+$ make spiffs 
+```
+
+出力の確認．出力確認を終了する場合は Ctrl-] を打鍵する．
+
+```shell
+$ make monitor
+
+   ...(略)...
+   SPIFFS mode
+   Hello World
+   Hello World
+   Hello World
+   Hello World
+   Hello World
+   Hello World
 ```
 
