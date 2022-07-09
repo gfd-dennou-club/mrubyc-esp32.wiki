@@ -1,7 +1,9 @@
 ## はじめに
 
-デバイス用クラスとして以下を用意している (2022/05/16 現在)
+液晶モニタ AQM0802A とリアルタイムクロック RX8035SA 用のリポジトリとの連携のやり方について述べる．
 
++ [[液晶モニタ AQM0802A|https://github.com/gfd-dennou-club/mrubyc-gem-aqm0802a.git]]
++ [[リアルタイムクロック RX8035SA|https://github.com/gfd-dennou-club/mrubyc-gem-rx8035sa.git]]
 
 ## 手順
 
