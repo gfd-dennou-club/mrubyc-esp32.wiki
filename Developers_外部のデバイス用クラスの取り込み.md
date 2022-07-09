@@ -52,12 +52,27 @@ $ make flash
 $ make spiffs monitor
 ```
 
+なお，リンクを削除する場合は以下のようにする．
+
+```shell
+$ make gems-clean
+
+Toolchain path: /home/user/.espressif/tools/xtensa-esp32-elf/esp-2020r3-8.4.0/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc
+Toolchain version: esp-2020r3
+Compiler version: 8.4.0
+Python requirements from /home/user/esp/esp-idf/requirements.txt are satisfied.
+** remove symlinks **
+mrblib/rc8035sa.rb
+mrblib/aqm0802a.rb
+
+** main/main.c is initialized **
+```
 
 ## プログラム例
 
 src/master.rb
 
-```
+```ruby
 # coding: utf-8
 
 #I2C 初期化
