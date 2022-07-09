@@ -1,6 +1,6 @@
 ## 追加方法
 
-1. Ruby で書かれた自作クラスを追加する．例として自作クラスの名前を greeter.rb とする．作成した greeter.rb は，mrblib/ ディレクトリ以下に設置する．
+### 1. Ruby で書かれた自作クラスを追加する．例として自作クラスの名前を greeter.rb とする．作成した greeter.rb は，mrblib/ ディレクトリ以下に設置する．
 
 mrblib/greeter.rb
 
@@ -12,7 +12,7 @@ class Greeter
 end
 ```
 
-2. greeter.rb で定義した Greeter クラスを用いたメインプログラムを作成する．
+### 2. greeter.rb で定義した Greeter クラスを用いたメインプログラムを作成する．
 
 src/master.rb
 
@@ -25,7 +25,7 @@ while true
 end
 ```
 
-3. コンパイルとマイコンへの書き込み 
+### 3. コンパイルとマイコンへの書き込み 
 
 ```shell
 $ make flash
