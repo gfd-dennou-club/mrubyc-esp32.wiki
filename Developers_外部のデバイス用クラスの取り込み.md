@@ -7,6 +7,9 @@
 
 ## 手順
 
+本体のリポジトリ (mrubyc-esp32) の components ディレクトリ以下に，
+デバイス用のリポジトリを展開する．
+
 ```shell
 $ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
 $ cd mrubyc-esp32
@@ -16,8 +19,17 @@ $ git clone https://github.com/gfd-dennou-club/mrubyc-gem-rx8035sa.git
 $ git clone https://github.com/gfd-dennou-club/mrubyc-gem-aqm0802a.git
 ```
 
-```
+(必要なら) ESP-IDF の環境設定を読み込む
+
+```shell
 $ source  ~/esp/esp-idf/export.sh
+```
+
+デバイス用のリポジトリに含まれる Ruby クラス用ファイルを mrblib 以下にリンクする．
+これは make gems コマンドで一括実行できる．
+
+```shell
+$ cd ..
 $ make gems
 
    *** make links (.rb) ***
@@ -31,9 +43,11 @@ $ make gems
    #include "models/rc8035sa.h"
      mrbc_create_task( aqm0802a, 0 );
      mrbc_create_task( rc8035sa, 0 );
+```
 
+コンパイルと書き込み・実行，モニター
 
-$ make
+```shell
 $ make flash
 $ make spiffs monitor
 ```
