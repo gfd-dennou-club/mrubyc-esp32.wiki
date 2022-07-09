@@ -23,7 +23,5 @@
 + [[プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み]]
   + [[ESP-IDF 環境構築|Developers_開発環境構築]]
   + [[実行環境構築|Users_環境構築]]
-+ 自作クラスの追加
-  + [[参考：mruby/c のクラス作成チュートリアル (ESP32 マイコン版)|https://www.gfd-dennou.org/arch/iotex/es/mrubyc_2022/lecture_mrubyc-ext.htm]]
-  + [[参考：Ruby のクラス作成チュートリアル|https://www.gfd-dennou.org/arch/iotex/es/mrubyc_2022/lecture_ruby-ext.htm]]
++ [[Ruby で書かれた自作クラスの追加]]
 + [[他リポジトリで定義されたクラスの追加|Developers_外部のデバイス用クラスの取り込み]] 
