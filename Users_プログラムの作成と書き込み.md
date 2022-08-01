@@ -27,7 +27,7 @@ $ ls /dev/tty*
 もし，デバイス名が /dev/ttyUSB0 以外だった場合には，環境変数 ESP32PORT を設定すること (もしくは，Makefile の "port0 = " の行を適切に修正すること)．
 
 ```
-$ export ESP32PORT=/dev/ttyUSB1
+$ export PORT=/dev/ttyUSB1
 ```
 
 ### ライブラリの取得と VM の書き込み
