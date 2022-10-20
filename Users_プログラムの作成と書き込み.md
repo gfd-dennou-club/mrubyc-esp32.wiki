@@ -38,7 +38,7 @@ VM の書き込みは ESP32 マイコンに対して最初に 1 回実行すれ�
 ```
 $ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
 $ cd mrubyc-esp32
-$ make vm-flash
+$ make flash-vm
 ```
 
 ## 4. プログラムの作成と実行 [シングルタスク]
