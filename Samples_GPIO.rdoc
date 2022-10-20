@@ -34,7 +34,7 @@ src/master.rb に以下のように書く. これは 1 番目の LED (GPIO 13) �
 
 モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 
-   $ make vm-monitor
+   $ make spiffs-monitor
 
 == L チカ (2)
 
@@ -58,11 +58,11 @@ src/master.rb に以下のように書く.
 
 コンパイルと実行を行う.
 
-   $ make spiffs monitor
+   $ make spiffs spiffs-monitor
 
 モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 
-   $ make vm-monitor
+   $ make spiffs-monitor
 
 == L チカとスイッチ
 
@@ -93,4 +93,4 @@ src/master.rb に以下のように書く.
 
 モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 
-   $ make vm-monitor
+   $ make spiffs-monitor
