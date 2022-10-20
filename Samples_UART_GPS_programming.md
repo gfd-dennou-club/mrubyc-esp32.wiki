@@ -36,7 +36,7 @@ end
 コンパイルと実行. デフォルトでは大量のセンテンスが表示されることがわかる.
 
 ```shell
-   $ make spiffs vm-monitor
+   $ make spiffs spiffs-monitor
 
      ...(前略)......
      UART: driver was successfully installed
@@ -101,7 +101,7 @@ end
 タイミングの問題で欠損が生じる (取り出したデータサイズがゼロ) の場合も見られる．
 
 ```shell
-   $ make spiffs vm-monitor
+   $ make spiffs spiffs-monitor
 
      ...(前略)......
      start UART (mruby/c class)
@@ -171,7 +171,7 @@ end
 これは GPS から受け取ったセンテンスはバッファに溜まっており，UART.get はバッファの最初の 1 行を読み出しているためである．
 
 ```shell
-   $ make spiffs vm-monitor
+   $ make spiffs spiffs-monitor
 
      ...(前略)......
      UART: driver was successfully installed
@@ -227,7 +227,7 @@ end
 そのため，上記プログラムでは GPS からのデータの受け取りに 2 秒間費やしている．
 
 ```
-   $ make spiffs  vm-monitor
+   $ make spiffs  spiffs-monitor
 
      ...(前略)......
      start RC8035SA (mruby/c class)
