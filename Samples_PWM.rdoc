@@ -37,7 +37,7 @@ https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-
 
 モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 
-   $ make vm-monitor
+   $ make spiffs-monitor
 
 == LED の明るさ変化
 
@@ -71,4 +71,4 @@ LED が GPIO 13 に接続されている場合， LED の明るさを 10 秒間�
 
 モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
 
-   $ make vm-monitor
+   $ make spiffs-monitor
