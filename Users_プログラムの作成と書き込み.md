@@ -144,7 +144,7 @@ $ make spiffs
 以下の例は，コンパイル・マイコンへの書き込み・モニタ出力を同時に行うものとなっている．
 
 ```
-$ make spiffs vm-monitor
+$ make spiffs spiffs-monitor
 
   Toolchain path: /home/user/.espressif/tools/xtensa-esp32-elf/esp-2020r3-8.4.0/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc
   Toolchain version: esp-2020r3
