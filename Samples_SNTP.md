@@ -27,6 +27,6 @@ $ make spiffs
 
 モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-a k で終了できる．
 ```
-$ make vm-monitor
+$ make spiffs-monitor
 ```
 
