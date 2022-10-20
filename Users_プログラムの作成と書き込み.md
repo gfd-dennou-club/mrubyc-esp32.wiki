@@ -77,7 +77,7 @@ $ make spiffs
 なお，上記のコンパイルとマイコンへの書き込みと同時にモニタ出力を行いたい場合には，make spiffs vm-monitor とつなげて実行することができる．
 
 ```
-$ make vm-monitor
+$ make spiffs-monitor
 
   ...(中略)...
 
