@@ -28,14 +28,6 @@ src/master.rb に以下のように書く. これは 1 番目の LED (GPIO 13) �
   * mrblib/models 以下に置かれているクラスについては明示的に require しなくて良い.
 * 3~9 行目: while 文で led の on と off を繰り返す.
 
-コンパイルと実行を行う.
-
-   $ make spiffs
-
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
-
-   $ make spiffs-monitor
-
 == L チカ (2)
 
 PIN クラスを用いて同様のプログラムを作成できる．
@@ -55,14 +47,6 @@ src/master.rb に以下のように書く.
   * GPIO クラスが定義されたファイルは, mrblib/models/pin.rb である
   * mrblib/models 以下に置かれているクラスについては明示的に require しなくて良い.
 * 3~9 行目: while 文で led の on と off を繰り返す.
-
-コンパイルと実行を行う.
-
-   $ make spiffs spiffs-monitor
-
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
-
-   $ make spiffs-monitor
 
 == L チカとスイッチ
 
@@ -86,11 +70,3 @@ src/master.rb に以下のように書く.
 * 1 行目: LED の接続されているピン (GPIO 13) を出力に設定.
 * 2 行目: スイッチの接続されているピン (GPIO 34) を入力に設定. プルアップする.
 * 4~13 行目: while 文でスイッチがオン (値が1) の時に led を on にしている.
-
-コンパイルと実行を行う.
-
-   $ make spiffs
-
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
-
-   $ make spiffs-monitor
