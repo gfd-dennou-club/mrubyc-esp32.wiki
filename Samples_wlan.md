@@ -20,12 +20,3 @@ puts wlan.config('mac')
 wlan.invoke( "http://www.gfd-dennou.org/" )
 ```
 
-コンパイルと実行を行う.
-```
-$ make spiffs
-```
-
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
-```
-$ make spiffs-monitor
-```
