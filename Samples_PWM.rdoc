@@ -32,14 +32,6 @@ https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-
 * 4 行目: デューティー比の設定. 512 / 1024 = 50%
   * デフォルト 10 bit = 1024.
 
-コンパイルと実行を行う.
-
-   $ make spiffs
-
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
-
-   $ make spiffs-monitor
-
 == LED の明るさ変化
 
 LED (GPIO 13) の明るさを 10 秒間隔で変化させる
