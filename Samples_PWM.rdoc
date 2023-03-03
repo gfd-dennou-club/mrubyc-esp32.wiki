@@ -16,20 +16,20 @@ https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-
 
 == 圧電ブザー
 
-圧電ブザーが GPIO 15 ピンに接続している場合には，src/master.rb に以下のように書く.
+圧電ブザーを鳴らすプログラムの例．
 
       1 pwm0 = PWM.new( 15 )
       2
-      3 pwm0.freq(5000)
+      3 pwm0.freq(500)
       4 pwm0.duty(512)
       5 sleep 10
       6 pwm0.deinit
 
 * 1 行目: インスタンスの作成. スピーカの接続されているピン (GPIO 15) を使う設定に.
   * クラスの定義は mrblib/models/pwm.rb
-* 3 行目: 周波数の設定
+* 3 行目: 周波数の設定．500Hz に．
 * 4 行目: デューティー比の設定. 512 / 1024 = 50%
-  * 現在はデフォルト 10 bit = 1024.
+  * デフォルト 10 bit = 1024.
 
 コンパイルと実行を行う.
 
@@ -41,7 +41,7 @@ https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-
 
 == LED の明るさ変化
 
-LED が GPIO 13 に接続されている場合， LED の明るさを 10 秒間隔で変化させるためには src/master.rb に以下のように書く.
+LED (GPIO 13) の明るさを 10 秒間隔で変化させる
 
      1  # LED の明るさを 10 秒間隔で変化させる．
      2
@@ -65,10 +65,3 @@ LED が GPIO 13 に接続されている場合， LED の明るさを 10 秒間�
      20   sleep 0.2
      21 end
 
-コンパイルと実行を行う.
-
-   $ make spiffs
-
-モニタ出力を確認する場合は，以下のコマンドを実行する．Ctrl-] で終了できる．
-
-   $ make spiffs-monitor
