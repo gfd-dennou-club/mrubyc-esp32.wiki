@@ -21,7 +21,7 @@ https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-
 
       1 pwm0 = PWM.new( 15 )
       2
-      3 pwm0.freq(500)
+      3 pwm0.frequency(500)
       4 pwm0.duty(512)
       5 sleep 10
       6 pwm0.deinit
