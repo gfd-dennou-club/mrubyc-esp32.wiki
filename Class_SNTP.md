@@ -14,18 +14,29 @@ sntp = SNTP.new( mode )
 
 ## 時刻の再取得
 ### set
-
+```ruby
+sntp.set
+```
 ## 文字列で日付を返す
-### str_date #=> 2022-01-02
-
+### str_date 
+```ruby
+sntp.str_date #=> 2022-01-02
+```
 ## 文字列で時刻を返す
-### str_time #=> 22:10:33
-
+### str_time
+```ruby
+sntp.str_time #=> 22:10:33
+```
 ## 文字列でに日時を返す
-### str_time  #=>20220102221033
-
+### str_datetime
+```ruby
+sntp.str_datetime  #=>20220102221033
+```
 ## 日時の配列を返す
 ### datetime
+```ruby
+sntp.datetime  #=>[2022, 1, 2, 22, 10, 33]
+```
 
 ## 年 (4 桁)
 ### sntp.year
