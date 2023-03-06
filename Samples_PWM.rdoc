@@ -19,18 +19,22 @@ https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-
 
 圧電ブザーを鳴らすプログラムの例．
 
-      1 pwm0 = PWM.new( 15 )
+      1  pwm0 = PWM.new( 15 )
       2
-      3 pwm0.frequency(500)
-      4 pwm0.duty(512)
-      5 sleep 10
-      6 pwm0.deinit
+      3  pwm0.freq(440)
+      4  pwm0.duty(512)
+      5  sleep 5
+      6
+      7 pwm0.deinit
 
 * 1 行目: インスタンスの作成. スピーカの接続されているピン (GPIO 15) を使う設定に.
   * クラスの定義は mrblib/models/pwm.rb
-* 3 行目: 周波数の設定．500Hz に．
+* 3 行目: 周波数の設定．440Hz に．
 * 4 行目: デューティー比の設定. 512 / 1024 = 50%
   * デフォルト 10 bit = 1024.
+* 7 行目：音を止める
+
+もし，うまく音が鳴らない場合は，1 行目の後に sleep を入れると解消される場合がある．
 
 == LED の明るさ変化
 
