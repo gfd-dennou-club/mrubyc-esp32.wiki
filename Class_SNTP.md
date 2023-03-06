@@ -39,28 +39,28 @@ sntp.datetime  #=>[2022, 1, 2, 22, 10, 33]
 ```
 
 ## 年 (4 桁)
-### sntp.year
+### year
 
 ## 年 (2 桁)
-### sntp.year2
+### year2
 
 ## 月
-### sntp.mon
+### mon
 
 ## 日
-### sntp.mday
+### mday
 
 ## 曜日
-### sntp.wday
+### wday
 
 ## 時
-### sntp.hour
+### hour
 
 ## 分
-### sntp\.min
+### min
 
 ## 秒
-### sntp.sec
+### sec
 
 例
 ```ruby
