@@ -15,9 +15,9 @@
 adc1 = ADC.new( 39, ADC::ATTEN_11DB, ADC::WIDTH_9BIT ) 
      # create ADC object on ADC pin
      # set 11dB input attenuation (voltage range roughly 0.0v - 3.6v)
-     # 第 2 引数: 計測可能範囲を 0 ~ 3.3 V に設定 (ADC::ATTEN_11DB).  
+     # 第 2 引数: 計測可能範囲を 0 ~ 3.6 V に設定 (ADC::ATTEN_11DB).  
      # set 9 bit return values (returned range 0-511) across voltage range 0.0v - 1.0v
-     # 第 3 引数: AD 変換の解像度を 12 bit => 0 ~ 3.3 V の範囲を 0 ~ 4095 を対応させて計測 (ADC::WIDTH_12BIT).
+     # 第 3 引数: AD 変換の解像度を 12 bit => 0 ~ 3.6 V の範囲を 0 ~ 4095 を対応させて計測 (ADC::WIDTH_12BIT).
 ```
 
 ## 入力
