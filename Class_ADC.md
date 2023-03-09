@@ -23,7 +23,7 @@ adc1 = ADC.new( 39, ADC::ATTEN_11DB, ADC::WIDTH_9BIT )
 ## 入力
 ### read() -> Float
 
-ADC が出力した整数値を、物理量（通常は電圧値）に変換して返します。
+ADC が出力した整数値を、物理量（通常は電圧値, 単位 mV）に変換して返します。
 
 例 
 ```ruby
