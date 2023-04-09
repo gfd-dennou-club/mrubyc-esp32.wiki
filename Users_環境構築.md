@@ -25,10 +25,10 @@ $ sudo pip install esptool
 ```
 ## mruby のビルド
 
-mruby は ver. 2.1.0 をインストールする．本 mrubyc-esp32 リポジトリが mruby-2.1.0 に依存しているからである．
+mruby は ver. 3.1.0 をインストールする．本 mrubyc-esp32 リポジトリが mruby-3.1.0 に依存しているからである (2023/04/09 に master を切り替え)．
   
 ```
-$ git clone -b 2.1.0 https://github.com/mruby/mruby.git
+$ git clone -b 3.1.0 https://github.com/mruby/mruby.git
 $ cd mruby
 $ ./minirake
 $ sudo cp bin/* /usr/local/bin/
