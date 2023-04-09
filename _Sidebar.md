@@ -21,7 +21,7 @@
 開発者向け
 + [[プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み]]
   + [[ESP-IDF 環境構築|Developers_開発環境構築]]
-  + [[mruby/c 環境構築|Developers_環境構築]]
+  + [[mruby/c 環境構築|Developers_mrubyc環境構築]]
 + [[Ruby で書かれた自作クラスの追加]]
 + [[他リポジトリで定義されたクラスの追加|Developers_外部のデバイス用クラスの取り込み]] 
 + [[参考]]
