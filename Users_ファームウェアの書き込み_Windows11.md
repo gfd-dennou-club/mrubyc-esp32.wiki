@@ -1,0 +1,43 @@
+## 1. はじめに
+
+また，本ドキュメントは OS として Windows11 を用いることを想定する．
+以下では初めの 1 歩として Hello World を表示させるための手順を示す．
+
+## 2. デバイス名の確認
+
+マイコンを USB ケーブルで接続した後，「デバイスマネージャー」を起動する．「ポート (COM と LPT)」を開き，USB Serial Port に書かれている COM* (* は数字) を確認する．
+以下の例では COM10 である．
+
+![image](https://user-images.githubusercontent.com/32918854/230893166-40a6e88f-dc2d-4751-b957-8ac13bf8cd08.png)
+
+## 3. マイコンへのファームウェアの書き込み
+
+### 3.1 ファームウェアの取得
+
+本リポジトリの zip (mrubyc-esp32-master.zip) を自分のパソコンに Download する．zip ファイルを展開し，firmware フォルダの中に複数の .bin ファイルが存在することを確認する．
+
+![image](https://user-images.githubusercontent.com/32918854/230895328-a22233cd-08c0-4d4a-a357-de86fc4a35b6.png)
+
+### 3.2 書き込みツールの取得
+
+ESP32 マイコンのメーカである espressif の Web ページから，「Support > Download > Tools」を選択すると，以下のような[ダウンロードページ (https://www.espressif.com/en/support/download/other-tools)](https://www.espressif.com/en/support/download/other-tools)が開く．
+この「Flash Download Tools」を自分のパソコンにダウンロードする．
+
+![image](https://user-images.githubusercontent.com/32918854/230893787-d29ff642-3486-4f75-8a25-4fa89922ec2f.png)
+
+### 3.3 書き込みツールの利用
+
+espressif のページからダウンロードした zip ファイルを展開し，flash_download_tool_XXX.exe (XXX はバージョン名) を実行する．
+起動したら，最初の画面で，ChipType : ESP32, WorkMode : Develop を選択する．
+![image](https://user-images.githubusercontent.com/32918854/230896122-5a87b18c-a131-41af-8422-5bf103a7d834.png)
+
+次にツール画面で，3.1 節でダウンロードしたファームウェアの .bin ファイルを以下の図のように指定する．
+COM のところは 2 節で確認した COM ポートを指定する (この例では COM10)．各 .bin ファイルを指定した行の先頭に
+チェックを入れないと実際に書き込まれないので注意すること．
+
+![image](https://user-images.githubusercontent.com/32918854/230896444-3f39626a-3704-4802-9065-f7db4cb9e1d6.png)
+
+準備ができたら，START ボタンをクリックする．FINISH となるまで待つ．
+
+![image](https://user-images.githubusercontent.com/32918854/230896699-0c535809-0364-4368-a913-edcc3b7a0b43.png)
+
