@@ -1,8 +1,8 @@
 基本
-+ [[はじめの一歩 (ブラウザでの実行)|Users_プログラムの作成と書き込み]]
-  + [[はじめの一歩 (Linux環境)|Users_はじめの一歩_Linux]]
++ [[はじめの一歩|Users_WebTool]]
   + [[ファームウェアの書き込み (Windows11)|Users_ファームウェアの書き込み_Windows11]]
   + [[ファームウェアの書き込み (Linux)|Users_ファームウェアの書き込み_Linux]]
+  + [[Linux のターミナルでの利用|Users_プログラムの作成と書き込み]]
 + [[クラス定義|Class_定義]]
   + [[GPIO|Class_GPIO]]
   + [[PWM|Class_PWM]]
