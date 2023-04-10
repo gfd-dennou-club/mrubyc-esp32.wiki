@@ -10,7 +10,7 @@
 
 [mruby/c エディタ](https://pluto.epi.it.matsue-ct.jp/editor/) を起動し，以下のようなプログラムを書く．
 
-![image](https://user-images.githubusercontent.com/32918854/230898499-e951ab99-7a77-46f3-8231-30b8fd8b1964.png)
+![image](https://user-images.githubusercontent.com/32918854/230899351-7cbd3bae-6015-499c-9c25-fd507c7264b2.png)
 
 書き終わったら，「コンパイル」をクリックする．するとページ遷移して書き込みツールが表示される．
 
@@ -22,5 +22,6 @@
 ![image](https://user-images.githubusercontent.com/32918854/230898957-cab1b0c9-2568-4089-9f45-fc8f16edac7a.png)
 
 マイコンの出力を確認する場合は，「Debug」ボタンをクリックしてマイコンの接続されたポートを選択するとよい．
+マイコンからの出力が表示される
 
 ![image](https://user-images.githubusercontent.com/32918854/230899160-8a3d0c3e-f4c9-4fd4-b2ee-5bddee935c78.png)
