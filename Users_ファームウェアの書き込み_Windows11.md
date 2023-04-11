@@ -29,6 +29,7 @@ ESP32 マイコンのメーカである espressif の Web ページから，「S
 
 espressif のページからダウンロードした zip ファイルを展開し，flash_download_tool_XXX.exe (XXX はバージョン名) を実行する．
 起動したら，最初の画面で，ChipType : ESP32, WorkMode : Develop を選択する．
+
 ![image](https://user-images.githubusercontent.com/32918854/230896122-5a87b18c-a131-41af-8422-5bf103a7d834.png)
 
 次にツール画面で，3.1 節でダウンロードしたファームウェアの .bin ファイルを以下の図のように指定する．
