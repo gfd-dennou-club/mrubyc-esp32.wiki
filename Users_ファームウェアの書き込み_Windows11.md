@@ -1,6 +1,7 @@
 ## 1. はじめに
 
 本ドキュメントは OS として Windows11 を用いる場合のファームウェアの書き込み方法について述べる．
+書き込みに用いるのは，マイコンメーカ (Espressif) の提供する Windows 用 GUI ツールである．Windows の管理者権限が無くても動作する．
 
 ## 2. デバイス名の確認
 
@@ -34,6 +35,11 @@ espressif のページからダウンロードした zip ファイルを展開�
 次にツール画面で，3.1 節でダウンロードしたファームウェアの .bin ファイルを以下の図のように指定する．
 COM のところは 2 節で確認した COM ポートを指定する (この例では COM10)．各 .bin ファイルを指定した行の先頭に
 チェックを入れないと実際に書き込まれないので注意すること．
+
+* ota_data_initial.bin  @  0xe000
+* bootloader.bin        @  0x1000
+* mrubyc-esp32.bin      @ 0x10000
+* partition.bin         @ 0x8000
 
 ![image](https://user-images.githubusercontent.com/32918854/230896444-3f39626a-3704-4802-9065-f7db4cb9e1d6.png)
 
