@@ -8,7 +8,7 @@
 + [[ファームウェアの書き込み (Windows11)|Users_ファームウェアの書き込み_Windows11]]
 + [[ファームウェアの書き込み (Linux)|Users_ファームウェアの書き込み_Linux]]
 
-## 2. Hello World の実行
+## 2. Hello World の実行 (テキストコーディング)
 
 [mruby/c エディタ](https://pluto.epi.it.matsue-ct.jp/editor/) を起動し，以下のようなプログラムを書く．
 
@@ -28,6 +28,9 @@
 
 ![image](https://user-images.githubusercontent.com/32918854/230899160-8a3d0c3e-f4c9-4fd4-b2ee-5bddee935c78.png)
 
-## 3. ブロックプログラミング
+## 3. Hello World の実行 (ブロックプログラミング)
 
 スモウルビーをマイコン向けに改良した [SmT](http://pluto.epi.it.matsue-ct.jp:8601) を起動し，プログラムを書いてみてください．
+プログラムを作成したら，メニューの「ファイル」> 「マイコンに書き込む」を選んでください．それ以降の操作は前節 (2. Hello World の実行 (テキストコーディング)) と同じです．
+
+![image](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/5b759f66-6dd6-415b-a5ae-8baff4e1a956)
