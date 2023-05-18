@@ -27,3 +27,7 @@
 マイコンからの出力が表示される
 
 ![image](https://user-images.githubusercontent.com/32918854/230899160-8a3d0c3e-f4c9-4fd4-b2ee-5bddee935c78.png)
+
+## 3. ブロックプログラミング
+
+スモウルビーをマイコン向けに改良した [SmT](http://pluto.epi.it.matsue-ct.jp:8601) を起動し，プログラムを書いてみてください．
