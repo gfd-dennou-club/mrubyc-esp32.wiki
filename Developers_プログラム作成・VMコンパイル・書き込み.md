@@ -38,6 +38,11 @@ mruby/c の VM を make するためのソースコードは components 以下�
 
 ## プログラム作成・VMコンパイル・書き込みのやり方
 
+### 環境設定
+
++ [[ESP-IDF 環境構築|Developers_esp-idf環境構築]]
++ [[mruby/c 環境構築|Developers_mrubyc環境構築]]
+
 ### 準備
 
 リポジトリをクローンする．
@@ -61,7 +66,7 @@ $ source ~/esp/esp-idf/export.sh
 以下は "Hello World" を定期的に表示するだけのプログラムとなっている．
 
 ```shell
-$ cat mrblib/master.rb
+$ cat src/master.rb
 
   while true  
     puts "Hello World!"  
