@@ -75,6 +75,7 @@ gps_pw.write(0)
 gps = UART.new(2, 9600)
 
 # 出力を RMS のみに
+sleep 1
 gps.write("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
 
 # 入力データをclear_tx_bufferで消去する
@@ -142,6 +143,7 @@ gps_pw.write(0)
 gps = UART.new(2, 9600)
 
 # 出力を RMS のみに
+sleep 1
 gps.write("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
 
 # 入力データをclear_tx_bufferで消去する
@@ -192,6 +194,7 @@ gps_pw.write(0)
 gps = UART.new(2, 9600)
 
 # 出力を RMS のみに
+sleep 1
 gps.write("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
 
 while true
