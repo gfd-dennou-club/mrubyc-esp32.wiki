@@ -111,22 +111,20 @@ while true
 end
 ```
 
+## プログラム例 (2)
+
+src/master.rb
 
 ```ruby
 #WiFi                                                                                                  
 wlan = WLAN.new('STA', WLAN::ACTIVE)
 
 # connect                                                                                              
-#wlan.connect("essid", "pass")                                                                         
-wlan.connect("SugiyamaLab", "epi.it.matsue-ct.jp")
+wlan.connect("essid", "pass")                                                                         
 
 # SNTP                                                                                                 
 time = SNTP.new()
 
-# 表示                                                                                                 
-puts "現在時刻:"
-puts sprintf("%04d-%02d-%02d %02d:%02d:%02d", time.year, time.mon, time.mday, time.hour, time.min, tim\
-e.sec)
 
 #I2C 初期化                                                                                            
 i2c = I2C.new(22, 21)
