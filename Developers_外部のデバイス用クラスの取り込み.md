@@ -110,3 +110,60 @@ while true
   sleep 1.0
 end
 ```
+
+
+```ruby
+#WiFi                                                                                                  
+wlan = WLAN.new('STA', WLAN::ACTIVE)
+
+# connect                                                                                              
+#wlan.connect("essid", "pass")                                                                         
+wlan.connect("SugiyamaLab", "epi.it.matsue-ct.jp")
+
+# SNTP                                                                                                 
+time = SNTP.new()
+
+# 表示                                                                                                 
+puts "現在時刻:"
+puts sprintf("%04d-%02d-%02d %02d:%02d:%02d", time.year, time.mon, time.mday, time.hour, time.min, tim\
+e.sec)
+
+#I2C 初期化                                                                                            
+i2c = I2C.new(22, 21)
+
+# LCD 初期化                                                                                           
+lcd = AQM0802A.new(i2c)
+
+# RTC 初期化                                                                                           
+rtc = RX8035SA.new(i2c)
+
+
+# RTC に初期値書き込み. 年(下2桁), 月, 日, 曜日, 時, 分, 秒                                            
+rtc.write([time.year2, time.mon, time.mday, time.wday, time.hour, time.min, time.sec])
+
+# LCD に "Hello World" 表示                                                                            
+lcd.cursor(1, 0)
+lcd.write_string("Hello!")
+lcd.cursor(0, 1)
+lcd.write_string("From ESP")
+sleep(10)
+
+# 適当な時間を表示                                                                                     
+while true
+  tt = rtc.read
+  t0 = sprintf("%02d-%02d-%02d", tt[0], tt[1], tt[2])
+  t1 = sprintf("%02d:%02d:%02d", tt[4], tt[5], tt[6])
+
+  lcd.clear
+  lcd.cursor(0, 0)
+  lcd.write_string( t0 )
+  lcd.cursor(0, 1)
+  lcd.write_string( t1 )
+
+  puts sprintf("#{t0} #{t1}")
+  sleep 1.0
+end
+```
+
+
+
