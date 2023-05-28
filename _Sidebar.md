@@ -25,6 +25,6 @@
 + [[プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み]]
   + [[ESP-IDF 環境構築|Developers_esp-idf環境構築]]
   + [[mruby/c 環境構築|Developers_mrubyc環境構築]]
-+ [[Ruby で書かれた自作クラスの追加]]
 + [[他リポジトリで定義されたクラスの追加|Developers_外部のデバイス用クラスの取り込み]] 
++ [[Ruby で書かれた自作クラスの追加]]
 + [[参考]]
