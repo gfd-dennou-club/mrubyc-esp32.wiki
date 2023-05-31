@@ -5,7 +5,7 @@ WLAN クラスのメソッドについては，[[Class_WLAN]] を参照された
 
 ## Wi-Fi の接続
 
-mrblib/master.rb を以下のように編集する．make monitor でネットワークパラメタが表示されることを確認する.
+src/master.rb を以下のように編集する．make monitor でネットワークパラメタが表示されることを確認する.
 
 ```ruby
 wlan = WLAN.new('STA', WLAN::ACTIVE)
