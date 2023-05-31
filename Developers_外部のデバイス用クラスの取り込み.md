@@ -38,11 +38,6 @@ $ make gems
 
    *** make links (.c, .h) ***
 
-   *** add following lines in main/main.c ***
-   #include "models/aqm0802a.h"
-   #include "models/rc8035sa.h"
-     mrbc_create_task( aqm0802a, 0 );
-     mrbc_create_task( rc8035sa, 0 );
 ```
 
 コンパイルと書き込み・実行，モニター
