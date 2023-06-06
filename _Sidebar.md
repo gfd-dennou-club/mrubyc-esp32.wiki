@@ -2,7 +2,7 @@
 + [[はじめの一歩 (Hello World)|Users_WebTool]]
   + [[ファームウェアの書き込み (Windows11)|Users_ファームウェアの書き込み_Windows11]]
   + [[ファームウェアの書き込み (Linux)|Users_ファームウェアの書き込み_Linux]]
-  + [[Linux のターミナルでの Hello World|Users_プログラムの作成と書き込み]]
+#  + [[Linux のターミナルでの Hello World|Users_プログラムの作成と書き込み]]
 + [[クラス定義|Class_定義]]
   + [[GPIO|Class_GPIO]]
   + [[PWM|Class_PWM]]
