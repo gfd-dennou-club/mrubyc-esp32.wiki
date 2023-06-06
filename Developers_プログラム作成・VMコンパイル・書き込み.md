@@ -36,14 +36,12 @@ mruby/c の VM を make するためのソースコードは components 以下�
 
 ```
 
-## プログラム作成・VMコンパイル・書き込みのやり方
-
-### 環境設定
+## 環境設定
 
 + [[ESP-IDF 環境構築|Developers_esp-idf環境構築]]
 + [[mruby/c 環境構築|Developers_mrubyc環境構築]]
 
-### 準備
+## VM のコンパイルとマイコンへの書き出し
 
 リポジトリをクローンする．
 
@@ -60,7 +58,30 @@ ESP-IDF の環境変数を export する．上記の通りにインストール�
 $ source ~/esp/esp-idf/export.sh
 ```
 
-### プログラムの作成
+make menuconfig で "Serial flasher config" と "mrubyc-esp32 Configuration" の項目を確認してから，make, make flash する．
+
+```shell
+$ make menuconfig
+
+   "Serial flasher config" において，ESP32 マイコンのデバイス名を指定する．
+   "mrubyc-esp32 Configuration" において，ESP32 マイコンのどの機能を有効にするか選択する (動作確認の時は特に変更する必要はない)．
+```
+
+make コマンドで VM がコンパイルされる．
+
+```shell
+$ make 
+```
+
+make flash コマンドで VM がマイコンへの書き込まれる
+
+マイコンの書き込み
+
+```shell
+$ make flash         
+```
+
+## プログラムの作成と実行 [シングルタスク]
 
 メインプログラムは master.rb に設置する．
 以下は "Hello World" を定期的に表示するだけのプログラムとなっている．
@@ -74,31 +95,6 @@ $ cat src/master.rb
   end  
 ```
 
-### VM のコンパイル
-
-VM に組み込む機能を選択する．
-make menuconfig で "Serial flasher config" と "mrubyc-esp32 Configuration" の項目を確認してから，make, make flash する．
-
-```shell
-$ make menuconfig
-
-   "Serial flasher config" において，ESP32 マイコンのデバイス名を指定する．
-   "mrubyc-esp32 Configuration" において，ESP32 マイコンのどの機能を有効にするか選択する (動作確認の時は特に変更する必要はない)．
-```
-
-コンパイルする．make コマンドで実行できる．
-
-```shell
-$ make 
-```
-
-### マイコンへの書き込み
-
-マイコンの書き込み
-
-```shell
-$ make flash         
-```
 
 make spiffs で master.rb をコンパイルしてマイコンに書き込む．
 さらに，make monitor でモニタ出力，を行うことができる．
