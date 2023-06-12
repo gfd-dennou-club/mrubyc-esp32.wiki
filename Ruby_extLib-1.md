@@ -5,8 +5,8 @@
 作業ディレクトリの準備
 
 ```shell
-   $ mkdir ~/test
-   $ cd test
+$ mkdir -p ~ruby/test
+$ cd ~ruby/test
 ```
 
 ## クラス定義を同一ファイル内に記述
@@ -35,13 +35,12 @@ end
 実行する．止めるときは Ctrl-c を押す．
 
 ```shell
-   $ ruby main1.rb
+$ ruby main1.rb
 ```
 
 ## クラス定義を別ファイルに記述
 
-クラス定義は別ファイルに分けることができる．
-greeter.rb に以下のように書く．
+クラス定義は別ファイルに分けることができる．greeter.rb に以下のように書く．
 
 ```Ruby
 # クラス定義．
@@ -52,7 +51,7 @@ class Greeter
 end
 ```
 
-メインプログラムでは，先頭でクラスの定義ファイルを require する．
+メインプログラム main2.rb では，先頭でクラスの定義ファイルを require する．
 
 ```Ruby
 # クラスの定義ファイルの読み込み
@@ -68,10 +67,10 @@ while true
 end
 ```
 
-実行．ruby コマンドの引数としてメインプログラム (main.rb) のみ与えれば良い．
+実行．ruby コマンドの引数としてメインプログラム (main2.rb) のみ与えれば良い．
 なお，止めるときは Ctrl-c を押す．
 
 ```shell
-   $ ruby main.rb
+$ ruby main2.rb
 ```
 
