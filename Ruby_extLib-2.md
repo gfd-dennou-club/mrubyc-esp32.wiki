@@ -44,7 +44,7 @@ void rb_define_module_function
 
 モジュールを作成するには以下の関数を用いる．これはクラス super の下位クラス name を作成するという意味である．
 
-```c=
+```c
 VALUE rb_define_class(const char *name, VALUE super);
 ```
 
@@ -58,6 +58,7 @@ C 言語の関数を Ruby のクラスメソッドとして登録する．
 void rb_define_method
         (VALUE class, const char *name, VALUE (*func)(), int argc);
 ```
+
 * 第 1 引数：関数を追加するクラスを格納した VALUE 型構造体
 * 第 2 引数：Ruby におけるメソッド名
 * 第 3 引数：実際に呼び出す C 言語の関数を与える．関数の型は VALUE 型．
@@ -92,72 +93,148 @@ $ ./a.out
   Hello, world!
 ```
 
-Hello World" プログラムの拡張ライブラリ化 (1) : モジュール版
+### Hello World" プログラムの拡張ライブラリ化 (1) : モジュール版
+
 "Hello World" プログラム (hello.c) を拡張ライブラリ化する． ここでは，C 言語で Test という名のモジュールを定義し， そこに hello というメソッドを加えることにする． hello メソッドの中身を前述の hello.c と同様な内容とする．
 
-C 言語でモジュールを定義する場合は，以下のようにプログラム (hello.c) を書き換える．
-
-```c hello.c {.line-number .copy}
-   1 #include "ruby.h"
-   2
-   3 /* C 言語での "Hello World"*/
-   4 void c_hello(){
-   5   printf("Hello, world!\n");
-   6 }
-   7
-   8 /* ラッパー関数 */
-   9 VALUE ruby_hello(VALUE self){
-  10   c_hello();
-  11   return Qnil;
-  12 }
-  13
-  14 /* 初期化 */
-  15 void Init_test(){
-  16   VALUE module = rb_define_module("Test");
-  17   rb_define_module_function(module, "hello", ruby_hello, 0);
-  18 }
+```shell
+$ mkdir -p ~/ruby/ruby-ext-1/test1
+$ cd ~/ruby/ruby-ext-1/test1
 ```
 
-1 行目 : ruby.h のインクルードは必須
-4-6 行目：Hello World プログラムの本体.
-9-12 行目：ラッパー関数
-関数の型は常に VALUE
-関数の引数の型は常に VALUE．第一引数の名前は self にしておくこと．
-11 行目： 今は特に何も戻り値が必要でないので，Rubyの「nil」に 対応する「Qnil」という定数を与えている．
-16-18 行目：ライブラリの初期化関数
-Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_test とする．
-関数の型は常に void
-rb_define_module でモジュール名を定める
-Ruby ではモジュール名の先頭は大文字にするので Test とする (一方で，ファイル名などは全部小文字で良いが)．
-rb_define_module_function でメソッド名と，メソッド名に対応するラッパー関数名を登録する．
-この hello.c プログラムをコンパイルする．Ruby には拡張ライブラリをコン パイルするための Makefile を作る仕組みがあるので，それを利用する． そのために，まず，必要なソースコードを 1 つのディレクトリにまとめ， 同じディレクトリに extconf.rb という名前のファイルを作る．
+C 言語でモジュールを定義する場合は，以下のようにプログラム (hello1.c) を書き換える．
 
-$ vi extconf.rb
+```c 
+#include "ruby.h"   // ruby.h のインクルードは必須
 
-  require "mkmf"
-  create_makefile("test")
-この extconf.rb では test という名前で拡張ライブラリを作るための Makefile を作成するように指示している． 次に，Makefileを作るために extconf.rb を実行し，さらに make する．
+/* C 言語での "Hello World"*/
+void c_hello(){
+  printf("Hello, world!\n");
+}
 
-$ ls
-  extconf.rb  hello.c
+//ラッパー関数
+// * 関数の型は常に VALUE
+// * 関数の引数の型は常に VALUE．第一引数の名前は self にしておくこと．
+// * 今は特に何も戻り値が必要でないので，Rubyの「nil」に 対応する「Qnil」という定数を与えている．
+VALUE ruby_hello(VALUE self){
+  c_hello();
+  return Qnil;
+}
 
+//ライブラリの初期化関数
+// * Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_test とする． // * 関数の型は常に void
+// * rb_define_module でモジュール名を定める
+//   * Ruby ではモジュール名の先頭は大文字にするので Test とする (一方で，ファイル名などは全部小文字で良いが)．
+// * rb_define_module_function でメソッド名と，メソッド名に対応するラッパー関数名を登録する．
+void Init_test(){
+  VALUE module = rb_define_module("Test");
+  rb_define_module_function(module, "hello", ruby_hello, 0);
+}
+```
+
+この hello1.c プログラムをコンパイルする．Ruby には拡張ライブラリをコンパイルするための Makefile を作る仕組みがあるので，それを利用する． 
+そのために，まず，必要なソースコードを 1 つのディレクトリにまとめ， 同じディレクトリに extconf.rb という名前のファイルを作る．
+
+extconf.rb を以下のように書く．この extconf.rb では test という名前で拡張ライブラリを作るための Makefile を作成するように指示している． 
+
+```Ruby
+require "mkmf"
+create_makefile("test")
+```
+
+次に，Makefileを作るために extconf.rb を実行し，さらに make する．
+
+```shell
 $ ruby extconf.rb
-
-$ ls
-  Makefile  extconf.rb  hello.c 
-
 $ make
-
 $ ls
-  Makefile  extconf.rb  hello.c  hello.o  test.so
-make した結果として，extconf.rb 内で test を作るよう指定しているので， test.so が作成される．これを Ruby から実行してみる． そのためのファイル main.rb を作成するが，test.so を使うために Ruby スクリプトの最初で require している．
+   Makefile  extconf.rb  hello1.c  hello1.o  test.so
+```
 
-$ vi main.rb
+extconf.rb 内で test を作るよう指定しているので make した結果として test.so が作成される．
+これを Ruby から実行してみる． main1.rb を以下のように書く．
 
-  require "./test"
-  Test.hello
+```Ruby
+require "./test"   #test.so を使うために
+Test.hello         #インスタンスを作らずにメソッドを実行可
+```
 
-$ ruby main.rb
+main1.rb を実行する．
 
+```shell 
+$ ruby main1.rb
   Hello, world!   (<-- 無事に出力された)
+```
+
+### "Hello World" プログラムの拡張ライブラリ化 (2) : クラス版
+
+Hello World" プログラム (hello.c) を拡張ライブラリ化する． ここでは，C 言語で Test という名のクラスを定義し， 
+そこに hello というメソッドを加えることにする． hello メソッドの中身を前述の hello.c と同様な内容とする．
+
+```shell
+$ mkdir -p ~/ruby/ruby-ext-1/test2
+$ cd ~/ruby/ruby-ext-1/test2
+```
+
+C 言語でクラスを定義する場合は，以下のようにプログラム (hello2.c) を書き換える．今回はラッパー関数内で Hello, World を出力するようにしている．
+
+```c
+#include "ruby.h"  //ruby.h のインクルードは必須
+
+// C 言語での "Hello World". ラッパー関数内で定義
+// * 関数の型は常に VALUE
+// * 関数の引数の型は常に VALUE．第一引数の名前は self にしておくこと．
+// * 今は特に何も戻り値が必要でないので，Rubyの「nil」に 対応する「Qnil」という定数を与えている．
+VALUE ruby_hello(VALUE self){
+  printf("Hello, world!\n");
+  return Qnil;
+}
+
+//ライブラリの初期化関数
+// * Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_test とする． // * 関数の型は常に void
+// * rb_define_class でクラス名を定める
+//   * Ruby ではクラス名の先頭は大文字にするので Test とする (一方で，ファイル名などは全部小文字で良いが)．
+// * rb_define_method でメソッド名と，メソッド名に対応するラッパー関数名を登録する．
+void Init_test(){
+  VALUE class = rb_define_class("Test", rb_cObject);
+  rb_define_method(class, "hello", ruby_hello, 0);
+}
+```
+
+この hello2.c プログラムをコンパイルする．Ruby には拡張ライブラリをコンパイルするための Makefile を作る仕組みがあるので，それを利用する． 
+そのために，まず，必要なソースコードを 1 つのディレクトリにまとめ， 同じディレクトリに extconf.rb という名前のファイルを作る．
+
+extconf.rb のを以下のように書く．この extconf.rb の中身は前節の内容からの変更はなく，
+test という名前で拡張ライブラリを作るための Makefile を作成するように指示している． 
+
+```Ruby
+require "mkmf"
+create_makefile("test")
+```
+
+次に，Makefileを作るために extconf.rb を実行し，さらに make する．
+
+```shell
+$ ruby extconf.rb
+$ make
+$ ls
+  Makefile  extconf.rb  hello2.c  hello2.o  test.so
+```
+
+extconf.rb 内で test を作るよう指定しているので make した結果として test.so が作成される．
+これを Ruby から実行してみる．main2.rb を以下のように書く．
+
+```Ruby
+require "./test"  #test.so を使うために
+obj = Test.new    #モジュール版と異なり，最初にインスタンス obj を作成
+obj.hello
+```
+
+main2.rb を実行する．
+
+```shell 
+$ ruby main1.rb
+  Hello, world!   (<-- 無事に出力された)
+```
+
 
