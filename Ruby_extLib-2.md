@@ -30,7 +30,7 @@ VALUE rb_define_module(const char *name);
 
 C 言語の関数を Ruby のモジュール関数として登録するにはいくつかの方法があるが， 以下が最も簡単である．
 
-```Ruby
+```c
 void rb_define_module_function
         (VALUE module, const char *name, VALUE (*func)(), int argc);
 ```
@@ -44,9 +44,9 @@ void rb_define_module_function
 
 モジュールを作成するには以下の関数を用いる．これはクラス super の下位クラス name を作成するという意味である．
 
-```C
+```c=
 VALUE rb_define_class(const char *name, VALUE super);
-``` 
+```
 
 * 第 1 引数：モジュールの名前
 * 第 2 引数：上位クラス
@@ -70,39 +70,34 @@ void rb_define_method
 一番簡単な "Hello world" プログラム (hello.c) で Ruby からの呼び出し方を練習する． まずは hello.c を作成してみる．
 
 ```shell
-$ mkdir ~/ruby-ext-1
-$ cd ~/ruby-ext-1
+$ mkdir -p ~/ruby/ruby-ext-1
+$ cd ~/ruby/ruby-ext-1
 ```
 
 C 言語で hello.c を以下のように作成する．
 
 ```C
-  #include <stdio.h>
-  void main()
-  {
-    printf("Hello, world!\n");
-  }
+#include <stdio.h>
+void main()
+{
+  printf("Hello, world!\n");
+}
 ```
 
 作成したら，実行して動作確認する．
 
 ```shell
 $ gcc hello.c
-
 $ ./a.out
-
   Hello, world!
 ```
-
-
 
 Hello World" プログラムの拡張ライブラリ化 (1) : モジュール版
 "Hello World" プログラム (hello.c) を拡張ライブラリ化する． ここでは，C 言語で Test という名のモジュールを定義し， そこに hello というメソッドを加えることにする． hello メソッドの中身を前述の hello.c と同様な内容とする．
 
 C 言語でモジュールを定義する場合は，以下のようにプログラム (hello.c) を書き換える．
 
-$ vi hello.c
-
+```c hello.c {.line-number .copy}
    1 #include "ruby.h"
    2
    3 /* C 言語での "Hello World"*/
@@ -121,6 +116,8 @@ $ vi hello.c
   16   VALUE module = rb_define_module("Test");
   17   rb_define_module_function(module, "hello", ruby_hello, 0);
   18 }
+```
+
 1 行目 : ruby.h のインクルードは必須
 4-6 行目：Hello World プログラムの本体.
 9-12 行目：ラッパー関数
