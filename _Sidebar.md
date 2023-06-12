@@ -25,5 +25,8 @@
   + [[ESP-IDF 環境構築|Developers_esp-idf環境構築]]
   + [[mruby/c 環境構築|Developers_mrubyc環境構築]]
 + [[他リポジトリで定義されたクラスの追加|Developers_外部のデバイス用クラスの取り込み]] 
-+ [[Ruby で書かれた自作クラスの追加]]
++ mruby/c ライブラリ開発
+  + [[Ruby で書かれた自作クラスの追加]]
+  + [[Ruby_extLib-1]]
+  + [[Ruby_extLib-2]]
 + [[参考]]
