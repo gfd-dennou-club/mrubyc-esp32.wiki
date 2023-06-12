@@ -27,6 +27,6 @@
 + [[他リポジトリで定義されたクラスの追加|Developers_外部のデバイス用クラスの取り込み]] 
 + [[Ruby で書かれた自作クラスの追加]]
 + mruby/c ライブラリ開発
-  + [[Ruby_extLib-1]]
-  + [[Ruby_extLib-2]]
+  + [[準備：Rubyのクラス作成|Ruby_extLib-1]]
+  + [[準備：Ruby用に C 言語で拡張ライブラリを作成|Ruby_extLib-2]]
 + [[参考]]
