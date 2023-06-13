@@ -30,6 +30,14 @@ COMPONENT_ADD_INCLUDEDIRS := src
 COMPONENT_SRCDIRS := src
 ```
 
+hal (Hardware Abstraction Layer) はマイコンの種類に依存するので， src 以下の hal_esp32 (ESP32 用) を hal へリネームする.
+
+```shell
+$ cd main/
+$ ln -s ../components/mrubyc/src/hal_esp32/hal.* .
+$ cd ../
+```
+
 メインプログラム (main/hello_world_main.c) を編集して簡素化しておく．
 
 ```c
@@ -46,7 +54,7 @@ void app_main(void)
 mrubyc ディレクトリ内のソースのコンパイル & 実行
 
 ```shell
-$ make
+$ CFLAGS=-DMRBC_USE_HAL_ESP32 make
 $ make flash 
 $ make monitor
     ...(略)...
@@ -138,6 +146,7 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀に従って， make すれば良い．
 
 ```shell
+$ CFLAGS=-DMRBC_USE_HAL_ESP32 make
 $ make flash monitor
 
   ....(略)....
@@ -229,6 +238,7 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀で行えば良い．
 
 ```shell
+$ CFLAGS=-DMRBC_USE_HAL_ESP32 make
 $ make flash monitor
 
   ....(略)....
@@ -321,6 +331,7 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀で行えば良い．
 
 ```shell
+$ CFLAGS=-DMRBC_USE_HAL_ESP32 make
 $ make flash monitor
 
   ....(略)....
@@ -421,6 +432,7 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀に従って， make すれば良い．
 
 ```shell
+$ CFLAGS=-DMRBC_USE_HAL_ESP32 make
 $ make flash monitor
 
   Hello World! by mruby/c
