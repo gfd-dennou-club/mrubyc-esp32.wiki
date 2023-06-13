@@ -21,11 +21,6 @@ $ git clone -b release3.1 https://github.com/mrubyc/mrubyc.git
 ```
 
 mrubyc/component.mk に make するためのルールを指定する．
-
-```shell
-$ vi mrubyc/component.mk 
-```
-
 mrubyc/component.mk の中身は以下のようにする．
 
 ```ruby: mrubyc/component.mk
@@ -41,7 +36,7 @@ $ cd ../main
 $ ln -s ../components/mrubyc/src/hal_esp32/hal.* .
 ```
 
-メインプログラム ( main/hello_world_main.c) を簡素化しておく．
+メインプログラム (hello_world_main.c) を編集して簡素化しておく．
 
 ```c
 #include <stdio.h>
