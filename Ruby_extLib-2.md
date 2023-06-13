@@ -1,15 +1,18 @@
-# Ruby のクラス作成チュートリアル (簡易版) [C 言語で Ruby 拡張ライブラリを書く場合]
+# [準備] C 言語で Ruby 拡張ライブラリの作成
 
 Ruby のモジュールやクラスを C 言語で書くことができる．
 高速に処理したい部分を C 言語で実装することは良くあることである．
 
-## 準備
+## 前準備
 
 ### C コンパイラ
-Ruby のコンパイルに用いたものと同じものが必要となる．バイナリパッケージ を導入した場合は，どのコンパイラでビルドされたものか知る必要があるが， UNIX 系ではたいてい gcc が使われているので，gcc パッケージをインストールしておけば良い．
+Ruby のコンパイルに用いたものと同じものが必要となる．Debian (Linux) では gcc が使われているので，gcc パッケージをインストールしておけば良い．
 
 ### ruby.h, mkmf.rb
-Ruby をソースコードから自分でビルドした場合はインストールされているが， バイナリパッケージを導入した場合は ruby.h や mkmf.rb があるか確認する必要がある．Debian (Linux) では，ruby.h や mkmf.rb は開発用パッケージで提供されているので，apt install コマンドで ruby-dev パッケージをインストールするのが簡単である．
+Ruby をソースコードから自分でビルドした場合はインストールされているが，
+バイナリパッケージを導入した場合には ruby.h や mkmf.rb がインストールされているか確認すること．
+Debian (Linux) では ruby.h や mkmf.rb は開発用パッケージで提供されているので，
+apt install コマンドで ruby-dev パッケージをインストールすれば良い．
 
 ```shell
 $ sudo apt update
@@ -21,7 +24,7 @@ $ sudo apt install ruby-dev
 ### モジュールを定義する場合
 
 モジュールを作成するには以下の関数を用いる．
-```Ruby
+```c
 VALUE rb_define_module(const char *name);
 ``` 
 
@@ -31,8 +34,7 @@ VALUE rb_define_module(const char *name);
 C 言語の関数を Ruby のモジュール関数として登録するにはいくつかの方法があるが， 以下が最も簡単である．
 
 ```c
-void rb_define_module_function
-        (VALUE module, const char *name, VALUE (*func)(), int argc);
+void rb_define_module_function(VALUE module, const char *name, VALUE (*func)(), int argc);
 ```
 
 * 第 1 引数：関数を追加するモジュールを格納したVALUE型構造体
@@ -55,8 +57,7 @@ VALUE rb_define_class(const char *name, VALUE super);
 C 言語の関数を Ruby のクラスメソッドとして登録する．
 
 ```C
-void rb_define_method
-        (VALUE class, const char *name, VALUE (*func)(), int argc);
+void rb_define_method(VALUE class, const char *name, VALUE (*func)(), int argc);
 ```
 
 * 第 1 引数：関数を追加するクラスを格納した VALUE 型構造体
