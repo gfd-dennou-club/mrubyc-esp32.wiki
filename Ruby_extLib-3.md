@@ -59,7 +59,7 @@ void app_main(void)
 mrubyc ディレクトリ内のソースのコンパイル & 実行
 
 ```shell
-$ CFLAGS=-DMRBC_USE_HAL_ESP32 make
+$ make
 $ make flash 
 $ make monitor
     ...(略)...
@@ -151,7 +151,7 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀に従って， make すれば良い．
 
 ```shell
-$ CFLAGS=-DMRBC_USE_HAL_ESP32 make
+$ make
 $ make flash monitor
 
   ....(略)....
@@ -243,7 +243,7 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀で行えば良い．
 
 ```shell
-$ CFLAGS=-DMRBC_USE_HAL_ESP32 make
+$ make
 $ make flash monitor
 
   ....(略)....
@@ -336,7 +336,7 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀で行えば良い．
 
 ```shell
-$ CFLAGS=-DMRBC_USE_HAL_ESP32 make
+$ make
 $ make flash monitor
 
   ....(略)....
@@ -437,7 +437,7 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀に従って， make すれば良い．
 
 ```shell
-$ CFLAGS=-DMRBC_USE_HAL_ESP32 make
+$ make
 $ make flash monitor
 
   Hello World! by mruby/c
