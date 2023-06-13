@@ -276,7 +276,7 @@ void Init_calc(){
 
 ```Ruby
 require "mkmf"
-create_makefile("Calc")
+create_makefile("calc")
 ```
 
 この extconf.rb では Calc という名前で拡張ライブラリを作るための Makefile を作成するように指示している． 
@@ -304,6 +304,87 @@ main3.rb を実行する．
 
 ```shell 
 $ ruby main3.rb
+  1 + 2 = 3         (<-- 無事に出力された)
+```
+
+
+### 拡張ライブラリ化 : クラス版
+
+2 つの数の足し算を行う C プログラムを Ruby の拡張ライブラリ化する．
+
+```shell
+$ mkdir -p ~/ruby-extlib/05
+$ cd ~/ruby-extlib/05
+```
+
+ここでは，C 言語で Calc という名のモジュールを定義し， そこに add というメソッドを加えることにする．
+C 言語でモジュールを定義する場合は，以下のような プログラム (add.c) を作成する．
+
+```c
+#include "ruby.h"  // ruby.h のインクルードは必須
+
+// ラッパー関数
+// * 関数の型は常に VALUE
+// * 関数の引数の型は常に VALUE．第一引数の名前は self にしておくこと．
+// * データの変換が行われていることに注意．Ruby では数値を含めすべてのものがオブジェクトとして扱われており，
+//   個々のオブジェクトは C の構造体として実装されている．そのため，C 言語で書いたライブラリと数値の
+//   やりとりをするには，構造体から数値を取り出したり，数値を構造体に入れる必要がある．整数型や浮動小数点型は
+//   簡単に相互変換するマクロ、関数があるので，それを利用する．
+VALUE wrap_add(VALUE self, VALUE aa, VALUE bb){
+  int a, b, result;
+
+  a = FIX2INT(aa);
+  b = FIX2INT(bb);
+  result = a + b ; //直接計算
+  return INT2FIX(result);
+}
+
+// ライブラリの初期化関数
+// * Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_calc とする．
+// * 関数の型は常に void
+// * rb_define_module でモジュール名を定める
+//   * Ruby ではモジュール名の先頭は大文字にするので Calc とする (一方で，ファイル名などは全部小文字で良いが)．
+// * rb_define_module_function でメソッド名と，メソッド名に対応するラッパー関数名を登録する．
+void Init_calc(){
+  VALUE class = rb_define_class("Calc", rb_cObject);
+  rb_define_method(class, "add", wrap_add, 2);
+}
+```
+
+この add.c プログラムをコンパイルする．Ruby には拡張ライブラリをコンパイルするための Makefile を作る仕組みがあるので，それを利用する． 
+そのために，まず，必要なソースコードを 1 つのディレクトリにまとめ， 同じディレクトリに extconf.rb という名前のファイルを作る．
+
+```Ruby
+require "mkmf"
+create_makefile("calc")
+```
+
+この extconf.rb では Calc という名前で拡張ライブラリを作るための Makefile を作成するように指示している． 
+次に，Makefileを作るために extconf.rb を実行し，さらに make する．extconf.rb 内で calc を作るよう指定しているので，make した結果として calc.so が作成される．
+
+```shell
+$ ruby extconf.rb
+$ make
+$ ls
+  Makefile  add.c  add.o  calc.so  extconf.rb
+```
+
+extconf.rb 内で calc を作るよう指定しているので make した結果として calc.so が作成される．
+これを Ruby から実行してみる．main4.rb を以下のように書く．また，モジュール版と異なり，最初にインスタンス obj を作成している．
+
+```Ruby
+require "./calc"  #calc.so を使うために
+a = 1
+b = 2
+obj = Calc.new
+sum = obj.add(a, b)
+puts "#{a} + #{b} = #{sum}"
+```
+
+main4.rb を実行する．
+
+```shell 
+$ ruby main4.rb
   1 + 2 = 3         (<-- 無事に出力された)
 ```
 
