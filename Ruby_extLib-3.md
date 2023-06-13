@@ -353,7 +353,7 @@ greeter = Greeter.new
 greeter.hello
 sleep 1
 
-obj = Test.new
+obj = Calc.new
 sum = obj.add(1,2)
 puts "1 + 2 = #{sum}"
 ```
