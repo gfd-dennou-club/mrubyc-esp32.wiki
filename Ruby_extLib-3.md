@@ -21,13 +21,18 @@ $ git clone -b release3.1 https://github.com/mrubyc/mrubyc.git
 $ cd ../
 ```
 
-components/mrubyc/component.mk に make するためのルールを指定する．
-components/mrubyc/component.mk の中身は以下のようにする．
+make のルールを記述する．components/mrubyc/component.mk の中身は以下のようにする．
 
-```ruby
-CFLAGS := -mlongcalls -DMRBC_USE_HAL_ESP32
+```c
+CFLAGS = -mlongcalls -DMRBC_USE_HAL_ESP32
 COMPONENT_ADD_INCLUDEDIRS := src
 COMPONENT_SRCDIRS := src
+```
+
+main/component.mk の中身は以下のようにする．
+
+```c
+CFLAGS = -mlongcalls -DMRBC_USE_HAL_ESP32
 ```
 
 hal (Hardware Abstraction Layer) はマイコンの種類に依存するので， src 以下の hal_esp32 (ESP32 用) を hal へリネームする.
