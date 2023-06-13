@@ -1,5 +1,15 @@
 # C 言語で mruby/c 拡張ライブラリの作成
 
+mruby/c は mruby, Ruby と同様に， ソースコードをバイトコード (中間コード) にコンパイルし, それを仮想マシン (Virtual Machine; VM) で実行するような処理の流れになっている. コンパイルまでの複雑な処理と仮想マシンの実行環境を 別々にすることができるため，mruby/c では以下のように一連の処理をパソコンとマイコンに分けている．
++ Rubyプログラムをバイトコードにコンパイル →パソコンで行う
++ VM (Virtual machine) を使って実行 →マイコンで行う
+![mrubyc-compile](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/6428ebc9-f6c3-4b95-8766-50600011698f)
+
+mruby/c では Parser と Code Generator の部分 (mrbc コマンド) は mruby の実装をそのまま使用し, VM だけ独自のコンパクトな実装を用いている. mruby/c でクラスを新たに定義する場合は，[[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]] の場合と異なり，マイコンの公式開発環境 (C 言語) に Ruby を組み込む形となる． すなわち，メーカ等が用意した C 言語開発環境と VM のソースコードを使って, 既存の C 言語のプログラムに mruby バイトコードを結合する.
+
+![mrubyc-run2](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/bb14449f-9785-4ac4-8b76-4d9f1ff393bc)
+
+
 ## ESP-IDF サンプル + mruby/c 
 
 ESP-IDF のサンプルをコピーして，それを作業用プロジェクトとする．
