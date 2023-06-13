@@ -184,14 +184,13 @@ mruby/c のクラスを自作する場合は， [[[準備] C 言語で Ruby 拡�
 
 ### パターン (1) : C 言語側で Greeter クラスの定義
 
-C 側のメインプログラムを以下のように修正する．[[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]] では
+C 側のメインプログラム (/main/hello_world_main.c) を以下のように修正する．[[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]] では
 クラス定義に rb_define_class，メソッド定義に rb_define_method 関数を用いたが， 
 mruby/c では mrbc_define_class と mrbc_define_method 関数を用いる．
 
 ```c
 #include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
-#include "master.h"  //mruby/c 側のメインプログラム (master.rb) のバイトコードの読み込み (バイトコードをヘッダファイルとし\\
-て読み込む)
+#include "master.h"  //mruby/c 側のメインプログラム (master.rb) のバイトコードの読み込み (バイトコードをヘッダファイルとして読み込む)
 
 #define MEMORY_SIZE (1024*40)   //使用するメモリサイズの指定．現在は 40 k バイト．
 
@@ -306,8 +305,7 @@ C 言語側のメインプログラムの修正し，mruby/c 側で作成した�
 
 ```c
 #include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
-#include "master.h"  //mruby/c 側のメインプログラム (master.rb) のバイトコードの読み込み (バイトコードをヘッダファイルとし\\
-て読み込む)
+#include "master.h"  //mruby/c 側のメインプログラム (master.rb) のバイトコードの読み込み (バイトコードをヘッダファイルとして読み込む)
 
 #define MEMORY_SIZE (1024*40)   //使用するメモリサイズの指定．現在は 40 k バイト．
 
@@ -386,8 +384,7 @@ C 側のプログラムを修正する．今回は mruby/c 側から呼び出す
 
 ```c
 #include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
-#include "master.h"  //mruby/c 側のメインプログラム (master.rb) のバイトコードの読み込み (バイトコードをヘッダファイルとし\\
-て読み込む)
+#include "master.h"  //mruby/c 側のメインプログラム (master.rb) のバイトコードの読み込み (バイトコードをヘッダファイルとして読み込む)
 
 #define MEMORY_SIZE (1024*40)   //使用するメモリサイズの指定．現在は 40 k バイト．
 
