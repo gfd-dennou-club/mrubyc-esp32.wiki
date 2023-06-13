@@ -28,5 +28,5 @@
 + [[Ruby で書かれた自作クラスの追加]]
 + mruby/c 拡張ライブラリ開発
   + [[[準備] Ruby でクラス作成|Ruby_extLib-1]]
-  + [[準備：C 言語で Ruby 拡張ライブラリを書く場合|Ruby_extLib-2]]
+  + [[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]]
 + [[参考]]
