@@ -205,7 +205,7 @@ $ ls
   Makefile  extconf.rb  greeter.so  hello2.c  hello2.o
 ```
 
-extconf.rb 内で test を作るよう指定しているので make した結果として greeter.so が作成される．
+extconf.rb 内で greeter を作るよう指定しているので make した結果として greeter.so が作成される．
 これを Ruby から実行してみる．main2.rb を以下のように書く．
 
 ```Ruby
@@ -223,22 +223,16 @@ $ ruby main2.rb
 
 ## 拡張ライブラリ作成の具体例: 数の足し算
 
-ここでは，以下のような2 つの数の足し算を行う C プログラムを Ruby の拡張ライブラリ化する．
+### 拡張ライブラリ化 : モジュール版
 
-int add(int a, int b){
-  return( a + b );
-}
-
-### 足し算プログラムの拡張ライブラリ化 (1) : モジュール版
-
-準備として，作業ディレクトリを作成しておく．
+2 つの数の足し算を行う C プログラムを Ruby の拡張ライブラリ化する．
 
 ```shell
-$ mkdir ~/ruby/test/ruby-ext-1/test3
-$ cd ~/ruby/test/ruby-ext-1/test3
+$ mkdir -p ~/ruby-extlib/04
+$ cd ~/ruby-extlib/04
 ```
 
-足し算プログラムを拡張ライブラリ化する． ここでは，C 言語で Calc という名のモジュールを定義し， そこに add というメソッドを加えることにする．
+ここでは，C 言語で Calc という名のモジュールを定義し， そこに add というメソッドを加えることにする．
 C 言語でモジュールを定義する場合は，以下のような プログラム (add.c) を作成する．
 
 ```c
@@ -293,5 +287,23 @@ $ ruby extconf.rb
 $ make
 $ ls
   Makefile  add.c  add.o  calc.so  extconf.rb
+```
+
+extconf.rb 内で calc を作るよう指定しているので make した結果として calc.so が作成される．
+これを Ruby から実行してみる．main3.rb を以下のように書く．
+
+```Ruby
+require "./calc"  #calc.so を使うために
+a = 1
+b = 2
+sum = Calc.add(a, b)
+puts "#{a} + #{b} = #{sum}"
+```
+
+main3.rb を実行する．
+
+```shell 
+$ ruby main3.rb
+  1 + 2 = 3         (<-- 無事に出力された)
 ```
 
