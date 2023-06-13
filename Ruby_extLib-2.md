@@ -202,22 +202,22 @@ create_makefile("greeter")
 $ ruby extconf.rb
 $ make
 $ ls
-  Makefile  extconf.rb  hello2.c  hello2.o  test.so
+  Makefile  extconf.rb  greeter.so  hello2.c  hello2.o
 ```
 
-extconf.rb 内で test を作るよう指定しているので make した結果として test.so が作成される．
+extconf.rb 内で test を作るよう指定しているので make した結果として greeter.so が作成される．
 これを Ruby から実行してみる．main2.rb を以下のように書く．
 
 ```Ruby
-require "./test"  #test.so を使うために
-obj = Test.new    #モジュール版と異なり，最初にインスタンス obj を作成
+require "./greeter"  #test.so を使うために
+obj = Greeter.new    #モジュール版と異なり，最初にインスタンス obj を作成
 obj.hello
 ```
 
 main2.rb を実行する．
 
 ```shell 
-$ ruby main1.rb
+$ ruby main2.rb
   Hello, world!   (<-- 無事に出力された)
 ```
 
