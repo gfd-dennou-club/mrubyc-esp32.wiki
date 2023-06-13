@@ -133,7 +133,7 @@ extconf.rb 内で greeter を作るよう指定しているので make した結
 これを Ruby から実行してみる． main1.rb を以下のように書く．
 
 ```Ruby
-require "./greeter"   #test.so を使うために
+require "./greeter"   #greeter.so を使うために
 Greeter.hello         #インスタンスを作らずにメソッドを実行可
 ```
 
@@ -177,7 +177,7 @@ VALUE ruby_hello(VALUE self){
 // * Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_greeter とする． 
 // * 関数の型は常に void
 // * rb_define_class でクラス名を定める
-//   * Ruby ではクラス名の先頭は大文字にするので Test とする (一方で，ファイル名などは全部小文字で良いが)．
+//   * Ruby ではクラス名の先頭は大文字にするので Greeter とする (一方で，ファイル名などは全部小文字で良いが)．
 // * rb_define_method でメソッド名と，メソッド名に対応するラッパー関数名を登録する．
 void Init_greeter(){
   VALUE class = rb_define_class("Greeter", rb_cObject);
@@ -189,7 +189,7 @@ void Init_greeter(){
 そのために，まず，必要なソースコードを 1 つのディレクトリにまとめ， 同じディレクトリに extconf.rb という名前のファイルを作る．
 
 extconf.rb のを以下のように書く．この extconf.rb の中身は前節の内容からの変更はなく，
-test という名前で拡張ライブラリを作るための Makefile を作成するように指示している． 
+greeter という名前で拡張ライブラリを作るための Makefile を作成するように指示している． 
 
 ```Ruby
 require "mkmf"
@@ -209,7 +209,7 @@ extconf.rb 内で greeter を作るよう指定しているので make した結
 これを Ruby から実行してみる．main2.rb を以下のように書く．
 
 ```Ruby
-require "./greeter"  #test.so を使うために
+require "./greeter"  #greeter.so を使うために
 obj = Greeter.new    #モジュール版と異なり，最初にインスタンス obj を作成
 obj.hello
 ```
@@ -260,7 +260,7 @@ VALUE wrap_add(VALUE self, VALUE aa, VALUE bb){
 }
 
 // ライブラリの初期化関数
-// * Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_test とする．
+// * Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_calc とする．
 // * 関数の型は常に void
 // * rb_define_module でモジュール名を定める
 //   * Ruby ではモジュール名の先頭は大文字にするので Calc とする (一方で，ファイル名などは全部小文字で良いが)．
