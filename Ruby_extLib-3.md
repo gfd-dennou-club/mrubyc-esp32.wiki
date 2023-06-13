@@ -29,11 +29,8 @@ COMPONENT_ADD_INCLUDEDIRS := src
 COMPONENT_SRCDIRS := src
 ```
 
-hal (Hardware Abstraction Layer) はマイコンの種類に依存するので， src 以下の hal_esp32/hal.[c,h] (ESP32 用) を main/hal.[c,h] へリネームする． 
-
-```shell
-$ cd ../main
-$ ln -s ../components/mrubyc/src/hal_esp32/hal.* .
+```
+$ export CFLAGS=-DMRBC_USE_HAL_PSOC5LP make
 ```
 
 メインプログラム (hello_world_main.c) を編集して簡素化しておく．
