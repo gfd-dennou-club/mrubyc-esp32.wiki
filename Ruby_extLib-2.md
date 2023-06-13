@@ -155,9 +155,10 @@ $ cd ~/ruby-extlib/03
 ```
 
 C 言語でクラスを定義する場合は，以下のようにプログラム (hello2.c) を作成する．
-ラッパー関数内で Hello, World を出力するようにしている．
 
 ```c
+#include "ruby.h"   // ruby.h のインクルードは必須
+
 /* C 言語での "Hello World"*/
 void c_hello(){
   printf("Hello, world!\n");
@@ -192,7 +193,7 @@ test という名前で拡張ライブラリを作るための Makefile を作�
 
 ```Ruby
 require "mkmf"
-create_makefile("test")
+create_makefile("greeter")
 ```
 
 次に，Makefileを作るために extconf.rb を実行し，さらに make する．
