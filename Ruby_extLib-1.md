@@ -1,12 +1,10 @@
-# Ruby のクラス作成チュートリアル (簡易版) [Ruby のみで書く場合]
-
-## 準備
+# [準備] Ruby でクラス作成
 
 作業ディレクトリの準備
 
 ```shell
-$ mkdir -p ~ruby/test
-$ cd ~ruby/test
+$ mkdir -p ~/ruby-extlib/01
+$ cd ~/ruby-extlib/01
 ```
 
 ## クラス定義を同一ファイル内に記述
