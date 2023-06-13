@@ -87,7 +87,7 @@ end
 
 ![mrubyc-compile](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/9894a8c7-03a7-43c2-81f8-239466e20c80)
 上記の mruby/c コードを mrbc でコンパイルして中間コード (バイトコード) を生成する． 
-mruby/c 側のメインプログラムはヘッダファイルとして C 言語側のメインプログラムに読み込むので，出力ファイル名は master.h としている．
+mruby/c 側のメインプログラムはヘッダファイルとして C 言語側のメインプログラム (main/hello_world_main.c) に読み込むので，出力ファイル名は master.h としている．
 
 ```shell
 $ mrbc -B master -o main/master.h  main/master.rb
@@ -123,7 +123,7 @@ $ less main/master.h
   };
 ```
 
-mruby/c のコードを組み込む先のメインプログラムを作成する． これは C 言語で書く．
+mruby/c のコードを組み込む先のメインプログラム (main/hello_world_main.c) を作成する． これは C 言語で書く．
 main/hello_world_main.c を以下のように修正する．
 
 ```c
@@ -301,7 +301,7 @@ $ less main/mrblib.c
   };
 ```
 
-C 言語側のメインプログラムの修正し，mruby/c 側で作成したクラスを読み込むようにする．
+C 言語側のメインプログラム (main/hello_world_main.c) の修正し，mruby/c 側で作成したクラスを読み込むようにする．
 
 ```c
 #include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
