@@ -99,13 +99,13 @@ VALUE ruby_hello(VALUE self){
 }
 
 //ライブラリの初期化関数
-// * Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_test とする． 
+// * Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_greeter とする．
 // * 関数の型は常に void
 // * rb_define_module でモジュール名を定める
-//   * Ruby ではモジュール名の先頭は大文字にするので Test とする (一方で，ファイル名などは全部小文字で良いが)．
+//   * Ruby ではモジュール名の先頭は大文字にするので Greeter とする (一方で，ファイル名などは全部小文字で良いが)．
 // * rb_define_module_function でメソッド名と，メソッド名に対応するラッパー関数名を登録する．
-void Init_test(){
-  VALUE module = rb_define_module("Test");
+void Init_greeter(){
+  VALUE module = rb_define_module("Greeter");
   rb_define_module_function(module, "hello", ruby_hello, 0);
 }
 ```
@@ -146,35 +146,40 @@ $ ruby main1.rb
 
 ### 拡張ライブラリ化 : クラス版
 
-Hello World" プログラム (hello.c) を拡張ライブラリ化する． ここでは，C 言語で Test という名のクラスを定義し， 
+"Hello World" を出力するプログラムを作成する． ここでは C 言語で Greeter という名のクラスを定義し， 
 そこに hello というメソッドを加えることにする． hello メソッドの中身を前述の hello.c と同様な内容とする．
 
 ```shell
-$ mkdir -p ~/ruby/ruby-ext-1/test2
-$ cd ~/ruby/ruby-ext-1/test2
+$ mkdir -p ~/ruby-extlib/03
+$ cd ~/ruby-extlib/03
 ```
 
-C 言語でクラスを定義する場合は，以下のようにプログラム (hello2.c) を書き換える．今回はラッパー関数内で Hello, World を出力するようにしている．
+C 言語でクラスを定義する場合は，以下のようにプログラム (hello2.c) を作成する．
+ラッパー関数内で Hello, World を出力するようにしている．
 
 ```c
-#include "ruby.h"  //ruby.h のインクルードは必須
+/* C 言語での "Hello World"*/
+void c_hello(){
+  printf("Hello, world!\n");
+}
 
-// C 言語での "Hello World". ラッパー関数内で定義
+//ラッパー関数
 // * 関数の型は常に VALUE
 // * 関数の引数の型は常に VALUE．第一引数の名前は self にしておくこと．
 // * 今は特に何も戻り値が必要でないので，Rubyの「nil」に 対応する「Qnil」という定数を与えている．
 VALUE ruby_hello(VALUE self){
-  printf("Hello, world!\n");
+  c_hello();
   return Qnil;
 }
 
 //ライブラリの初期化関数
-// * Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_test とする． // * 関数の型は常に void
+// * Ruby はライブラリを読み込んだらまず 「Init_ライブラリ名」 という関数を実行するため，今回は Init_greeter とする． 
+// * 関数の型は常に void
 // * rb_define_class でクラス名を定める
 //   * Ruby ではクラス名の先頭は大文字にするので Test とする (一方で，ファイル名などは全部小文字で良いが)．
 // * rb_define_method でメソッド名と，メソッド名に対応するラッパー関数名を登録する．
-void Init_test(){
-  VALUE class = rb_define_class("Test", rb_cObject);
+void Init_greeter(){
+  VALUE class = rb_define_class("Greeter", rb_cObject);
   rb_define_method(class, "hello", ruby_hello, 0);
 }
 ```
