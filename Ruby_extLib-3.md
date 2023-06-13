@@ -18,22 +18,23 @@ ESP-IDF では，components ディレクトリ以下に読み込むソースを�
 $ mkdir components
 $ cd components
 $ git clone -b release3.1 https://github.com/mrubyc/mrubyc.git
+$ cd ../
 ```
 
-mrubyc/component.mk に make するためのルールを指定する．
-mrubyc/component.mk の中身は以下のようにする．
+components/mrubyc/component.mk に make するためのルールを指定する．
+components/mrubyc/component.mk の中身は以下のようにする．
 
-```ruby: mrubyc/component.mk
-CFLAGS = -mlongcalls -DMRBC_USE_HAL_ESP32
+```ruby
+CFLAGS := -mlongcalls -DMRBC_USE_HAL_ESP32
 COMPONENT_ADD_INCLUDEDIRS := src
 COMPONENT_SRCDIRS := src
 ```
 
-```
-$ export CFLAGS=-DMRBC_USE_HAL_PSOC5LP make
-```
+#```
+#$ export CFLAGS=-DMRBC_USE_HAL_PSOC5LP make
+#```
 
-メインプログラム (hello_world_main.c) を編集して簡素化しておく．
+メインプログラム (main/hello_world_main.c) を編集して簡素化しておく．
 
 ```c
 #include <stdio.h>
@@ -49,7 +50,6 @@ void app_main(void)
 mrubyc ディレクトリ内のソースのコンパイル & 実行
 
 ```shell
-$ cd ..     (このコマンドで ~/ruby-extlib/mrubyc-hello_world へ移動するはずである)
 $ make
 $ make flash 
 $ make monitor
