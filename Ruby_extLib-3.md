@@ -30,10 +30,6 @@ COMPONENT_ADD_INCLUDEDIRS := src
 COMPONENT_SRCDIRS := src
 ```
 
-#```
-#$ export CFLAGS=-DMRBC_USE_HAL_PSOC5LP make
-#```
-
 メインプログラム (main/hello_world_main.c) を編集して簡素化しておく．
 
 ```c
