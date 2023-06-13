@@ -153,4 +153,92 @@ $ make flash monitor
 ```
 
 
+## mruby/c 化 (クラス定義あり)
 
+Ruby 側のメインプログラムでは，Greeter クラスの hello メソッドを呼ぶようにしておく.
+main/master.rb を以下のように修正する．
+
+```ruby
+greeter = Greeter.new
+
+100.times do |i|
+  greeter.hello
+  sleep 1
+end
+```
+
+Ruby コードを mrbc でコンパイルする．
+
+```shell
+$ mrbc  -B master -o main/master.h main/master.rb
+```
+mruby/c のクラスを自作する場合は， [[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]] で 説明したのと同様に， 
+それを C 言語側で定義するか， mruby/c 側で定義するかの 2 通りの選択肢がある． 以下では，それぞれについて例示する．
+
+### パターン (1) : C 言語側で Greeter クラスの定義
+
+C 側のメインプログラムを以下のように修正する．[[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]] では
+クラス定義に rb_define_class，メソッド定義に rb_define_method 関数を用いたが， 
+mruby/c では mrbc_define_class と mrbc_define_method 関数を用いる．
+
+```c
+#include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
+#include "master.h"  //mruby/c 側のメインプログラム (master.rb) のバイトコードの読み込み (バイトコードをヘッダファイルとし\\
+て読み込む)
+
+#define MEMORY_SIZE (1024*40)   //使用するメモリサイズの指定．現在は 40 k バイト．
+
+static uint8_t memory_pool[MEMORY_SIZE];  //指定したメモリ量を用いてメモリ用の変数を定義．
+
+static struct RClass* mrbc_class_greeter; //C 側でクラス定義するために必要な構造体を定義
+
+//メソッドとして使う関数を定義．
+// 型は常に void. static を付ける．
+// 引数は常に (mrb_vm* vm, mrb_value* v, int argc) としておく．変更の必要はない．
+static void
+mrbc_hello(mrb_vm* vm, mrb_value* v, int argc){
+  printf("Hello world! by C\n");
+}
+
+//C 側のクラスの初期化関数
+void mrbc_greeter_init(struct VM* vm){
+
+  //mrbc_define_class でクラス名を定義
+  //第 1 引数：常に vm, 第 2 引数：クラス名, 第 3 引数：上位クラス (常に mrbc_class_object で良い)
+  mrbc_class_greeter = mrbc_define_class(vm, "Greeter", mrbc_class_object);
+
+  //mrbc_define_method でメソッドを定義
+  //第 1 引数：常に vm, 第 2 引数：クラス用の構造体の名前, 第 3 引数：メソッド名, 第 4 引数：メソッドに対応する C の関数名
+  mrbc_define_method(vm, mrbc_class_greeter, "hello",   mrbc_hello);
+}
+
+//メイン関数
+void app_main(void) {
+  mrbc_init(memory_pool, MEMORY_SIZE);   //メモリサイズを指定して初期化
+
+  //C 側で定義したクラスを有効化
+  //引数：ゼロ (NULL ポインタ)
+  //C 言語でクラスや関数を定義する場合には，初期化処理においてまだタスクの宣言を行っていない状態，
+  //すなわち mrbc_create_task() を呼んでいないために VM 構造体が確保されていない状態，で行いたいことが多い．
+  //この場合もそうである． そういった場合にはゼロ（=NULLポインタ）でも許すような言語デザインになっている．
+  mrbc_greeter_init(0);
+
+  //指定したバイトコード "master" を実行することを宣言
+  // 第 1 引数は master.h でバイトコードを格納する配列の名前に合わせる
+  // 第 2 引数は，初期実行状態を指示するための拡張用．普通に実行する場合はゼロで良い．
+  mrbc_create_task( master, 0 );
+
+  //mruby/c プログラムの実行開始
+  mrbc_run();
+}
+```
+
+メインプログラムのコンパイルと実行．ESP-IDF の流儀で行えば良い．
+
+```shell
+$ make flash monitor
+
+  ....(略)....
+  Hello world! by C
+  Hello world! by C
+```
