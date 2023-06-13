@@ -242,3 +242,195 @@ $ make flash monitor
   Hello world! by C
   Hello world! by C
 ```
+
+### パターン (2) : mruby/c 側で Greeter クラスの定義
+
+ファイルを置くためのディレクトリを作成しておく．
+
+```
+$ mkdir -p mrblib/class
+```
+
+mrblib/class/greeter.rb を以下のように作成する．
+
+```ruby
+class Greeter
+  def hello
+    puts "Hello World! by mruby/c"
+  end
+end
+```
+クラス定義ファイルであっても， 以下の図にあるように，mruby/c のコードを中間コードにコンパイルする必要がある．
+
+![mrubyc-compile](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/edc9fc83-6da4-4f8b-8eb9-0b49945dad33)
+
+上記の mruby/c コードを mrbc でコンパイルして中間コード (バイトコード) を生成する． 以下の例では，今後にクラス定義のファイルが複数作られるようになることを想定して， まず最初に cat コマンドでクラス定義用のファイルを 1 つのファイル (mrblib/mrblib.rb) にまとめ，その後に mrbc でコンパイルして中間コード (バイトコード) を生成している． なお，C 側のメインプログラムでの読み込み方が異なるので， コンパイル結果の拡張子は .c (main/mrblib.c) としておく．
+
+```shell
+$ cat mrblib/class/*rb > mrblib/mrblib.rb
+$ mrbc -B myclass --remove-lv -o main/mrblib.c mrblib/mrblib.rb
+```
+
+```
+$ less main/mrblib.c
+
+  #include <stdint.h>
+  #ifdef __cplusplus
+  extern
+  #endif
+  const uint8_t myclass[] = {
+  0x52,0x49,0x54,0x45,0x30,0x33,0x30,0x30,0x00,0x00,0x00,0xbc,0x4d,0x41,0x54,0x5a,
+  0x30,0x30,0x30,0x30,0x49,0x52,0x45,0x50,0x00,0x00,0x00,0xa0,0x30,0x33,0x30,0x30,
+  0x00,0x00,0x00,0x2b,0x00,0x01,0x00,0x03,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x0d,
+  0x11,0x01,0x11,0x02,0x5c,0x01,0x00,0x5e,0x01,0x00,0x38,0x01,0x69,0x00,0x00,0x00,
+  0x01,0x00,0x07,0x47,0x72,0x65,0x65,0x74,0x65,0x72,0x00,0x00,0x00,0x00,0x26,0x00,
+  0x01,0x00,0x03,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x0a,0x63,0x01,0x58,0x02,0x00,
+  0x5f,0x01,0x00,0x38,0x01,0x00,0x00,0x00,0x01,0x00,0x05,0x68,0x65,0x6c,0x6c,0x6f,
+  0x00,0x00,0x00,0x00,0x43,0x00,0x02,0x00,0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+  0x0d,0x34,0x00,0x00,0x00,0x51,0x03,0x00,0x2d,0x02,0x00,0x01,0x38,0x02,0x00,0x01,
+  0x00,0x00,0x17,0x48,0x65,0x6c,0x6c,0x6f,0x20,0x57,0x6f,0x72,0x6c,0x64,0x21,0x20,
+  0x62,0x79,0x20,0x6d,0x72,0x75,0x62,0x79,0x2f,0x63,0x00,0x00,0x01,0x00,0x04,0x70,
+  0x75,0x74,0x73,0x00,0x45,0x4e,0x44,0x00,0x00,0x00,0x00,0x08,
+  };
+```
+
+C 言語側のメインプログラムの修正し，mruby/c 側で作成したクラスを読み込むようにする．
+
+```c
+#include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
+#include "master.h"  //mruby/c 側のメインプログラム (master.rb) のバイトコードの読み込み (バイトコードをヘッダファイルとし\\
+て読み込む)
+
+#define MEMORY_SIZE (1024*40)   //使用するメモリサイズの指定．現在は 40 k バイト．
+
+static uint8_t memory_pool[MEMORY_SIZE];  //指定したメモリ量を用いてメモリ用の変数を定義．
+
+//メイン関数
+void app_main(void) {
+  mrbc_init(memory_pool, MEMORY_SIZE);   //メモリサイズを指定して初期化
+
+  //mrblib.c ではバイトコードは myclass 配列に格納されている
+  extern const uint8_t myclass[];
+
+  //クラス用の mruby/c コードをコンパイルして作られた C のファイルの読み込み
+  mrbc_run_mrblib(myclass);
+
+  //指定したバイトコード "master" を実行することを宣言
+  // 第 1 引数は master.h でバイトコードを格納する配列の名前に合わせる
+  // 第 2 引数は，初期実行状態を指示するための拡張用．普通に実行する場合はゼロで良い．
+  mrbc_create_task( master, 0 );
+
+  //mruby/c プログラムの実行開始
+  mrbc_run();
+}
+```
+
+メインプログラムのコンパイルと実行．ESP-IDF の流儀で行えば良い．
+
+```shell
+$ make flash monitor
+
+  ....(略)....
+  Hello World! by mruby/c
+  Hello World! by mruby/c
+```
+
+## C で定義した関数を mruby/c で利用する
+
+以下では，上記の「パターン (2) mruby/c 側で Greeter クラスの定義」 で作成したプログラムを拡張し，C 側で定義された足し算用関数 c_add を mruby/c 側のクラス Calc から利用する例を作成する．
+
+mruby 側のメインプログラム (main/master.rb) を修正して， 以下のように Greeter クラスの hello メソッドと， Calc クラスの add メソッドを呼ぶようにしておく．
+
+```ruby
+greeter = Greeter.new
+greeter.hello
+sleep 1
+
+obj = Test.new
+sum = obj.add(1,2)
+puts "1 + 2 = #{sum}"
+```
+修正したので，mrbc コマンドで main/master.rb をコンパイルし直す．
+
+```shell
+$ mrbc  -B master -o main/master.h main/master.rb
+```
+
+既に Greeter クラスは作成しているので，ここでは Calc クラスを作成する． mruby/c のクラスから C 言語側の関数を呼ぶような形にしている．
+
+```ruby
+class Calc
+  def add(a, b)
+    c_add(a, b)  #Cの関数を呼ぶ
+  end
+end
+```
+
+クラス定義のファイルを追加したので，改めてコンパイルを行う． 以下のように cat コマンドでクラス定義ファイル (今の場合は mrblib/class/greeter.rb と mrblib/class/calc.rb の 2 つ) を 1 つのファイル mrblib/mrblib.rb にまとめて，それを mrbc でバイトコードに変換している．
+
+```shell
+$ cat mrblib/class/*rb > mrblib/mrblib.rb
+$ mrbc -B myclass --remove-lv -o main/mrblib.c mrblib/mrblib.rb
+```
+
+C 側のプログラムを修正する．今回は mruby/c 側から呼び出す C 側の関数も 1 つのファイルにまとめた．当然，別のファイルに分けることも出来る．
+
+```c
+#include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
+#include "master.h"  //mruby/c 側のメインプログラム (master.rb) のバイトコードの読み込み (バイトコードをヘッダファイルとし\\
+て読み込む)
+
+#define MEMORY_SIZE (1024*40)   //使用するメモリサイズの指定．現在は 40 k バイト．
+
+static uint8_t memory_pool[MEMORY_SIZE];  //指定したメモリ量を用いてメモリ用の変数を定義．
+
+// mruby/c から呼ぶ関数の実体
+// 型は常に void. static を付ける．
+// 引数は常に (mrb_vm* vm, mrb_value* v, int argc) としておく．変更の必要はない．
+//   * GET_INT_ARG : int 型へ変換, GET_STRING_ARG : char 型へ変換
+//   * SET_INT_RETURN : int 型を戻す, SET_FLOAT_RETURN : float 型を戻す, SET_NIL_RETURN : nil を戻す,
+//     SET_TRUE_RETURN : true を戻す, SET_FALSE_RETURN : false を戻す,   SET_BOOL_RETURN : bool 型を戻す
+static void c_add(mrb_vm *vm, mrb_value *v, int argc) {
+  int a = GET_INT_ARG(1);
+  int b = GET_INT_ARG(2);
+  int sum = a + b;
+  SET_INT_RETURN(sum);
+}
+
+
+//メイン関数
+void app_main(void) {
+  mrbc_init(memory_pool, MEMORY_SIZE);   //メモリサイズを指定して初期化
+
+  //mrblib.c ではバイトコードは myclass 配列に格納されている
+  extern const uint8_t myclass[];
+
+  //クラス用の mruby/c コードをコンパイルして作られた C のファイルの読み込み
+  mrbc_run_mrblib(myclass);
+
+  // mrbc_define_method で C の関数を mruby/c 側から呼べるようにする．
+  // * 第 1 引数：vm でなくゼロ (NULL ポインタ)
+  // * 第 2 引数：対象のクラス (ここでは上位クラスである mrbc_class_object を指定)
+  // * 第 3 引数：メソッド名
+  // * 第 4 引数：メソッドに対応する C の関数名
+  mrbc_define_method(0, mrbc_class_object, "c_add", c_add);
+
+  //指定したバイトコード "master" を実行することを宣言
+  // 第 1 引数は master.h でバイトコードを格納する配列の名前に合わせる
+  // 第 2 引数は，初期実行状態を指示するための拡張用．普通に実行する場合はゼロで良い．
+  mrbc_create_task( master, 0 );
+
+  //mruby/c プログラムの実行開始
+  mrbc_run();
+}
+```
+
+メインプログラムのコンパイルと実行．ESP-IDF の流儀に従って， make すれば良い．
+
+```shell
+$ make flash monitor
+
+  Hello World! by mruby/c
+  1 + 2 = 3
+```
+
