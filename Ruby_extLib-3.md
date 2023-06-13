@@ -380,7 +380,7 @@ $ cat mrblib/class/*rb > mrblib/mrblib.rb
 $ mrbc -B myclass --remove-lv -o main/mrblib.c mrblib/mrblib.rb
 ```
 
-C 側のプログラムを修正する．今回は mruby/c 側から呼び出す C 側の関数も 1 つのファイルにまとめた．当然，別のファイルに分けることも出来る．
+C 側のプログラム (main/hello_world_main.c) を修正する．今回は mruby/c 側から呼び出す C 側の関数も 1 つのファイルにまとめた．当然，別のファイルに分けることも出来る．
 
 ```c
 #include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
