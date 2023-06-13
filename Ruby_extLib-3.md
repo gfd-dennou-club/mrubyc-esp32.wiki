@@ -363,7 +363,7 @@ puts "1 + 2 = #{sum}"
 $ mrbc  -B master -o main/master.h main/master.rb
 ```
 
-既に Greeter クラスは作成しているので，ここでは Calc クラスを作成する． mruby/c のクラスから C 言語側の関数を呼ぶような形にしている．
+既に Greeter クラスは作成しているので，ここでは Calc クラスを作成する． mrblib/class/calc.rb を以下のように作成する．ここで，mruby/c のクラスから C 言語側の関数を呼ぶような形にしている．
 
 ```ruby
 class Calc
