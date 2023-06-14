@@ -92,6 +92,12 @@ mruby/c で hello world を書く．mruby/c の文法は Ruby のサブセット
 $ mkdir src
 ```
 
+カレントディレクトリに .ruby-version を作成する．
+```
+mruby-3.1.0
+```
+
+
 作成したディレクトリ内にメインプログラムを作成する．src/master.rb を以下のように書く．
 
 ```ruby 
