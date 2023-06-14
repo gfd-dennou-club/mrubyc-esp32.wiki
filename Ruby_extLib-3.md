@@ -458,32 +458,4 @@ $ make flash monitor
 ## 補足：Make のルール作成
 
 上記では mrbc コマンドを手動で実行していたが，Make のルールを作成しておくとコマンド一発で自動実行されるので簡単である．
-例えば main/component.mk を以下のように設定しておけばよい．
-
-```
-#
-# "main" pseudo-component makefile.
-#
-# (Uses default behaviour of compiling all source files in directory, adding 'include' to include path.)
-
-COMPONENT_DEPENDS := mrubyc
-CFLAGS = -mlongcalls -DMRBC_USE_HAL_ESP32
-
-MRBC     = mrbc
-
-SRCDIR   = $(PROJECT_PATH)/src
-SRCFILES = $(wildcard $(SRCDIR)/*.rb)
-OBJS     = $(patsubst %.rb,%.h,$(SRCFILES))
-
-CLASSDIR   = $(PROJECT_PATH)/mrblib
-CLASSFILES = $(wildcard $(CLASSDIR)/*.rb)
-MYCLASS    = myclass_bytecode
-
-main.o: $(OBJS)
-
-$(SRCDIR)/%.h: $(SRCDIR)/%.rb
-	@echo $(MRBC) -E -B $(basename $(notdir $@)) -o $(subst $(SRCDIR),$(COMPONENT_BUILD_DIR),$@) $^
-	$(MRBC) -E -B $(basename $(notdir $@)) -o $(subst $(SRCDIR),$(COMPONENT_BUILD_DIR),$@) $^
-	@echo $(MRBC) -E -B $(MYCLASS) --remove-lv -o $(PROJECT_PATH)/main/mrblib.c  $(CLASSFILES)
-	$(MRBC) -E -B $(MYCLASS) --remove-lv -o $(PROJECT_PATH)/main/mrblib.c  $(CLASSFILES)
-```
+例えば main/component.mk を [[本リポジトリに含まれる main/component.mk|https://github.com/gfd-dennou-club/mrubyc-esp32/blob/master/main/component.mk]] のように設定しておけばよい．
