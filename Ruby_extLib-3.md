@@ -458,7 +458,7 @@ $ make flash monitor
 ## 補足：Make のルール作成
 
 上記では mrbc コマンドを手動で実行していたが，Make のルールを作成しておくとコマンド一発で自動実行されるので簡単である．
-main/component.mk を以下のように設定しておけばよい．
+例えば main/component.mk を以下のように設定しておけばよい．
 
 ```
 #
@@ -467,7 +467,6 @@ main/component.mk を以下のように設定しておけばよい．
 # (Uses default behaviour of compiling all source files in directory, adding 'include' to include path.)
 
 COMPONENT_DEPENDS := mrubyc
-#COMPONENT_EXTRA_CLEAN = SRCFILES
 CFLAGS = -mlongcalls -DMRBC_USE_HAL_ESP32
 
 MRBC     = mrbc
