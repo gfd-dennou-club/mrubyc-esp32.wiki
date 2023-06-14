@@ -86,7 +86,13 @@ $ make monitor
 ## mruby/c 化 (C 言語に mruby/c コードを組み込む)
 
 mruby/c で hello world を書く．mruby/c の文法は Ruby のサブセットなので， hello world 程度のプログラムは mruby/c と Ruby で全く同じとなる．
-まずは main/master.rb を以下のように書く．
+まずは Ruby のメインプログラムを置くディレクトリ (src) を作成する．
+
+```shell
+$ mkdir src
+```
+
+作成したディレクトリ内にメインプログラムを作成する．src/master.rb を以下のように書く．
 
 ```ruby 
 100.times do |i|
@@ -97,10 +103,10 @@ end
 
 ![mrubyc-compile](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/9894a8c7-03a7-43c2-81f8-239466e20c80)
 上記の mruby/c コードを mrbc でコンパイルして中間コード (バイトコード) を生成する． 
-mruby/c 側のメインプログラムはヘッダファイルとして C 言語側のメインプログラム (main/hello_world_main.c) に読み込むので，出力ファイル名は master.h としている．
+mruby/c 側のメインプログラムはヘッダファイルとして C 言語側のメインプログラム (main/hello_world_main.c) に読み込むので，出力ファイル名は main/master.h としている．
 
 ```shell
-$ mrbc -B master -o main/master.h  main/master.rb
+$ mrbc -B master -o main/master.h  src/master.rb
 $ ls main/master.*
    main/master.h  main/master.rb         (<-- .h ファイルが出来ている)
 ```
