@@ -10,7 +10,7 @@ mruby/c では Parser と Code Generator の部分 (mrbc コマンド) は mruby
 ![mrubyc-run2](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/bb14449f-9785-4ac4-8b76-4d9f1ff393bc)
 
 
-## ESP-IDF サンプル + mruby/c 
+## mruby/c の ESP32 マイコン (ESP-IDF 環境) へのポーティング 
 
 ESP-IDF のサンプルをコピーして，それを作業用プロジェクトとする．
 
