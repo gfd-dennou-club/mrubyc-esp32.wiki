@@ -179,7 +179,7 @@ $ make flash monitor
 ## mruby/c 化 (クラス定義あり)
 
 Ruby 側のメインプログラムでは，Greeter クラスの hello メソッドを呼ぶようにしておく.
-main/master.rb を以下のように修正する．
+src/master.rb を以下のように修正する．
 
 ```ruby
 greeter = Greeter.new
@@ -193,14 +193,14 @@ end
 Ruby コードを mrbc でコンパイルする．
 
 ```shell
-$ mrbc  -B master -o main/master.h main/master.rb
+$ mrbc  -B master -o main/master.h src/master.rb
 ```
 mruby/c のクラスを自作する場合は， [[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]] で 説明したのと同様に， 
 それを C 言語側で定義するか， mruby/c 側で定義するかの 2 通りの選択肢がある． 以下では，それぞれについて例示する．
 
 ### パターン (1) : C 言語側で Greeter クラスの定義
 
-C 側のメインプログラム (/main/hello_world_main.c) を以下のように修正する．[[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]] では
+C 側のメインプログラム (main/hello_world_main.c) を以下のように修正する．[[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]] では
 クラス定義に rb_define_class，メソッド定義に rb_define_method 関数を用いたが， 
 mruby/c では mrbc_define_class と mrbc_define_method 関数を用いる．
 
@@ -271,10 +271,10 @@ $ make flash monitor
 ファイルを置くためのディレクトリを作成しておく．
 
 ```
-$ mkdir -p mrblib/class
+$ mkdir -p mrblib
 ```
 
-mrblib/class/greeter.rb を以下のように作成する．
+mrblib/greeter.rb を以下のように作成する．
 
 ```ruby
 class Greeter
@@ -287,11 +287,10 @@ end
 
 ![mrubyc-compile](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/edc9fc83-6da4-4f8b-8eb9-0b49945dad33)
 
-上記の mruby/c コードを mrbc でコンパイルして中間コード (バイトコード) を生成する． 以下の例では，今後にクラス定義のファイルが複数作られるようになることを想定して， まず最初に cat コマンドでクラス定義用のファイルを 1 つのファイル (mrblib/mrblib.rb) にまとめ，その後に mrbc でコンパイルして中間コード (バイトコード) を生成している． なお，C 側のメインプログラムでの読み込み方が異なるので， コンパイル結果の拡張子は .c (main/mrblib.c) としておく．
+上記の mruby/c コードを mrbc でコンパイルして中間コード (バイトコード) を生成する． なお以下の例では，C 側のメインプログラムでの読み込み方が異なるので， コンパイル結果の拡張子は .c (main/mrblib.c) としておく．
 
 ```shell
-$ cat mrblib/class/*rb > mrblib/mrblib.rb
-$ mrbc -B myclass --remove-lv -o main/mrblib.c mrblib/mrblib.rb
+$ mrbc -B myclass_bytecode --remove-lv -o main/mrblib.c  mrblib/greeter.rb
 ```
 
 ```
@@ -301,7 +300,7 @@ $ less main/mrblib.c
   #ifdef __cplusplus
   extern
   #endif
-  const uint8_t myclass[] = {
+  const uint8_t myclass_bytecode[] = {
   0x52,0x49,0x54,0x45,0x30,0x33,0x30,0x30,0x00,0x00,0x00,0xbc,0x4d,0x41,0x54,0x5a,
   0x30,0x30,0x30,0x30,0x49,0x52,0x45,0x50,0x00,0x00,0x00,0xa0,0x30,0x33,0x30,0x30,
   0x00,0x00,0x00,0x2b,0x00,0x01,0x00,0x03,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x0d,
@@ -331,11 +330,11 @@ static uint8_t memory_pool[MEMORY_SIZE];  //指定したメモリ量を用いて
 void app_main(void) {
   mrbc_init(memory_pool, MEMORY_SIZE);   //メモリサイズを指定して初期化
 
-  //mrblib.c ではバイトコードは myclass 配列に格納されている
-  extern const uint8_t myclass[];
+  //mrblib.c ではバイトコードは myclass_bytecode 配列に格納されている
+  extern const uint8_t myclass_bytecode[];
 
   //クラス用の mruby/c コードをコンパイルして作られた C のファイルの読み込み
-  mrbc_run_mrblib(myclass);
+  mrbc_run_mrblib(myclass_bytecode);
 
   //指定したバイトコード "master" を実行することを宣言
   // 第 1 引数は master.h でバイトコードを格納する配列の名前に合わせる
@@ -362,7 +361,7 @@ $ make flash monitor
 
 以下では，上記の「パターン (2) mruby/c 側で Greeter クラスの定義」 で作成したプログラムを拡張し，C 側で定義された足し算用関数 c_add を mruby/c 側のクラス Calc から利用する例を作成する．
 
-mruby 側のメインプログラム (main/master.rb) を修正して， 以下のように Greeter クラスの hello メソッドと， Calc クラスの add メソッドを呼ぶようにしておく．
+mruby 側のメインプログラム (src/master.rb) を修正して， 以下のように Greeter クラスの hello メソッドと， Calc クラスの add メソッドを呼ぶようにしておく．
 
 ```ruby
 greeter = Greeter.new
@@ -376,10 +375,10 @@ puts "1 + 2 = #{sum}"
 修正したので，mrbc コマンドで main/master.rb をコンパイルし直す．
 
 ```shell
-$ mrbc  -B master -o main/master.h main/master.rb
+$ mrbc  -B master -o main/master.h src/master.rb
 ```
 
-既に Greeter クラスは作成しているので，ここでは Calc クラスを作成する． mrblib/class/calc.rb を以下のように作成する．ここで，mruby/c のクラスから C 言語側の関数を呼ぶような形にしている．
+既に Greeter クラスは作成しているので，ここでは Calc クラスを作成する． mrblib/calc.rb を以下のように作成する．ここで，mruby/c のクラスから C 言語側の関数を呼ぶような形にしている．
 
 ```ruby
 class Calc
@@ -389,11 +388,10 @@ class Calc
 end
 ```
 
-クラス定義のファイルを追加したので，改めてコンパイルを行う． 以下のように cat コマンドでクラス定義ファイル (今の場合は mrblib/class/greeter.rb と mrblib/class/calc.rb の 2 つ) を 1 つのファイル mrblib/mrblib.rb にまとめて，それを mrbc でバイトコードに変換している．
+クラス定義のファイルを追加したので，改めてコンパイルを行う． 以下のように mrbc コマンドで引数として与える ruby ファイルを複数与えれば良い．
 
 ```shell
-$ cat mrblib/class/*rb > mrblib/mrblib.rb
-$ mrbc -B myclass --remove-lv -o main/mrblib.c mrblib/mrblib.rb
+$ mrbc -B myclass_bytecode --remove-lv -o main/mrblib.c mrblib/greeter.rb mrblib/calc.rb
 ```
 
 C 側のプログラム (main/hello_world_main.c) を修正する．今回は mruby/c 側から呼び出す C 側の関数も 1 つのファイルにまとめた．当然，別のファイルに分けることも出来る．
@@ -424,11 +422,11 @@ static void c_add(mrb_vm *vm, mrb_value *v, int argc) {
 void app_main(void) {
   mrbc_init(memory_pool, MEMORY_SIZE);   //メモリサイズを指定して初期化
 
-  //mrblib.c ではバイトコードは myclass 配列に格納されている
-  extern const uint8_t myclass[];
+  //mrblib.c ではバイトコードは myclass_bytecode 配列に格納されている
+  extern const uint8_t myclass_bytecode[];
 
   //クラス用の mruby/c コードをコンパイルして作られた C のファイルの読み込み
-  mrbc_run_mrblib(myclass);
+  mrbc_run_mrblib(myclass_bytecode);
 
   // mrbc_define_method で C の関数を mruby/c 側から呼べるようにする．
   // * 第 1 引数：vm でなくゼロ (NULL ポインタ)
@@ -457,3 +455,36 @@ $ make flash monitor
   1 + 2 = 3
 ```
 
+## 補足：Make のルール作成
+
+上記では mrbc コマンドを手動で実行していたが，Make のルールを作成しておくとコマンド一発で自動実行されるので簡単である．
+main/component.mk を以下のように設定しておけばよい．
+
+```
+#
+# "main" pseudo-component makefile.
+#
+# (Uses default behaviour of compiling all source files in directory, adding 'include' to include path.)
+
+COMPONENT_DEPENDS := mrubyc
+#COMPONENT_EXTRA_CLEAN = SRCFILES
+CFLAGS = -mlongcalls -DMRBC_USE_HAL_ESP32
+
+MRBC     = mrbc
+
+SRCDIR   = $(PROJECT_PATH)/src
+SRCFILES = $(wildcard $(SRCDIR)/*.rb)
+OBJS     = $(patsubst %.rb,%.h,$(SRCFILES))
+
+CLASSDIR   = $(PROJECT_PATH)/mrblib
+CLASSFILES = $(wildcard $(CLASSDIR)/*.rb)
+MYCLASS    = myclass_bytecode
+
+main.o: $(OBJS)
+
+$(SRCDIR)/%.h: $(SRCDIR)/%.rb
+	@echo $(MRBC) -E -B $(basename $(notdir $@)) -o $(subst $(SRCDIR),$(COMPONENT_BUILD_DIR),$@) $^
+	$(MRBC) -E -B $(basename $(notdir $@)) -o $(subst $(SRCDIR),$(COMPONENT_BUILD_DIR),$@) $^
+	@echo $(MRBC) -E -B $(MYCLASS) --remove-lv -o $(PROJECT_PATH)/main/mrblib.c  $(CLASSFILES)
+	$(MRBC) -E -B $(MYCLASS) --remove-lv -o $(PROJECT_PATH)/main/mrblib.c  $(CLASSFILES)
+```
