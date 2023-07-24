@@ -7,15 +7,15 @@ GPIO クラスのメソッドについては，[[Class_GPIO]] を参照された
 
 LED (GPIO 13) を 1 秒おきに点滅させるプログラムは以下のように書けば良い．
 
-      1 led1 = GPIO.new( 13, GPIO::OUT )
-      2
-      3 loop do
-      4   led1.write(1)
-      5   sleep 1
-      6
-      7   led1.write(0)
-      8   sleep 1
-      9 end
+      led1 = GPIO.new( 13, GPIO::OUT )
+      
+      loop do
+        led1.write(1)
+        sleep 1
+      
+        led1.write(0)
+        sleep 1
+      end
 
 * 1 行目: インスタンスの作成. LED の接続されているピン (GPIO 13) を出力に設定.
   * GPIO クラスが定義されたファイルは, mrblib/models/gpio.rb である
