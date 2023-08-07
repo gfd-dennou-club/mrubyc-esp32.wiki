@@ -26,15 +26,15 @@ LED (GPIO 13) を 1 秒おきに点滅させるプログラムは以下のよう
 
 PIN クラスを用いて「L チカ (1)」と同様のプログラムを作成できる．
 
-      1 led1 = PIN.new( 13, PIN::OUT )
-      2
-      3 loop do
-      4   led1.on
-      5   sleep 1
-      6
-      7   led1.off
-      8   sleep 1
-      9 end
+      led1 = PIN.new( 13, PIN::OUT )
+      
+      loop do
+         led1.on
+         sleep 1
+      
+         led1.off
+         sleep 1
+      end
 
 * 1 行目: インスタンスの作成. LED の接続されているピン (GPIO 13) を出力に設定.
   * GPIO クラスが定義されたファイルは, mrblib/models/pin.rb である
@@ -45,19 +45,19 @@ PIN クラスを用いて「L チカ (1)」と同様のプログラムを作成�
 
 スイッチ(GPIO 34)と LED (GPIO 13) を連動させる場合には，以下のようなプログラムを書けば良い.
 
-     1  led1 = GPIO.new( 13, GPIO::OUT )
-     2  sw1  = GPIO.new( 34, GPIO::IN, GPIO::PULL_UP )
-     3
-     4  loop do
-     5
-     6    if (sw1.read == 1)
-     7      led1.write(1)
-     8    else
-     9      led1.write(0)
-     10   end
-     11
-     12   sleep 1
-     13 end
+     led1 = GPIO.new( 13, GPIO::OUT )
+     sw1  = GPIO.new( 34, GPIO::IN, GPIO::PULL_UP )
+     
+     loop do
+     
+        if (sw1.read == 1)
+          led1.write(1)
+        else
+          led1.write(0)
+        end
+     
+        sleep 1
+     end
 
 * 1 行目: LED の接続されているピン (GPIO 13) を出力に設定.
 * 2 行目: スイッチの接続されているピン (GPIO 34) を入力に設定. プルアップする.
