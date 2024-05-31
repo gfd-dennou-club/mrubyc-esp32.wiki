@@ -14,12 +14,12 @@
 + サンプルプログラム
   + [[GPIO|Samples_GPIO]]
   + [[PWM|Samples_PWM]]
-    + [[モータードライバ|Sample_motor]]
   + [[ADC|Samples_ADC]]
   + [[UART|Samples_UART]]
   + [[I2C|Samples_I2C]]
   + [[WiFi|Samples_WLAN]]
     + [[SNTP|Samples_SNTP]]
+  + [[Matz葉がにロボ (モータードライバ，サーボモータ，ライトセンサ)|Sample_kanirobo]]
 
 開発者向け
 + [[プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み]]
