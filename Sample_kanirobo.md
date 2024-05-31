@@ -1,4 +1,5 @@
 # Matz 葉がにロボ
+![matz-ba-gani-robot2](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/38f68d07-60d7-4078-80c6-fb6fedb16d69)
 
 ## ピン配置
 
