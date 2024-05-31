@@ -1,13 +1,13 @@
 
 ほとんどのモータドライバは，制御信号によってモータの動きを制御する．
 以下の例では、制御信号を GPIO 25, 33 で入力している．
-
-```25(GPIO)   26(PWM) ```
-```HIGH       HIGH        ----```
-```HIGH       LOW         正回転```
-```LOW        HIGH        逆回転```
-```LOW        LOW         ----```
-
+`script
+25(GPIO)   26(PWM)
+HIGH       HIGH        ----
+HIGH       LOW         正回転
+LOW        HIGH        逆回転
+LOW        LOW         ----
+`
 
 
 motor1 = GPIO.new(25, GPIO::OUT)
