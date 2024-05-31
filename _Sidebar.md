@@ -14,6 +14,7 @@
 + サンプルプログラム
   + [[GPIO|Samples_GPIO]]
   + [[PWM|Samples_PWM]]
+    + [[モータードライバ|Sample_motor]]
   + [[ADC|Samples_ADC]]
   + [[UART|Samples_UART]]
   + [[I2C|Samples_I2C]]
