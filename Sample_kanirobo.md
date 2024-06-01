@@ -13,25 +13,41 @@
 
 ほとんどのモータドライバは，制御信号によってモータの動きを制御しており，
 以下のように制御信号を PIN1, PIN2 によって与えることによってモータの動作を制御できる．
+かにロボでつかっているモータードライバ DRV8212 では，データシートの Table 8-3. に掲載されているように，以下のように制御できる．
+PIN1, PIN2 ともに PWM に対応している．
 
 ```
-PIN1        PIN2
+     入力                      出力
+PIN1        PIN2        OUT1       OUT2       モード
 --------------------------------------
-HIGH        HIGH        stop
-HIGH        LOW         正回転
-LOW         HIGH        逆回転
-LOW         LOW         stop
+0           0           Hi-Z       Hi-Z       low-power automatic sleep mode   [Hi-Z: ハイインピーダンス]
+LOW         HIGH        LOW        HIGH       逆回転
+HIGH        LOW         HIGH       LOW        正回転
+HIGH        HIGH        LOW        LOW        ブレーキ
 ```
+
+モーターの回転する原理と仕組みは例えば[[URL:https://techweb.rohm.co.jp/trend/glossary/18518/]]や[[URL:https://www.marubun.co.jp/technicalsquare/8962/]]などに載っている．モータの中では磁場は固定されており(モーター内に永久磁石が向き合って配置されている)，モータ内のコイルに電流を流すと，いわゆるフレミングの左手の法則によって導体に力が働く．電流を流す必要があるので，モーターを正回転・逆回転させるためには，上記の表のように OUT1 が HIGH なら OUT2 は LOW (もしくは OUT1 が LOW なら OUT2 は HIGT) といった互い違いの関係にする必要がある．
 
 Matz 葉がにロボコンで使っているモータドライバでは，PIN1 = GPIO 25, PIN2 = GPIO 26 として，
-PIN2 が PWM モードになっている．モーターは 100% の速度で正回転させるためには以下のように書く．但し，PWM の解像度を 10 bit とする．
+PIN2 を PWM で電圧を上げ下げすることでモーターの回転速度を調整している．
+になっている．モーターは 100% の速度で正回転させるためには以下のように書く．但し，PWM の解像度を 10 bit とする．
 
 ```
 motor1 = GPIO.new(25, GPIO::OUT)
 motor1_pwm = PWM.new(26, ch=0)
 
 motor1.write(1)
-motor1_pwm.duty( 0  )
+motor1_pwm.duty( 0 )
+```
+
+モーターを 50% の速度で逆回転させる場合には以下のように書く．
+
+```
+motor1 = GPIO.new(25, GPIO::OUT)
+motor1_pwm = PWM.new(26, ch=0)
+
+motor1.write( 1 )
+motor1_pwm.duty( 512 )  #デューティー比 50%
 ```
 
 モーターを 100% の速度で逆回転させる場合には以下のように書く．
