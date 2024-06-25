@@ -15,6 +15,11 @@ main1.rb に以下のように書く．
 ```Ruby
 # クラス定義．先頭に書く．
 class Greeter
+
+  def initialize
+    puts "Initialize!"
+  end
+
   def hello     #メソッド
     puts "Hello World"
   end
@@ -30,7 +35,7 @@ while true
 end
 ```
 
-実行する．止めるときは Ctrl-c を押す．
+実行する．止めるときは Ctrl-c を押す．なお，インスタンスを作成したとき (Greeter.new)，initialize メソッドが実行されることが分かるだろう．
 
 ```shell
 $ ruby main1.rb
@@ -43,6 +48,11 @@ $ ruby main1.rb
 ```Ruby
 # クラス定義．
 class Greeter
+
+  def initialize
+    puts "Initialize!"
+  end
+
   def hello     #メソッド
     puts "Hello World"
   end
