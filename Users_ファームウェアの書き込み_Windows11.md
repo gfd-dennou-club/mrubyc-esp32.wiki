@@ -15,7 +15,7 @@
 ### 3.1 ファームウェアの取得
 
 本リポジトリの zip (mrubyc-esp32-master.zip) を自分のパソコンに Download する．
-zip ファイルを展開し，firmware フォルダの中に複数の .bin ファイルが存在することを確認する．なお，松江高専 mruby/c 学習ボード (Matz葉がにロボコン) 用のファームウェアは，firmware/matsue-ct/ 以下に置かれているので注意されたい．
+zip ファイルを展開し，firmware フォルダの中に複数の .bin ファイルが存在することを確認する．
 
 ![image](https://user-images.githubusercontent.com/32918854/230895328-a22233cd-08c0-4d4a-a357-de86fc4a35b6.png)
 
