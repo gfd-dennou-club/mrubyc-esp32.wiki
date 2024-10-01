@@ -48,4 +48,4 @@ COM のところは 2 節で確認した COM ポートを指定する (この例
 
 ![image](https://github.com/user-attachments/assets/f664b762-0194-474c-bc81-c962eca8c552)
 
-![image](https://user-images.githubusercontent.com/32918854/231022530-3e74e948-a0a7-4bc2-9624-17186d30bb2e.png)
+![image](https://github.com/user-attachments/assets/49aa6d9a-1f2c-468a-9211-6fee1648cb45)
