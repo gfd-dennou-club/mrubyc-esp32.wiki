@@ -17,7 +17,10 @@
 本リポジトリの zip (mrubyc-esp32-master.zip) を自分のパソコンに Download する．
 zip ファイルを展開し，firmware フォルダの中に複数の .bin ファイルが存在することを確認する．
 
-![image](https://user-images.githubusercontent.com/32918854/230895328-a22233cd-08c0-4d4a-a357-de86fc4a35b6.png)
+![image](https://github.com/user-attachments/assets/4112b3ef-fba2-49df-8d39-1c19963b8f8a)
+
+![image](https://github.com/user-attachments/assets/1b762dee-83ce-4b84-8c20-e7bba62a0df1)
+
 
 ### 3.2 書き込みツールの取得
 
