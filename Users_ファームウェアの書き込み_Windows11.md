@@ -37,12 +37,12 @@ espressif のページからダウンロードした zip ファイルを展開�
 COM のところは 2 節で確認した COM ポートを指定する (この例では COM10)．各 .bin ファイルを指定した行の先頭に
 チェックを入れないと実際に書き込まれないので注意すること．
 
-* bootloader.bin        @  0x1000
-* mrubyc-esp32.bin      @ 0x10000
-* ota_data_initial.bin  @  0xe000
-* partitions.bin        @ 0x8000
+* bootloader.bin        @ 0x1000
+* main.bin              @ 0x10000
+* ota_data_initial.bin  @ 0xe000
+* partition-table.bin   @ 0x8000
 
-![image](https://user-images.githubusercontent.com/32918854/230896444-3f39626a-3704-4802-9065-f7db4cb9e1d6.png)
+![image](https://github.com/user-attachments/assets/4e1b6aab-3722-4224-8353-0127af30da2d)
 
 準備ができたら，START ボタンをクリックする．FINISH となるまで待つ．
 
