@@ -38,7 +38,7 @@
 
 ## 3. Hello World の実行 (ブロックプログラミング)
 
-スモウルビーをマイコン向けに改良した [SmT](https://ceres.epi.it.matsue-ct.ac.jp/smt/) を起動し，プログラムを書いてみてください．左下の拡張機能から「マイコン汎用」「デバッグツール」を選んでください．
+スモウルビーをマイコン向けに改良した [SmT](https://ceres.epi.it.matsue-ct.ac.jp/smt/) を起動し，プログラムを書いてみてください．左下の拡張機能から「Tools」，「マイコン(汎用)」を選んでください．
 プログラムを作成したら，「緑の旗」をクリックしてください．それ以降の操作は前節 (2. Hello World の実行 (テキストコーディング)) と同じです．
 
-![image](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/5b759f66-6dd6-415b-a5ae-8baff4e1a956)
+![image](https://github.com/user-attachments/assets/6a9da8e5-8752-4d41-92dc-68afee7589a6)
