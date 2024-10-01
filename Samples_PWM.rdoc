@@ -8,8 +8,7 @@ PWM クラスのメソッドについては，[[Class_PWM]] を参照された�
 
 https://user-images.githubusercontent.com/32918854/167300595-16aa8fbd-44d5-4881-ae78-550f14219255.png
 
-デューティー比は比率 (%) で与えるのではなく, 下図でいうところの「閾値」として与えるのが一般的である．
-本ライブラリでは max は 1024 (10 bit) であるので，デューティー比を 50% とする場合には 512 を与えれば良い．
+本ライブラリはデューティー比は比率 (%) で与える．
 
 https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-8f1f-ea98cc8117d9.png
 
