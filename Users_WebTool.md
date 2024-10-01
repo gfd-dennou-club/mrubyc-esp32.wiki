@@ -10,7 +10,7 @@
 
 ## 2. Hello World の実行 (テキストコーディング)
 
-[mruby/c エディタ](https://pluto.epi.it.matsue-ct.jp/editor/) を起動し，以下のようなプログラムを書く．
+[mruby/c エディタ](https://ceres.epi.it.matsue-ct.ac.jp/ruby/) を起動し，以下のようなプログラムを書く．
 
 ![image](https://user-images.githubusercontent.com/32918854/230899351-7cbd3bae-6015-499c-9c25-fd507c7264b2.png)
 
