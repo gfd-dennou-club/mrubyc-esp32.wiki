@@ -31,23 +31,14 @@ https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-
 
 LED (GPIO 13) の明るさを 10 秒間隔で変化させる
 
-     # 初期化
-     4  pwm = PWM.new(13)
-     5  pwm.frequency( 1000 )
-     6  num = 10
-     7
-     8  while true
-     9
-     10   for i in 0..num do
-     11
-     12     duty = ( 1023 / num ) * i
-     13
-     14     pwm.duty( duty )
-     15
-     16     sleep 10.0 / num
-     17   end
-     18
-     19   # 少し休む
-     20   sleep 0.2
+     #インスタンスの作成. LED の接続されているピン (GPIO 13) を出力に設定.
+     pwm = PWM.new(13)
+
+     while true
+        10.times do |i|
+            pwm.duty( 10 * i )
+            sleep 1
+         end
+        sleep 0.1   # 少し休む
      21 end
 
