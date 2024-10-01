@@ -16,21 +16,29 @@
 
 書き終わったら，「コンパイル」をクリックする．するとページ遷移して書き込みツールが表示される．
 
-![image](https://user-images.githubusercontent.com/32918854/230898602-f3d7fe17-b50b-43c7-9c07-f3ef25a3b876.png)
+![image](https://github.com/user-attachments/assets/86e7c06d-22fb-4cbd-9b47-594188de6543)
 
-「書き込み」ボタンを押すとウィンドウが開くので，マイコンの接続されたポートを選択する．自動的にプログラムの書き込みが始まる．Serial Close と表示されれば OK.
-もし，書き込み失敗と出た場合は，ケーブルをさし直して再度実行してみてほしい．
+[1] 「接続」ボタンを押し，"USB Serial Port" を選択する．
 
-![image](https://user-images.githubusercontent.com/32918854/230898957-cab1b0c9-2568-4089-9f45-fc8f16edac7a.png)
+[2] マイコンボード上の EN スイッチを押す．
 
-マイコンの出力を確認する場合は，「Debug」ボタンをクリックしてマイコンの接続されたポートを選択するとよい．
-マイコンからの出力が表示される
+[3] 「書き込み」ボタンがクリックできるようになるので，それをクリックする．
 
-![image](https://user-images.githubusercontent.com/32918854/230899160-8a3d0c3e-f4c9-4fd4-b2ee-5bddee935c78.png)
+![image](https://github.com/user-attachments/assets/a95ab8c4-5904-431e-a0d9-8526c94e2ae3)
+
+[4] +DONE と出たら書き込み終了．
+
+![image](https://github.com/user-attachments/assets/78d5d34e-7110-4207-8a5b-192a6e1c120b)
+
+[5] マイコンの出力を表示する場合は，「実行」ボタンを押す．
+
+![image](https://github.com/user-attachments/assets/f604c899-8823-44f3-acae-3cc91e541f34)
+
+[6] パソコンからマイコンボードを外す場合は「切断」ボタンを押す．
 
 ## 3. Hello World の実行 (ブロックプログラミング)
 
-スモウルビーをマイコン向けに改良した [SmT](http://pluto.epi.it.matsue-ct.jp:8601) を起動し，プログラムを書いてみてください．
-プログラムを作成したら，メニューの「ファイル」> 「マイコンに書き込む」を選んでください．それ以降の操作は前節 (2. Hello World の実行 (テキストコーディング)) と同じです．
+スモウルビーをマイコン向けに改良した [SmT](https://ceres.epi.it.matsue-ct.ac.jp/smt/) を起動し，プログラムを書いてみてください．左下の拡張機能から「マイコン汎用」「デバッグツール」を選んでください．
+プログラムを作成したら，「緑の旗」をクリックしてください．それ以降の操作は前節 (2. Hello World の実行 (テキストコーディング)) と同じです．
 
 ![image](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/5b759f66-6dd6-415b-a5ae-8baff4e1a956)
