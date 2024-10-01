@@ -29,5 +29,5 @@ $ export PORT=/dev/ttyUSB1
 ```
 $ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
 $ cd mrubyc-esp32
-$ make flash-vm
+$ python -m esptool --chip esp32 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 4MB --flash_freq 40m 0x1000 build/bootloader/bootloader.bin 0x8000 build/partition_table/partition-table.bin 0xe000 build/ota_data_initial.bin 0x10000 build/main.bin
 ```
