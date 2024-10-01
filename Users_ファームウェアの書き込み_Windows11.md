@@ -46,6 +46,6 @@ COM のところは 2 節で確認した COM ポートを指定する (この例
 
 準備ができたら，START ボタンをクリックする．FINISH となるまで待つ．
 
-![image](https://user-images.githubusercontent.com/32918854/230896699-0c535809-0364-4368-a913-edcc3b7a0b43.png)
+![image](https://github.com/user-attachments/assets/f664b762-0194-474c-bc81-c962eca8c552)
 
 ![image](https://user-images.githubusercontent.com/32918854/231022530-3e74e948-a0a7-4bc2-9624-17186d30bb2e.png)
