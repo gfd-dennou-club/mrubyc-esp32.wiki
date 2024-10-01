@@ -5,12 +5,19 @@
 デフォルトのタイマーは 10 bit です．
 
 ## コンストラクタ
-### PWM.new( pin )
+### PWM.new( pin, params )
 + pin : GPIO PIN number
+
+オプションパラメタ
++ freq, frequency : 周波数
++ timer : タイマー
++ channel : チャンネル
++ duty : デューティー比
 
 例 
 ```ruby
 pwm1 = PWM.new( 15 )     # create PWM object from a GPIO 15
+pwm1 = PWM.new( 15, freq:100, duty:50, timer:0, channel:0 )  
 ```
 
 ## 周波数を指定する方法
@@ -28,11 +35,11 @@ pwm1.freq(1000)         # set frequency
 ```
 
 ### duty( n )
-デューティー比を、0（全オフ）から1023（全オン）までで指定します。
+デューティー比を、0（全オフ）から 100（全オン）までで指定します。
 
 例 
 ```ruby
-pwm.duty( 512 )        # 50%
+pwm.duty( 50 )        # 50%
 ```
 
 ## 周期を指定する方法
@@ -47,10 +54,12 @@ pwm.period_us( 2273 )   # 440Hz
 pwm.duty( 512 )         # 50%
 ```
 
-## PWM 無効化
-### deinit()
+## パルス幅の指定
+### pulse_with_us()
+
+周期のONになる時間をマイクロ秒で指定する．
 
 例 
 ```ruby
-pwm.deinit 
+pwm1.pulse_width_us( 1000 )  # 1 ms
 ```
