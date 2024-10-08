@@ -10,21 +10,39 @@ Grove とは，seeed 社が提供するモジュール化されたシステム�
 GROVE コネクタには端子が 4 つあるが，GPIO 機能を使う場合は VCC と GND につながるピンをつなげればよい．
 例えば，タクトスイッチを松江高専の実習ボードにつなぐ場合は，以下のように，GROVE コネクタをジャンパケーブルへ変換するケーブルを用いて接続すればよい．
 
-<img src="https://github.com/user-attachments/assets/0033a373-4227-44de-acb6-00ece83b260c" width=300>
-<img src="https://github.com/user-attachments/assets/99f38da6-4bac-457e-8923-a2101ee1c31e" width=300>
+<img src="https://github.com/user-attachments/assets/0033a373-4227-44de-acb6-00ece83b260c" width=400>
+<img src="https://github.com/user-attachments/assets/99f38da6-4bac-457e-8923-a2101ee1c31e" width=400>
 
+このセクションで挙げているセンサー群の使い方は，[[GPIO のサンプル|Samples_GPIO]]と同じである．
 
-### LED
+![image](https://github.com/user-attachments/assets/b842f4ef-4a15-42ee-a415-66cf092298cd) (LED)
 
+![image](https://github.com/user-attachments/assets/fba47617-2614-4c7f-b951-befb91631b5d) (ミニファン)
 
+![image](https://github.com/user-attachments/assets/062371f6-3850-47cb-b95b-4b33b5f21287) (リレー)
 
-![image](https://github.com/user-attachments/assets/b842f4ef-4a15-42ee-a415-66cf092298cd)
+![image](https://github.com/user-attachments/assets/0e26b7cf-1eef-465d-8a98-5dc64557e7fc) (タクトスイッチ)
 
+![image](https://github.com/user-attachments/assets/3b66c224-0253-4510-a777-ecb00ce39fd4) (モーションセンサー)
 
 ## PWM
 
+センサーを松江高専の実習基板に接続する方法は前述の GPIO と同じである．
 
-## ADC
+このセクションで挙げているセンサー群の使い方は，[[PWM のサンプル|Samples_PWM]]と同じである．
+
+![image](https://github.com/user-attachments/assets/eacc01d2-d0b0-4f50-871e-8dad70ce39f7) (ブザー)
+
+## ADC 
+
+このセクションで挙げているセンサー群の使い方は，[[ADC のサンプル|Samples_ADC]]と同じである．
+
+![image](https://github.com/user-attachments/assets/7a37896a-3626-4851-bbd1-d7e9866f3329) (回転角速度センサ)
+
+![image](https://github.com/user-attachments/assets/d5186132-2654-4d3e-b9de-a37dbae8ef30) (サウンドセンサ)
+
+![image](https://github.com/user-attachments/assets/7298a9af-f396-4730-820a-7822b0be7290) (ライトセンサ)
+
 
 
 ## I2C
