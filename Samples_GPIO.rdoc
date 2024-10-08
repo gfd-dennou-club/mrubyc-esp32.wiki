@@ -28,7 +28,7 @@ LED (GPIO 13) を 1 秒おきに点滅させるプログラムは以下のよう
      sw1  = GPIO.new( 34, GPIO::IN, GPIO::PULL_UP )
      
      loop do
-        if (sw1.read == 1) #スイッチのピンの値がハイレベルの時
+        if (sw1.read == 0) #スイッチのピンの値がローレベルの時
           led1.write(1)       # LED のピンの値をハイレベルに
         else
           led1.write(0)       # LED のピンの値をローレベルに
