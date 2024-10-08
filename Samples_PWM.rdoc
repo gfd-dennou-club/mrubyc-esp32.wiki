@@ -10,9 +10,6 @@ https://user-images.githubusercontent.com/32918854/167300595-16aa8fbd-44d5-4881-
 
 本ライブラリはデューティー比は比率 (%) で与える．
 
-https://user-images.githubusercontent.com/32918854/167300602-2b9ae0b8-f834-4fcb-8f1f-ea98cc8117d9.png
-
-なお, ESP32 のクロックは 80 MHz = 12.5 μs で動作するため, 分解能をそれよりも小さくすることはできない. 本ライブラリの場合に扱える最大波長は 1 / (12.5e-6 * 1024) =  78.124 Hz である (タイマの解像度を 10 bit としているため)．
 
 == 圧電ブザー
 
