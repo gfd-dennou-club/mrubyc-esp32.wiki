@@ -8,7 +8,7 @@ Grove とは，seeed 社が提供するモジュール化されたシステム�
 ## GPIO 
 
 GROVE コネクタには端子が 4 つあるが，GPIO 機能を使う場合は VCC と GND につながるピンをつなげればよい．
-例えば，タクトスイッチを松江高専の実習ボードにつなぐ場合は，以下のように，GROVE コネクタをジャンパケーブルへ変換するケーブルを用いて接続すればよい．
+例えば，タクトスイッチを松江高専の実習ボードにつなぐ場合は，以下のように，GROVE コネクタをジャンパケーブルへ変換するケーブルを用いて，黒ケーブルを GND 端子に，赤ケーブルを GPIO 12 端子に接続すればよい．
 
 <img src="https://github.com/user-attachments/assets/0033a373-4227-44de-acb6-00ece83b260c" width=400>
 <img src="https://github.com/user-attachments/assets/99f38da6-4bac-457e-8923-a2101ee1c31e" width=400>
@@ -27,9 +27,12 @@ GROVE コネクタには端子が 4 つあるが，GPIO 機能を使う場合は
 
 ## PWM
 
-GROVE コネクタには端子が 4 つあるが，PWM 機能を使う場合は VCC，GND，XXX につながるピンをつなげればよい． 例えば，タクトスイッチを松江高専の実習ボードにつなぐ場合は，以下のように，GROVE コネクタをジャンパケーブルへ変換するケーブルを用いて接続すればよい．
+GROVE コネクタには端子が 4 つあるが，PWM 機能を使う場合は VCC，GND，SIG につながるピンをつなげればよい． 例えば，ブザーを松江高専の実習ボードにつなぐ場合は，以下のように，GROVE コネクタをジャンパケーブルへ変換するケーブルを用いて，黒ケーブルを一番端の GND 端子に，赤ケーブルを GND の隣の 3.3V 端子に，SIG の黄色ケーブルを GPIO 12 に接続すればよい．
 
-センサーを松江高専の実習基板に接続する方法は前述の GPIO と同じである．
+<img src="https://github.com/user-attachments/assets/0033a373-4227-44de-acb6-00ece83b260c" width=400>
+
+![image](https://github.com/user-attachments/assets/f6427062-92c9-460e-accd-5160fe3f2588)
+
 
 このセクションで挙げているセンサー群の使い方は，[[PWM のサンプル|Samples_PWM]]と同じである．
 
