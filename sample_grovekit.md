@@ -12,15 +12,15 @@ GROVE コネクタには端子が 4 つあるが，GPIO 機能を使う場合は
 
 このセクションで挙げているセンサー群の使い方は，[[GPIO のサンプル|Samples_GPIO]]と同じである．
 
-![image](https://github.com/user-attachments/assets/b842f4ef-4a15-42ee-a415-66cf092298cd) (LED)
+![image](https://github.com/user-attachments/assets/b842f4ef-4a15-42ee-a415-66cf092298cd) (LED, OUT)
 
-![image](https://github.com/user-attachments/assets/fba47617-2614-4c7f-b951-befb91631b5d) (ミニファン)
+![image](https://github.com/user-attachments/assets/fba47617-2614-4c7f-b951-befb91631b5d) (ミニファン, OUT)
 
-![image](https://github.com/user-attachments/assets/062371f6-3850-47cb-b95b-4b33b5f21287) (リレー)
+![image](https://github.com/user-attachments/assets/062371f6-3850-47cb-b95b-4b33b5f21287) (リレー, OUT)
 
-![image](https://github.com/user-attachments/assets/0e26b7cf-1eef-465d-8a98-5dc64557e7fc) (タクトスイッチ)
+![image](https://github.com/user-attachments/assets/0e26b7cf-1eef-465d-8a98-5dc64557e7fc) (タクトスイッチ, IN)
 
-![image](https://github.com/user-attachments/assets/3b66c224-0253-4510-a777-ecb00ce39fd4) (モーションセンサー)
+![image](https://github.com/user-attachments/assets/3b66c224-0253-4510-a777-ecb00ce39fd4) (モーションセンサー, IN)
 
 ## PWM
 
