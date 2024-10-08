@@ -17,6 +17,7 @@ lux = ADC.new(36)
 loop do
   puts( lux.read_raw )   #電圧に変換する前の数値
   puts( lux.read)        #電圧
+  sleep 0.1
 end
 ```
 
