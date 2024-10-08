@@ -10,9 +10,6 @@ Grove とは，seeed 社が提供するモジュール化されたシステム�
 GROVE コネクタには端子が 4 つあるが，GPIO 機能を使う場合は VCC と GND につながるピンをつなげればよい．
 例えば，タクトスイッチを松江高専の実習ボードにつなぐ場合は，以下のように，GROVE コネクタをジャンパケーブルへ変換するケーブルを用いて，黒ケーブルを GND 端子に，赤ケーブルを GPIO 12 端子に接続すればよい．
 
-<img src="https://github.com/user-attachments/assets/0033a373-4227-44de-acb6-00ece83b260c" width=400>
-<img src="https://github.com/user-attachments/assets/99f38da6-4bac-457e-8923-a2101ee1c31e" width=400>
-
 このセクションで挙げているセンサー群の使い方は，[[GPIO のサンプル|Samples_GPIO]]と同じである．
 
 ![image](https://github.com/user-attachments/assets/b842f4ef-4a15-42ee-a415-66cf092298cd) (LED)
@@ -29,17 +26,13 @@ GROVE コネクタには端子が 4 つあるが，GPIO 機能を使う場合は
 
 GROVE コネクタには端子が 4 つあるが，PWM 機能を使う場合は VCC，GND，SIG につながるピンをつなげればよい． 例えば，ブザーを松江高専の実習ボードにつなぐ場合は，以下のように，GROVE コネクタをジャンパケーブルへ変換するケーブルを用いて，黒ケーブルを一番端の GND 端子に，赤ケーブルを GND の隣の 3.3V 端子に，SIG の黄色ケーブルを GPIO 12 に接続すればよい．
 
-<img src="https://github.com/user-attachments/assets/0033a373-4227-44de-acb6-00ece83b260c" width=400>
-
-![image](https://github.com/user-attachments/assets/f6427062-92c9-460e-accd-5160fe3f2588)
-
-
 このセクションで挙げているセンサー群の使い方は，[[PWM のサンプル|Samples_PWM]]と同じである．
 
 ![image](https://github.com/user-attachments/assets/eacc01d2-d0b0-4f50-871e-8dad70ce39f7) (ブザー)
 
 ![image](https://github.com/user-attachments/assets/fea72aff-fcbe-4ee1-b911-fa357bc3e607) (サーボモータ)
 
+なお，前述の GPIO のセクションで挙げた機器も PWM 機能を使って動作させられることに注意されたい．
 
 ## ADC 
 
@@ -53,5 +46,11 @@ GROVE コネクタには端子が 4 つあるが，PWM 機能を使う場合は 
 
 
 
-## I2C
+
+## 接続例
+
+<img src="https://github.com/user-attachments/assets/0033a373-4227-44de-acb6-00ece83b260c" width=400>
+<img src="https://github.com/user-attachments/assets/99f38da6-4bac-457e-8923-a2101ee1c31e" width=400>
+
+![image](https://github.com/user-attachments/assets/f6427062-92c9-460e-accd-5160fe3f2588)
 
