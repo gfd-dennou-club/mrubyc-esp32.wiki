@@ -20,6 +20,7 @@
   + [[WiFi|Samples_WLAN]]
     + [[SNTP|Samples_SNTP]]
   + [[Matz葉がにロボ (モータードライバ，サーボモータ，ライトセンサ)|Sample_kanirobo]]
+  + [[GROVEスターターキットの利用|sample_grovekit]]
 
 開発者向け
 + [[プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み]]
