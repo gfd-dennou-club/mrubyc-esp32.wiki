@@ -54,3 +54,7 @@ GROVE コネクタには端子が 4 つあるが，PWM 機能を使う場合は 
 
 ![image](https://github.com/user-attachments/assets/f6427062-92c9-460e-accd-5160fe3f2588)
 
+
+## まだ
+- RGB LED (WS2813 mini)
+- Temperature & Humidity Sensor [対応予定なし]
