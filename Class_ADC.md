@@ -14,16 +14,6 @@
 adc1 = ADC.new( 39 )    # create ADC object on ADC pin
 ```
 
-## 入力
-### read() -> Float
-
-ADC が出力した整数値を、物理量（通常は電圧値, 単位 mV）に変換して返します。
-
-例 
-```ruby
-value = adc.read()    # read value using the newly configured attenuation and width
-```
-
 ### read_voltage()  -> Float
 
 値を読み込み、電圧値(V)を返す。
