@@ -33,6 +33,9 @@ GROVE コネクタには端子が 4 つあるが，GPIO 機能を使う場合は
 
 ![image](https://github.com/user-attachments/assets/eacc01d2-d0b0-4f50-871e-8dad70ce39f7) (ブザー)
 
+![image](https://github.com/user-attachments/assets/fea72aff-fcbe-4ee1-b911-fa357bc3e607) (サーボモータ)
+
+
 ## ADC 
 
 このセクションで挙げているセンサー群の使い方は，[[ADC のサンプル|Samples_ADC]]と同じである．
