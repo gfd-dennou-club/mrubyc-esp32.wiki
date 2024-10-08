@@ -34,7 +34,7 @@ PIN2 を PWM で電圧を上げ下げすることで電流の大きさを変化�
 
 ```
 motor1 = GPIO.new(25, GPIO::OUT)
-motor1_pwm = PWM.new(26, ch=0)
+motor1_pwm = PWM.new(26)
 
 motor1.write(1)
 motor1_pwm.duty( 0 )
@@ -44,30 +44,30 @@ motor1_pwm.duty( 0 )
 
 ```
 motor1 = GPIO.new(25, GPIO::OUT)
-motor1_pwm = PWM.new(26, ch=0)
+motor1_pwm = PWM.new(26)
 
 motor1.write( 1 )
-motor1_pwm.duty( 512 )  #デューティー比 50%
+motor1_pwm.duty( 50 )  #デューティー比 50%
 ```
 
 モーターを 100% の速度で逆回転させる場合には以下のように書く．
 
 ```
 motor1 = GPIO.new(25, GPIO::OUT)
-motor1_pwm = PWM.new(26, ch=0)
+motor1_pwm = PWM.new(26)
 
 motor1.write(0)
-motor1_pwm.duty( 1024 )
+motor1_pwm.duty( 100 )
 ```
 
 試しに，以下のようにすると，電圧差がつかないので電流が流れなくなり，モーターはほぼ止まるだろう．
 
 ```
-motor1_pwm1 = PWM.new(25, ch=0)
-motor1_pwm2 = PWM.new(26, ch=1)
+motor1_pwm1 = PWM.new(25)
+motor1_pwm2 = PWM.new(26)
 
-motor1_pwm1.duty( 512 ) #デューティー比 50%
-motor1_pwm2.duty( 512 ) #デューティー比 50%
+motor1_pwm1.duty( 50 ) #デューティー比 50%
+motor1_pwm2.duty( 50 ) #デューティー比 50%
 ```
 
 ## サーボモータ
@@ -80,14 +80,14 @@ motor1_pwm2.duty( 512 ) #デューティー比 50%
 
 
 ```
-servo27 = PWM.new(27, ch=3)
-servo27.freq( 80 )   # 50 でエラーが出るときはちょっと大きくしておく
-
-servo27.duty( 80 ) # 0 度に
-sleep 3
-servo27.duty( 120 ) # 約 90 度に
-sleep 0.1
-servo27.deinit  # PWM 停止
+servo = PWM.new(27, timer:2, channel:3, frequency:50)  # 周波数は 50 に．timer と channel はオプション
+loop do
+  servo.pulse_width_us( 1000 )
+  sleep 1
+  servo.pulse_width_us( 1500 )
+  sleep 1
+  servo.pulse_width_us( 2000 )
+end
 ```
 
 ## ライトセンサ
@@ -95,8 +95,8 @@ servo27.deinit  # PWM 停止
 Matz 葉がにロボで使っているライトセンサは ADC で値を得る．ADC の生データ (rawread) をそのまま取得して使えば良い．
 
 ```
-lux36 = ADC.new(36, ADC::ATTEN_11DB, ADC::WIDTH_12BIT)
+lux36 = ADC.new(36)
 
-lux36.rawread
+lux36.read_raw
 ```
 
