@@ -48,6 +48,14 @@ GROVE コネクタには端子が 4 つあるが，ADC 機能を使う場合は 
 
 ![image](https://github.com/user-attachments/assets/7298a9af-f396-4730-820a-7822b0be7290) (ライトセンサ)
 
+## I2C
+
+キットに含まれる LCD は，[[ライブラリ mrubyc-gem-aqm0802a|https://github.com/gfd-dennou-club/mrubyc-gem-aqm0802a/]]を利用すればよい．
+この LCD  は松江高専の実習ボードに搭載されている LCD と中身は同じである．
+
+![image](https://github.com/user-attachments/assets/7d6d0a5f-4341-47ac-9ee1-4ed1322f2378)
+
+
 
 ## 接続例
 
@@ -58,6 +66,5 @@ GROVE コネクタには端子が 4 つあるが，ADC 機能を使う場合は 
 
 
 ## 備考
-- RGB LED (WS2813 mini)
-- Temperature & Humidity Sensor → 対応予定なし
-- LCD → [[ライブラリ|https://github.com/gfd-dennou-club/mrubyc-gem-aqm0802a/]]
+- RGB LED (WS2813 mini) → 対応中
+- Temperature & Humidity Sensor → 今のところ mruby/c での対応予定なし
