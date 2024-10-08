@@ -45,7 +45,7 @@ LED (GPIO 13) の明るさを 10 秒間隔で変化させる
 
 サーボモータを制御するためには周期を 20 ms (周波数 50 Hz) にするのが基本だが，50 ~ 100 Hz 程度は許容される．またパルス幅は 1 ms から2 ms の間で変化させ，パルス幅が 1 ms の時にサーボモーターの軸の角度が 0 度となる．また 2 ms の時にサーボモーターの軸の角度は 180 度となる．半分の 1.5 ms の時は 90 度となる．この様にパルス幅を微妙に変えることによって，サーボモーターの軸の角度を 0 度から 180 度の間で制御することができる．
 
-![image](https://github.com/user-attachments/assets/fc61216c-91ce-4d9e-9070-bc0f31743dc4)
+![servo](https://github.com/user-attachments/assets/fc61216c-91ce-4d9e-9070-bc0f31743dc4)
 
 ```
 servo = PWM.new(27, timer:2, channel:3, frequency:50)  # 周波数は 50 に．timer と channel はオプション
