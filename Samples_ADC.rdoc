@@ -8,7 +8,7 @@ ADC クラスのメソッドについては，[[Class_ADC]] を参照された�
 
 アナログ値からデジタル値に変換する場合には，分解能を指定する必要がある． 以下の図のように分解能を 2 bit にすると，2 の 2 乗の 4 階調でアナログ値が 表現される．分解能を高くすれば，計算リソースが余計に使われるが， デジタル値とアナログ値の誤差は小さくなる．本ライブラリでは分解能は 12 bit で固定している．
 
-![image](https://github.com/user-attachments/assets/036b14f8-ae5b-47b2-beb5-db14914536ee)
+<img src="https://github.com/user-attachments/assets/036b14f8-ae5b-47b2-beb5-db14914536ee">
 
 
 == サーミスタ温度計での測定
