@@ -57,6 +57,7 @@ GROVE コネクタには端子が 4 つあるが，ADC 機能を使う場合は 
 ![image](https://github.com/user-attachments/assets/f6427062-92c9-460e-accd-5160fe3f2588)
 
 
-## まだ
+## 備考
 - RGB LED (WS2813 mini)
-- Temperature & Humidity Sensor [対応予定なし]
+- Temperature & Humidity Sensor → 対応予定なし
+- LCD → [[ライブラリ|https://github.com/gfd-dennou-club/mrubyc-gem-aqm0802a/]]
