@@ -47,6 +47,9 @@ LED (GPIO 13) の明るさを 10 秒間隔で変化させる
 
 ![servo](https://github.com/user-attachments/assets/fc61216c-91ce-4d9e-9070-bc0f31743dc4)
 
+![servo](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/95121a70-b6b7-4d6b-8266-81a8d706ef26)
+
+
 ```
 servo = PWM.new(27, timer:2, channel:3, frequency:50)  # 周波数は 50 に．timer と channel はオプション
 loop do
