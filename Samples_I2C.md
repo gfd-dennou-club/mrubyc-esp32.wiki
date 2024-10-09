@@ -15,11 +15,11 @@ I2C クラスのメソッドについては，[[Class_I2C]] を参照された�
 @rtc_address = 0x32
 
 def lcd_cmd(i2c, cmd)
-  i2c.writeto(@lcd_address, [0x00, cmd])
+  i2c.write(@lcd_address, [0x00, cmd])
 end
 
 def lcd_data(i2c, data)
-  i2c.writeto(@lcd_address, [0x40, data])
+  i2c.write(@lcd_address, [0x40, data])
 end
 
 def lcd_clear(i2c)
@@ -62,15 +62,15 @@ def lcd_print(i2c, data)
 end
 
 def rtc2_init(i2c)
-  i2c.writeto(0x32, [0xE0, 0x00, 0x00])
+  i2c.write(0x32, [0xE0, 0x00, 0x00])
   sleep 0.1
 end
 
 
 def rtc2_set(i2c)
-  i2c.writeto(@rtc_address, [0x00, 0x50, 0x59, 0x23|0x80, 0x01, 0x31, 0x10, 0x20])
+  i2c.write(@rtc_address, [0x00, 0x50, 0x59, 0x23|0x80, 0x01, 0x31, 0x10, 0x20])
   sleep 0.1
-  i2c.writeto(@rtc_address, [0xF0, 0x00])
+  i2c.write(@rtc_address, [0xF0, 0x00])
   sleep 0.1
 end
 
@@ -144,9 +144,9 @@ def rtc2_set( i2c, year, mon, mday, wday, hour, min, sec )
   min0  = (min  / 10).to_i(2) << 4 | (min  % 10).to_i(2)
   sec0  = (sec  / 10).to_i(2) << 4 | (sec  % 10).to_i(2)
 
-  i2c.writeto(@rtc_address, [0x00, sec0, min0, hour0|0x80, wday0, mday0, mon0, year0])
+  i2c.write(@rtc_address, [0x00, sec0, min0, hour0|0x80, wday0, mday0, mon0, year0])
   sleep 0.1
-  i2c.writeto(@rtc_address, [0xF0, 0x00])
+  i2c.write(@rtc_address, [0xF0, 0x00])
   sleep 0.1
 end
 ```
