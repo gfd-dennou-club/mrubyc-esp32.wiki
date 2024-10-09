@@ -11,69 +11,72 @@ I2C クラスのメソッドについては，[[Class_I2C]] を参照された�
 + リアルタイムクロック (RTC) RC-8035SA
 
 ```ruby
-@lcd_address = 0x3e
-@rtc_address = 0x32
+@lcd_address = 0x3e   # LCD のアドレス
+@rtc_address = 0x32   # RTC のアドレス
 
+# コマンド (cmd) 送信
 def lcd_cmd(i2c, cmd)
-  i2c.write(@lcd_address, [0x00, cmd])
+  i2c.write(@lcd_address, [ ... , cmd])
 end
 
+# 文字列 (data) 送信
 def lcd_data(i2c, data)
-  i2c.write(@lcd_address, [0x40, data])
+  i2c.write(@lcd_address, [ ... , data])
 end
 
+# LCD の画面クリア
 def lcd_clear(i2c)
   lcd_cmd(i2c, 0x01)
   sleep 0.1
 end
 
+# LCD のカーソルを 1 行目の 1 文字目へ
 def lcd_home0(i2c)
   lcd_cmd(i2c, 0x02)
   sleep 0.1
 end
 
+# LCD のカーソルを 2 行目の 1 文字目へ
 def lcd_home1(i2c)
   lcd_cmd(i2c, 0x40|0x80)
   sleep 0.1
 end
 
-def lcd_cursor(i2c, x, y)
-  pos = (x + y * 0x40) | 0x80
-  lcd_cmd(i2c, pos)
-  sleep 0.1
-end
-
+# LCD の初期化
 def lcd_init(i2c)
   sleep 0.2
-  [0x38, 0x39, 0x14, 0x70, 0x56, 0x6c].each do |cmd|
+  [......................].each do |cmd|
     lcd_cmd(i2c, cmd)
   end
   sleep(0.3)
-  [0x38, 0x0c, 0x01].each do |cmd|
+  [......................].each do |cmd|
     lcd_cmd(i2c, cmd)
   end
   sleep(0.1)
 end
 
+# LCD への表示．引数で与えられた文字 1 つ 1 つを lcd_data メソッドで送信
 def lcd_print(i2c, data)
   data.length.times do |n|
     lcd_data(i2c, data[n].ord)
   end
 end
 
+# RTC の初期化
 def rtc2_init(i2c)
   i2c.write(0x32, [0xE0, 0x00, 0x00])
   sleep 0.1
 end
 
-
+# RTC の値のセット．
 def rtc2_set(i2c)
-  i2c.write(@rtc_address, [0x00, 0x50, 0x59, 0x23|0x80, 0x01, 0x31, 0x10, 0x20])
+  i2c.write(@rtc_address, [ ..................... ])  # 時刻の指定
   sleep 0.1
   i2c.write(@rtc_address, [0xF0, 0x00])
   sleep 0.1
 end
 
+# RTC から時刻を呼び出し配列にセットする
 def rtc2_get(i2c, tt)
   buf = i2c.read(@rtc_address, 8).bytes   # 8 バイト分読み込み --> strings
   p buf
@@ -94,9 +97,9 @@ i2c = I2C.new(22, 21)
 lcd_init(i2c)
 
 # LCD に "Hello World" 表示
-lcd_cursor(i2c, 1, 0)
+lcd.clear
+lcd_home0(i2c)
 lcd_print(i2c, "Hello!")
-
 lcd_home1(i2c)
 lcd_print(i2c, "from ESP")
 
@@ -108,19 +111,17 @@ rtc2_set(i2c)
 
 while true
   # 時刻表示
-  tt = {}  #ハッシュ
-  rtc2_get(i2c, tt)
+  tt = {}            #ハッシュ定義
+  rtc2_get(i2c, tt)  #時刻取得
 
-  time0 = sprintf("%02x-%02x-%02x", tt['year'], tt['mon'], tt['mday'])
-  time1 = sprintf("%02x:%02x:%02x", tt['hour'], tt['min'], tt['sec'])
+  time0 = sprintf("%02x-%02x-%02x", tt['year'], tt['mon'], tt['mday'])  # 年月日
+  time1 = sprintf("%02x:%02x:%02x", tt['hour'], tt['min'], tt['sec'])   # 時分秒
 
   lcd_home0(i2c)
   lcd_print(i2c, time0)
-  puts time0
 
   lcd_home1(i2c)
   lcd_print(i2c, time1)
-  puts time1
 
   sleep(1)
 end
