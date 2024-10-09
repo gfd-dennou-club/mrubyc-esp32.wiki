@@ -26,19 +26,19 @@ end
 
 # LCD の画面クリア
 def lcd_clear(i2c)
-  lcd_cmd(i2c, 0x01)
+  lcd_cmd(i2c, ....)
   sleep 0.1
 end
 
 # LCD のカーソルを 1 行目の 1 文字目へ
 def lcd_home0(i2c)
-  lcd_cmd(i2c, 0x02)
+  lcd_cmd(i2c, .....)
   sleep 0.1
 end
 
 # LCD のカーソルを 2 行目の 1 文字目へ
 def lcd_home1(i2c)
-  lcd_cmd(i2c, 0x40|0x80)
+  lcd_cmd(i2c, ......)
   sleep 0.1
 end
 
@@ -70,7 +70,7 @@ end
 
 # RTC の値のセット．
 def rtc2_set(i2c)
-  i2c.write(@rtc_address, [ ..................... ])  # 時刻の指定
+  i2c.write(@rtc_address, [0x00, 0x50, 0x59, 0x23|0x80, 0x01, 0x09, 0x10, 0x24])  # 時刻の指定
   sleep 0.1
   i2c.write(@rtc_address, [0xF0, 0x00])
   sleep 0.1
