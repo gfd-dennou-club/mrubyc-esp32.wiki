@@ -75,9 +75,7 @@ def rtc2_set(i2c)
 end
 
 def rtc2_get(i2c, tt)
-  buf = i2c.read(@rtc_address, 8)   # 8 バイト分読み込み --> strings
-  p buf
-  buf = i2c.readfrom(@rtc_address, 8)   # 8 バイト分読み込み
+  buf = i2c.read(@rtc_address, 8).bytes   # 8 バイト分読み込み --> strings
   p buf
 
   tt['year'] = buf[7]
@@ -101,10 +99,6 @@ lcd_print(i2c, "Hello!")
 
 lcd_home1(i2c)
 lcd_print(i2c, "from ESP")
-
-# i2c で直接送信．以下のように文字列を送っても同様の操作ができる
-# opcode = 0x40.chr
-# i2c.write(0x3e, opcode + "from ESP")
 
 sleep(5)
 
