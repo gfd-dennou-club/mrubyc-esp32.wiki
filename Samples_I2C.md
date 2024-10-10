@@ -113,7 +113,7 @@ i2c = I2C.new(22, 21)
 lcd_init(i2c)
 
 # LCD に "Hello World" 表示
-lcd.clear
+lcd_clear
 lcd_home0(i2c)
 lcd_print(i2c, "Hello!")
 lcd_home1(i2c)
