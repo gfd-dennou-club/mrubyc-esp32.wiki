@@ -30,7 +30,7 @@ read_voltage のエイリアス
 ```ruby
 val = adc1.read()	
 ```
-### read_read()  -> Integer
+### read_raw()  -> Integer
 
 値を読み込み、raw値（電圧に変換前の値）を返す。
 
