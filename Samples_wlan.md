@@ -8,15 +8,15 @@ WLAN クラスのメソッドについては，[[Class_WLAN]] を参照された
 src/master.rb を以下のように編集する．make monitor でネットワークパラメタが表示されることを確認する.
 
 ```ruby
-wlan = WLAN.new('STA', WLAN::ACTIVE)
+wlan = WLAN.new('STA')
 wlan.connect("essid", "pass")
 
 # ネットワークパラメタを表示
-puts wlan.ifconfig
-puts wlan.config('ip')
-puts wlan.config('mac')
+puts wlan.ifconfig  # 全パラメタ
+puts wlan.ip        # IP アドレス
+puts wlan.mac       # MAC アドレス
 
 # Web ページ表示
-wlan.invoke( "http://www.gfd-dennou.org/" )
+wlan.get( "https://www.gfd-dennou.org/" )
 ```
 
