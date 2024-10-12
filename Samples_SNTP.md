@@ -6,8 +6,7 @@ SNTP クラスのメソッドについては，[[Class_SNTP]] を参照された
 ## NTP サーバからの時刻取得
 
 ```ruby
-sleep 0.1
-wlan = WLAN.new('STA', WLAN::ACTIVE)
+wlan = WLAN.new('STA')
 
 # connect
 wlan.connect("essid", "pass")
@@ -17,7 +16,10 @@ time = SNTP.new()
 
 # 表示
 puts "現在時刻:"
-puts sprintf("%04d-%02d-%02d %02d:%02d:%02d", time.year, time.mon, time.mday, time.hour, time.min, time.sec)
+puts time.datetime
+puts time.date
+puts time.time
+
 ```
 
 
