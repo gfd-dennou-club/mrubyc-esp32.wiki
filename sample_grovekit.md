@@ -61,7 +61,6 @@ GROVE コネクタには端子が 4 つあるが，ADC 機能を使う場合は 
 ## 接続例
 
 <img src="https://github.com/user-attachments/assets/0033a373-4227-44de-acb6-00ece83b260c" width=400>
-<img src="https://github.com/user-attachments/assets/99f38da6-4bac-457e-8923-a2101ee1c31e" width=400>
 
 ![image](https://github.com/user-attachments/assets/f6427062-92c9-460e-accd-5160fe3f2588)
 
