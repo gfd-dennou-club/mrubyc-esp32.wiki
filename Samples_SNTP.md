@@ -19,7 +19,7 @@ puts "現在時刻:"
 puts time.datetime
 puts time.date
 puts time.time
-
+puts time.year, time.mon, time.mday, time.wday, time.hour, time.min, time.sec
 ```
 
 
