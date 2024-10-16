@@ -17,6 +17,6 @@ puts wlan.ip        # IP アドレス
 puts wlan.mac       # MAC アドレス
 
 # Web ページ表示
-wlan.get( "https://www.gfd-dennou.org/" )
+HTTP.get( "https://www.gfd-dennou.org/" )
 ```
 
