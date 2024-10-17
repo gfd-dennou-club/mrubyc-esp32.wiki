@@ -15,13 +15,13 @@ GROVE コネクタをジャンパケーブルへ変換するケーブルを用�
 
 ![image](https://github.com/user-attachments/assets/b842f4ef-4a15-42ee-a415-66cf092298cd) (LED, OUT)
 
-![image](https://github.com/user-attachments/assets/fba47617-2614-4c7f-b951-befb91631b5d) (ミニファン, OUT)
+![image](https://github.com/user-attachments/assets/fba47617-2614-4c7f-b951-befb91631b5d) (ミニファン, OUT, 1 秒間隔で ON/OFF は無理．ON/OFF の間隔は数秒程度にする必要あり)
 
 ![image](https://github.com/user-attachments/assets/062371f6-3850-47cb-b95b-4b33b5f21287) (リレー, OUT)
 
 ![image](https://github.com/user-attachments/assets/0e26b7cf-1eef-465d-8a98-5dc64557e7fc) (タクトスイッチ, IN)
 
-![image](https://github.com/user-attachments/assets/3b66c224-0253-4510-a777-ecb00ce39fd4) (モーションセンサー, IN)
+![image](https://github.com/user-attachments/assets/3b66c224-0253-4510-a777-ecb00ce39fd4) (モーションセンサー, IN, 常に 1 が戻る？)
 
 ## PWM
 
