@@ -18,5 +18,6 @@ puts wlan.mac       # MAC アドレス
 
 # Web ページ表示
 HTTP.get( "https://www.gfd-dennou.org/" )
+#HTTP.get( "https://www.gfd-dennou.org/", user:<ユーザ名>, passwd:<パスワード> )  #Basic認証の場合
 ```
 
