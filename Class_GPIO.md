@@ -13,7 +13,7 @@
 example 
 ```ruby
 led1 = GPIO.new( 13, GPIO::OUT ) # create output pin on GPIO13
-sw1  = GPIO.new( 34, GPIO::IN, GPIO::PULL_UP )  # create output pin on GPIO34 (enable internal pull-up resistor)
+sw1  = GPIO.new( 34, GPIO::IN | GPIO::PULL_UP )  # create output pin on GPIO34 (enable internal pull-up resistor)
 ```
 （注意）基本的にコンストラクタの引数で入出力の設定も併せて行い，実行途中は変更しないことにしている．
 
