@@ -34,7 +34,8 @@ LED (GPIO 13) の明るさを 10 秒間隔で変化させる
 ```
 #インスタンスの作成. LED の接続されているピン (GPIO 13) を PWM で利用．
 pwm = PWM.new(13)
-pwm.frequency(1000)
+pwm.duty(0)         # デフォルトデューティー比は 50% なので，いったんデューティー比をゼロに．
+pwm.frequency(1000) # 周波数を指定すると PWM 信号の発信
 while true
    10.times do |i|
       pwm.duty( 10 * i )  # LED の接続されているピンのチャネルのデューティ比を変える
