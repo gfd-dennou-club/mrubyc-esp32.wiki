@@ -7,7 +7,7 @@ WLAN クラスのメソッドについては，[[Class_WLAN]] を参照された
 
 src/master.rb を以下のように編集する．make monitor でネットワークパラメタが表示されることを確認する.
 
-```ruby
+```
 wlan = WLAN.new('STA')
 wlan.connect("essid", "pass")
 
