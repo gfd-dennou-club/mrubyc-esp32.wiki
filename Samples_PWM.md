@@ -60,5 +60,6 @@ loop do
   servo.pulse_width_us( 1500 )
   sleep 1
   servo.pulse_width_us( 2000 )
+  sleep 1
 end
 ```
