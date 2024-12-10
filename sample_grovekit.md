@@ -19,7 +19,9 @@ GROVE コネクタをジャンパケーブルへ変換するケーブルを用�
 
 ![image](https://github.com/user-attachments/assets/062371f6-3850-47cb-b95b-4b33b5f21287) (リレー, OUT)
 
-![image](https://github.com/user-attachments/assets/0e26b7cf-1eef-465d-8a98-5dc64557e7fc) (タクトスイッチ, IN)
+![image](https://github.com/user-attachments/assets/0e26b7cf-1eef-465d-8a98-5dc64557e7fc) (タクトスイッチ, IN，PULL_UP 必要)
+
+![image](https://github.com/user-attachments/assets/526f8d2f-38fc-4159-9ec4-5b7316fb56d3) (モーションセンサー，IN, PULL_UP 不要)
 
 
 ## PWM
