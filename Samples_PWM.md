@@ -1,45 +1,49 @@
-== はじめに
+## はじめに
 
 PWM クラスのメソッドについては，[[Class_PWM]] を参照されたい．
 
-== PWM の基礎
+## PWM の基礎
 
 電圧の HIGH と LOW を繰り返すことで, 実効的な電圧を変化させることができる．デューティー比が実効的な電圧比に対応する．
 
-https://user-images.githubusercontent.com/32918854/167300595-16aa8fbd-44d5-4881-ae78-550f14219255.png
+![image](https://github.com/user-attachments/assets/a856fe92-a323-4d97-85ba-dd7b6e5056df)
+
 
 本ライブラリはデューティー比は比率 (%) で与える．
 
 
-== 圧電ブザー
+## 圧電ブザー
 
 圧電ブザーを鳴らすプログラムの例．
 
-      # インスタンスの作成. スピーカの接続されているピン (GPIO 15) を使う設定に.
-      pwm0 = PWM.new( 15 )
+```
+# インスタンスの作成. スピーカの接続されているピン (GPIO 15) を使う設定に.
+pwm0 = PWM.new( 15 )
       
-      pwm0.freq(440) # 周波数の設定．440Hz に
-      pwm0.duty(50)  # デューティー比を 50% に
-      sleep 5        # 5 秒鳴らし続ける
+pwm0.freq(440) # 周波数の設定．440Hz に
+pwm0.duty(50)  # デューティー比を 50% に
+sleep 5        # 5 秒鳴らし続ける
       
-      pwm0.duty(0)   # デューティー比を 0% に = 消音
+pwm0.duty(0)   # デューティー比を 0% に = 消音
+```
 
-== LED の明るさ変化
+## LED の明るさ変化
 
 LED (GPIO 13) の明るさを 10 秒間隔で変化させる
 
-     #インスタンスの作成. LED の接続されているピン (GPIO 13) を PWM で利用．
-     pwm = PWM.new(13)
-     pwm.frequency(1000)
-     while true
-        10.times do |i|
-            pwm.duty( 10 * i )  # LED の接続されているピンのチャネルのデューティ比を変える
-            sleep 1
-         end
-        sleep 0.1   # 少し休む
-     end
+```
+#インスタンスの作成. LED の接続されているピン (GPIO 13) を PWM で利用．
+pwm = PWM.new(13)
+pwm.frequency(1000)
+while true
+   10.times do |i|
+      pwm.duty( 10 * i )  # LED の接続されているピンのチャネルのデューティ比を変える
+      sleep 1
+   end
+   sleep 0.1   # 少し休む
+end
 
-== サーボモータ
+## サーボモータ
 
 サーボモーターからは3本の端子が出ており，赤は電源のプラス，黒あるいは茶色はグランド（電源のマイナス）に接続する．オレンジあるいは黄色には制御信号を接続する．
 
