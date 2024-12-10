@@ -42,6 +42,7 @@ while true
    end
    sleep 0.1   # 少し休む
 end
+```
 
 ## サーボモータ
 
