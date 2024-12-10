@@ -69,4 +69,4 @@ GROVE コネクタには端子が 4 つあるが，ADC 機能を使う場合は 
 - RGB LED (WS2813 mini) → 対応中
 - Temperature & Humidity Sensor → 今のところ mruby/c での対応予定なし
 
-![image](https://github.com/user-attachments/assets/3b66c224-0253-4510-a777-ecb00ce39fd4) (モーションセンサー, IN, 常に 1 が戻る？ 動作が安定しない)
+![image](https://github.com/user-attachments/assets/3b66c224-0253-4510-a777-ecb00ce39fd4) (ミニモーションセンサー, 動作が安定しないので使わない)
