@@ -16,11 +16,11 @@ ADC クラスのメソッドについては，[[Class_ADC]] を参照された�
 アナログセンサからの読み込み例
 
 ```
-lux = ADC.new(36)
+lux = ADC.new(39)
 loop do
   puts( lux.read_raw )   #電圧に変換する前の数値
   puts( lux.read)        #電圧
-  sleep 0.1
+  sleep 1
 end
 ```
 
