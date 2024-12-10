@@ -16,7 +16,8 @@
 
 書き終わったら，「コンパイル」をクリックする．するとページ遷移して書き込みツールが表示される．
 
-![image](https://github.com/user-attachments/assets/86e7c06d-22fb-4cbd-9b47-594188de6543)
+![image](https://github.com/user-attachments/assets/65bfdbbb-ee6e-471f-ac67-b93c08ce231b)
+
 
 [1] 「接続」ボタンを押し，"USB Serial Port" を選択する．
 
@@ -24,15 +25,15 @@
 
 [3] 「書き込み」ボタンがクリックできるようになるので，それをクリックする．
 
-![image](https://github.com/user-attachments/assets/a95ab8c4-5904-431e-a0d9-8526c94e2ae3)
+![image](https://github.com/user-attachments/assets/47ef066f-0013-4395-b57f-3a79513aac2c)
 
 [4] +DONE と出たら書き込み終了．
 
-![image](https://github.com/user-attachments/assets/78d5d34e-7110-4207-8a5b-192a6e1c120b)
+![image](https://github.com/user-attachments/assets/b4d8c390-ef54-433b-9f6a-6428df5bcaee)
 
 [5] マイコンの出力を表示する場合は，「実行」ボタンを押す．
 
-![image](https://github.com/user-attachments/assets/f604c899-8823-44f3-acae-3cc91e541f34)
+![image](https://github.com/user-attachments/assets/a0451a31-e39f-4b58-935d-dc5f139f9c9a)
 
 [6] パソコンからマイコンボードを外す場合は「切断」ボタンを押す．
 
