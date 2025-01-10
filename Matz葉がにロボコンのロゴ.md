@@ -13,8 +13,8 @@ spi = SPI.new(miso_pin:19, mosi_pin:23, clk_pin:18)
 display = LCDSPI.new( spi, cs_pin:14, dc_pin:27, rst_pin:33, bl_pin:32 )
 
 display.rectangle(color:toc([255, 0, 0]))
-display.string("Matz.ha.Gani ROBO", x:62, y:212, pointsize:18, color:toc([0, 0, 0]))
-display.string("Matz.ha.Gani ROBO", x:60, y:210, pointsize:18, color:toc([255, 255, \
+display.string("Matz.ba.Gani ROBO", x:62, y:212, pointsize:18, color:toc([0, 0, 0]))
+display.string("Matz.ba.Gani ROBO", x:60, y:210, pointsize:18, color:toc([255, 255, \
 255]))
 
 # left
