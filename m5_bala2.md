@@ -2,7 +2,7 @@
 
 BALA2 の DC モータとサーボモータは ESP32 マイコンに直接制御されているのではなく，コントローラ (STM32F030C8T6) を介して制御される．ESP32 とコントローラ間は I2C で通信する．コントローラのアドレスは 0x3A．
 
-コントローラの仕様の詳細が分かる資料が見つからず，結局 GitHub 上のコードを読みながら何となく動くようにしている．
+コントローラの仕様の詳細が分かる資料が見つからず，結局 GitHub 上のコードを読みながら何となく動くようにした．
 
 + https://docs.m5stack.com/en/app/bala2fire
 + https://github.com/m5stack/M5-ProductExampleCodes/blob/master/Application/Bala2/bala.cpp
