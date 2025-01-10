@@ -8,8 +8,7 @@ BALA2 の DC モータとサーボモータは ESP32 マイコンに直接制御
 + https://github.com/m5stack/M5-ProductExampleCodes/blob/master/Application/Bala2/bala.cpp
 
 ```
-# モーターの制御．スピードは 0 ~ 3 の 4 段階で設定する．
-# マイナスを付けると反転する．
+# モーターの制御．スピードは 0 ~ 3 の 4 段階で設定する．マイナスを付けると反転する．
 def set_motor(i2c, wheel_left, wheel_right)
   data = Array.new
   data[0] = 0x00
