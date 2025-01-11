@@ -43,13 +43,13 @@ sleep 0.1
 100.times do
   $val = sen.read_raw
   if $val > 300
-#    set_motor( i2c, -3,  0 ) # right course
-    set_motor( i2c,  0, -3 ) # left course
+#    set_motor( i2c, -2,  0 ) # right course
+    set_motor( i2c,  0, -2 ) # left course
   else
-#    set_motor( i2c,  0, -3 ) # right course
-    set_motor( i2c, -3,  0 ) # left course
+#    set_motor( i2c,  0, -2 ) # right course
+    set_motor( i2c, -2,  0 ) # left course
   end
-  sleep 0.1
+  sleep 0.02
 end
 set_motor( i2c, 0, 0 ) # DC モーター停止
 sleep 0.5
