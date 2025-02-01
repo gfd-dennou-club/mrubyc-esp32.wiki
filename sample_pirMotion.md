@@ -1,7 +1,7 @@
 
 ![fae5144e-2775-46d7-9085-67ab737b1cb4_600x450](https://github.com/user-attachments/assets/ec235b54-8193-4f3a-bb4c-694ffa661680)
 
-== サンプル
+## サンプル
 
 以下，GPIO 13 に接続した PIR モーションセンサーで検知した場合に LED (GPIO 12) を光らせる例．
 
