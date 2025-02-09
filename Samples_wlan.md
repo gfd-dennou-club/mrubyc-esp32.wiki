@@ -18,7 +18,6 @@ puts wlan.ifconfig  # 全パラメタ
 puts wlan.ip        # IP アドレス
 puts wlan.mac       # MAC アドレス
 
-# 定期的な Web アクセスを実行
 loop do
   if ( wlan.connected? ) #通信が確立していたら
     hoge = HTTP.get( "https://hoge.matsue-ct.ac.jp/~sugiyama/test.htm")
@@ -41,7 +40,6 @@ puts wlan.ifconfig  # 全パラメタ
 puts wlan.ip        # IP アドレス
 puts wlan.mac       # MAC アドレス
 
-# 定期的な Web アクセスを実行
 loop do
   if ( wlan.connected? ) #通信が確立していたら
     hoge = HTTP.get( "https://hoge.matsue-ct.ac.jp/~sugiyama/test.php?name=hero&cal=20")
@@ -64,7 +62,6 @@ puts wlan.ifconfig  # 全パラメタ
 puts wlan.ip        # IP アドレス
 puts wlan.mac       # MAC アドレス
 
-# 定期的な Web アクセスを実行
 loop do
   if ( wlan.connected? ) #通信が確立していたら
     hoge = HTTP.get( "https://hoge.matsue-ct.ac.jp/~sugiyama/test.php?name=hoge&cal=10", user:"hogehoge", passwd:"herohero" )   #Basic認証で使う文字列はダブルクォーテーションで囲むこと．
@@ -87,7 +84,6 @@ puts wlan.ifconfig  # 全パラメタ
 puts wlan.ip        # IP アドレス
 puts wlan.mac       # MAC アドレス
 
-# 定期的な Web アクセスを実行
 loop do
   if ( wlan.connected? ) #通信が確立していたら
     # Web サーバ上の PHP スクリプトに POST メソッドでデータを渡す例．
@@ -113,7 +109,6 @@ puts wlan.ifconfig  # 全パラメタ
 puts wlan.ip        # IP アドレス
 puts wlan.mac       # MAC アドレス
 
-# 定期的な Web アクセスを実行
 loop do
   if ( wlan.connected? ) #通信が確立していたら
     url       = "https://hoge.matsue-ct.ac.jp/~sugiyama/test.php"
