@@ -27,9 +27,9 @@ wlan.active(True)
 wlan.scan()   
 ```
 ## ステーションが AP に繋がったかをチェック
-### wlan.is_connected?   
+### wlan.connected?   
 ```ruby
-wlan.is_connected?     
+wlan.connected?     
 ```
 ## AP に接続
 ### wlan.connect(essid, password)
