@@ -22,7 +22,73 @@ GPS の使い方の詳細は以下を参照のこと
 + [[GPSのデータフォーマット|Samples_UART_GPS_format]]を参照のこと．
 + [[GPSのプログラミング (step by step)|Samples_UART_GPS_programming]]を参照のこと．
 
-### サンプル (1)
+## サンプル (1)
+```ruby
+puts "*********************"
+puts " UART check (GPS)    "
+puts "*********************"
+
+###
+### 初期化
+###
+
+# GPSの電源を入れる (高専ボードの場合に必要)
+gps_pw = GPIO.new(5, GPIO::OUT)
+gps_pw.write(0)
+
+# GPS初期化 txPin = 17, rxPin = 16 のため uart_num = 2 とする
+gps = UART.new(2, baudrate:9600)
+
+# 出力をデフォルトに戻す
+sleep 1  #設定変更の前に多少の時間を置く
+gps.puts("$PMTK314,-1*04\r\n")
+
+# 入力データをclear_tx_buffer で消去する
+puts "> gps.clear_tx_buffer"
+gps.clear_tx_buffer
+
+###
+### 到着したデータを読み込んで表示
+###
+puts "------ Loop Start -----"
+loop do
+  # バッファに溜まったデータを取得
+  puts gps.read( gps.bytes_available )
+
+  # 改行コード(CR+LF)で分割して配列化する場合
+  # array = gps.read( gps.bytes_available ).split("\x0D\x0A")
+
+  # 入力データがバッファに溜まるのを待つ
+  sleep 1
+end
+```
+
+以下の様な出力になる
+```
+*********************
+ UART check (GPS)
+*********************
+> gps.clear_tx_buffer
+------ Loop Start -----
+
+$PMTK001,314,3*36
+$PMTK010,002*2D
+$GPGGA,235942.800,,,,,0,0,,,M,,M,,*4B
+$GPGLL,,,,,235942.800,V,N*79
+$GPGSA,A,1,,,,,,,,,,,,,,,*1E
+$GPGSV,1,1,00*79
+$GPRMC,235942.800,V,,,,,0.00,0.00,050180,,,N*42
+$GPVTG,0.00,T,,M,0.00,N,0.00,K,N*32
+$GPZDA,235942.800,05,01,3880,,*52
+$GPGGA,235943.800,,,,,0,0,,,M,,M,,*4A
+$GPGLL,,,,,235943.800,V,N*78
+$GPGSA,A,1,,,,,,,,,,,,,,,*1E
+$GPGSV,1,1,00*79
+$GPRMC,235943.800,V,,,,,0.00,0.00,050180,,,N*43
+```
+
+
+## サンプル (1)
 ```ruby
 puts "*********************"
 puts " UART check (GPS)    "
