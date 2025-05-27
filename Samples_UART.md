@@ -36,13 +36,11 @@ puts "*********************"
 gps_pw = GPIO.new(5, GPIO::OUT)
 gps_pw.write(0)
 
-#p "UART.new"
 # GPS初期化 txPin = 17, rxPin = 16 のため uart_num = 2 とする
 gps = UART.new(2, baudrate:9600)
 
-#p "UART.write"
 # 出力を RMS のみに
-sleep 1
+sleep 1  # 初期化してから少し時間置かないとコマンド受け付けない
 gps.puts("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
 
 ## 出力をデフォルトに戻すときは以下をコメントアウトすること．
@@ -82,6 +80,7 @@ p gps.read( gps.bytes_available )
 ###
 ### 到着したデータを 1 行ずつ読み込んで表示
 ###
+
 puts "------ Loop Start -----"
 loop do
   # 入力データがバッファに溜まるのを待つ
