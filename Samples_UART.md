@@ -24,13 +24,19 @@ GPS の使い方の詳細は以下を参照のこと
 
 ### サンプル (1)
 ```ruby
+puts "*********************"
+puts " UART check (GPS)    "
+puts "*********************"
+
 # GPSの電源を入れる (高専ボードの場合に必要)
 gps_pw = GPIO.new(5, GPIO::OUT)
 gps_pw.write(0)
 
+#p "UART.new"
 # GPS初期化 txPin = 17, rxPin = 16 のため uart_num = 2 とする
-gps = UART.new(2, 9600)
+gps = UART.new(2, baudrate:9600)
 
+#p "UART.write"
 # 出力を RMS のみに
 sleep 1
 gps.write("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
@@ -38,6 +44,11 @@ gps.write("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
 ## 出力をデフォルトに戻すときは以下をコメントアウトすること．
 ## sleep 1
 ##gps.write("$PMTK314,-1*04\r\n")
+
+# 入力データをclear_tx_bufferで消去する
+sleep 1
+puts "> gps.clear_tx_buffer"
+gps.clear_tx_buffer
 
 # データの到着まで少し待つ
 sleep 2
@@ -47,6 +58,14 @@ sleep 2
 puts "> gps.read"
 p gps.read(100)
 
+# データの到着まで少し待つ
+sleep 2
+
+# gets メソッドで 1 行分のデータを受け取る
+puts "> gps.read"
+p gps.gets
+p gps.gets
+
 # 入力データをclear_tx_bufferで消去する
 puts "> gps.clear_tx_buffer"
 gps.clear_tx_buffer
@@ -54,24 +73,37 @@ gps.clear_tx_buffer
 # データの到着まで少し待つ
 sleep 2
 
-# 4096バイトのデータはないが、
+# 120 バイトのデータはないが、
 # nonblockのため到着している分のデータが表示される
-puts "> gps.read_nonblock(4096)"
-puts gps.read_nonblock(4096)
-
+puts "> gps.read_nonblock(120)"
+#puts gps.read(120, nonblock:1)
+#
 # 入力データをclear_tx_bufferで消去する
 puts "> gps.clear_tx_buffer"
 gps.clear_tx_buffer
 
 # こちらは消去されているため何も表示されない
-puts "> gps.read_nonblock(4096)"
-puts gps.read_nonblock(4096)
+#puts "> gps.read(4096, nonblock:1)"
+#puts gps.read(4096, nonblock:1)
 
 # 以下、到着したデータを 1 行ずつ読み込んで表示
-puts "> gps.gets"
-while true
-  puts  gps.gets()
-  sleep 1
+loop do
+  # 入力データが来るのを待つ
+  sleep 10
+
+  # データ取得・表示
+  num = 0
+  while (num < 13)
+    line  = gps.gets
+    num   = line.split(',').size
+  end
+  p line
+  items = line.split(',')
+  p items[1]
+  p "#{items[1][0]}#{items[1][1]}#{items[1][2]}"
+
+  # 入力データをclear_tx_bufferで消去する
+  gps.clear_tx_buffer
 end
 ```
 
