@@ -45,11 +45,6 @@ gps.write("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
 ## sleep 1
 ##gps.write("$PMTK314,-1*04\r\n")
 
-# 入力データをclear_tx_bufferで消去する
-sleep 1
-puts "> gps.clear_tx_buffer"
-gps.clear_tx_buffer
-
 # データの到着まで少し待つ
 sleep 2
 
