@@ -25,38 +25,11 @@ $ git clone https://github.com/gfd-dennou-club/mrubyc-gem-aqm0802a.git
 $ source  ~/esp/esp-idf/export.sh
 ```
 
-デバイス用のリポジトリに含まれる Ruby クラス用ファイルを mrblib 以下にリンクする．
-これは make gems コマンドで一括実行できる．
-
-```shell
-$ cd ..
-$ make gems
-
-   *** make links (.rb) ***
-   ../../components/mrubyc-gem-aqm0802a/mrblib/models/aqm0802a.rb -> mrblib/models/aqm0802a.rb
-   ../../components/mrubyc-gem-rx8035sa/mrblib/models/rc8035sa.rb -> mrblib/models/rc8035sa.rb
-
-   *** make links (.c, .h) ***
-
-```
-
 コンパイルと書き込み・実行，モニター
 
 ```shell
 $ make flash
 $ make spiffs monitor
-```
-
-なお，リンクを削除する場合は以下のようにする．
-
-```shell
-$ make gems-clean
-
-** remove symlinks **
-mrblib/rc8035sa.rb
-mrblib/aqm0802a.rb
-
-** main/main.c is initialized **
 ```
 
 ## プログラム例
