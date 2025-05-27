@@ -20,7 +20,7 @@ GPS GYSFDMAXB：https://akizukidenshi.com/catalog/g/gM-09990/
 
 [[GPSのデータフォーマット|Samples_UART_GPS_format]]も参照のこと．
 
-## サンプル
+## サンプルプログラム
 
 ### サンプル (1)
 read メソッドで GPS のデータを全部取り出す．
