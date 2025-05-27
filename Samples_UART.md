@@ -175,7 +175,7 @@ gps_pw.write(0)
 # GPS初期化 txPin = 17, rxPin = 16 のため uart_num = 2 とする
 gps = UART.new(2, baudrate:9600)
 
-# 出力をデフォルトに設定
+# 出力を 1 行 (RMC のみ) に限定．
 sleep 1
 gps.puts("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
 
@@ -257,7 +257,7 @@ gps_pw.write(0)
 # GPS初期化 txPin = 17, rxPin = 16 のため uart_num = 2 とする
 gps = UART.new(2, baudrate:9600)
 
-# 出力をデフォルトに設定
+# 出力を 1 行 (RMC のみ) に限定．
 sleep 1
 gps.puts("$PMTK314,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0*29\r\n")
 
