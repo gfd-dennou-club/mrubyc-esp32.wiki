@@ -85,7 +85,7 @@ src/master.rb
 
 ```ruby
 #WiFi                                                                                                  
-wlan = WLAN.new('STA', WLAN::ACTIVE)
+wlan = WLAN.new('STA')
 
 # connect                                                                                              
 wlan.connect("essid", "pass")                                                                         
