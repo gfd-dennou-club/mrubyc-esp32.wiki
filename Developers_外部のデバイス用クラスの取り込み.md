@@ -105,7 +105,7 @@ rtc = RX8035SA.new(i2c)
 
 
 # RTC に初期値書き込み. 年(下2桁), 月, 日, 曜日, 時, 分, 秒                                            
-rtc.write([time.year2, time.mon, time.mday, time.wday, time.hour, time.min, time.sec])
+rtc.write([time.year, time.mon, time.mday, time.wday, time.hour, time.min, time.sec])
 
 # LCD に "Hello World" 表示                                                                            
 lcd.cursor(1, 0)
