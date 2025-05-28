@@ -280,6 +280,7 @@ loop do
   while (num < 13)  # データに欠けがないことを保証
     line  = gps.gets
     num   = line.split(',').size
+    next if gps.bytes_available <= 0   #バッファの中身が無くなれば諦める
   end
   p line
   items = line.split(',')
