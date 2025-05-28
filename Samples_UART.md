@@ -197,8 +197,12 @@ sleep 4
 puts "> gps.gets"
 puts gps.gets
 
+# 10 バイトデータを read メソッドで表示
+puts "> gps.read (10)"
+puts gps.read( 10 )
+
 # 残りのデータを read メソッドで表示
-puts "> gps.read (remaining)"
+puts "> gps.read [remaining]"
 puts gps.read( gps.bytes_available )
 
 # 入力データをclear_tx_buffer で消去する
