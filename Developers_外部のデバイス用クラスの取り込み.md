@@ -17,6 +17,7 @@ $ cd mrubyc-esp32
 $ cd components/
 $ git clone https://github.com/gfd-dennou-club/mrubyc-gem-rx8035sa.git
 $ git clone https://github.com/gfd-dennou-club/mrubyc-gem-aqm0802a.git
+$ cd ..
 ```
 
 (必要なら) ESP-IDF の環境設定を読み込む
