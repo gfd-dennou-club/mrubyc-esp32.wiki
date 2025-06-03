@@ -99,7 +99,7 @@ Connection OK
 7
 8
 ....(略).....
-                         <---- ****ここで AP の電源を切る****
+                                                                             <---- ****ここで AP の電源を切る****
 ....(略).....
 Connection OK
 Connection OK
@@ -121,7 +121,7 @@ I (70576) wifi:new:<11,0>, old:<11,2>, ap:<255,255>, sta:<11,2>, prof:1, snd_ch_
 I (70586) WiFi: retry to connect to the AP
 I (70586) WiFi: connect to the AP fail
 62
-63                                                <-- WiFi が切れてもループは回っている．
+63                                                                           <-- WiFi が切れてもループは回っている．
 I (73006) WiFi: retry to connect to the AP
 I (73006) WiFi: connect to the AP fail
 64
@@ -135,7 +135,7 @@ I (77826) WiFi: retry to connect to the AP
 I (77836) WiFi: connect to the AP fail
 69
 ....(略).....
-                         <---- ****ここで AP の電源を入れる****
+                                                                             <---- ****ここで AP の電源を入れる****
 ....(略).....
 110
 111
@@ -163,7 +163,7 @@ I (126346) wifi:AP's beacon interval = 102400 us, DTIM period = 1
 I (127446) esp_netif_handlers: sta ip: 192.168.3.75, mask: 255.255.255.0, gw: 192.168.3.1
 I (127446) WiFi: got ip:192.168.3.75
 118
-Connection OK
+Connection OK                                                                   <-- WiFi に再接続したことが分かる
 Connection OK
 119
 120
