@@ -20,6 +20,7 @@
   + [[SDcard|Samples_SDcard]]
   + [[WiFi|Samples_WLAN]]
     + [[SNTP|Samples_SNTP]]
+    + [[WiFi注意事項|Samples_WLAN2]]
   + [[Matz葉がにロボ (モータードライバ，サーボモータ，ライトセンサ)|Sample_kanirobo]]
   + [[M5stack BALA2 Fire|m5_bala2]]
   + [[GROVEスターターキットの利用|sample_grovekit]]
