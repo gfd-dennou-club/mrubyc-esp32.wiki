@@ -1,5 +1,7 @@
 ## SD Card (SPI 接続)
 
+SPI 接続で SD Card を読み書きする例．ピン番号をマイコンのピンに合わせること．
+
 ```ruby
 spi = SPI.new(miso_pin:19, mosi_pin:23, clk_pin:18)
 
