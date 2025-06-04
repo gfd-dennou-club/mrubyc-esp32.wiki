@@ -100,10 +100,14 @@ end
 ### テスト
 ###
 
-lux1 = GPIO.new(19, GPIO::IN) 
+lux1 = GPIO.new(18, GPIO::IN) 
 lux2 = GPIO.new(17, GPIO::IN) 
-#lux3 =  GPIO.new(XX, GPIO::IN) #動かない
+lux3 = GPIO.new(19, GPIO::IN)
 lux4 = GPIO.new(20, GPIO::IN)  
+#lux1 = ADC.new(18) 
+#lux2 = ADC.new(17) 
+#lux3 = ADC.new(19)
+#lux4 = ADC.new(20)  
 
 i2c = I2C.new()
 sht35 = SHT35.new( i2c )
