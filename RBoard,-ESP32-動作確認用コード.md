@@ -103,7 +103,7 @@ end
 #lux1 = GPIO.new(18, GPIO::IN) 
 #lux2 = GPIO.new(17, GPIO::IN) 
 #lux3 = GPIO.new(19, GPIO::IN)
-#lux4 = GPIO.new(20, GPIO::IN)
+#lux4 = GPIO.new(20, GPIO::IN)  
 lux1 = ADC.new(18) 
 lux2 = ADC.new(17) 
 lux3 = ADC.new(19)
@@ -112,16 +112,15 @@ lux4 = ADC.new(20)
 i2c = I2C.new()
 sht35 = SHT35.new( i2c )
 
-servo1 = PWM.new(12, frequency:50, timer:2)
-servo2 = PWM.new(14, frequency:50, timer:2)
-
 motor1 = GPIO.new(11, GPIO::OUT)
-motor1_pwm = PWM.new(18, frequency:440, timer:3)
+motor1_pwm = PWM.new(2, frequency:440, timer:3)
 motor2 = GPIO.new(16, GPIO::OUT)
 motor2_pwm = PWM.new(10, frequency:440, timer:3)
 
+servo1 = PWM.new(12, frequency:50, timer:2)
+servo2 = PWM.new(14, frequency:50, timer:2)
 
-4.times do |i|
+20.times do |i|
     
     puts "----------"
     puts lux1.read
@@ -134,42 +133,68 @@ motor2_pwm = PWM.new(10, frequency:440, timer:3)
        puts sprintf( "Temperature:%5.1f ", sht35.temp )
        puts sprintf( "Humidity:%5.1f ",    sht35.humi )
     end
-  
-    motor1_pwm.duty( 0 )
-    motor1.write(num)
-    motor2_pwm.duty( 0 )
-    motor2.write(num)
-    servo1.pulse_width_us( 1000 )
-    servo2.pulse_width_us( 1000 )
-    sleep 2 
-
-    motor1_pwm.duty( 40 )
-    motor1.write(num)
-    motor2_pwm.duty( 40 )
-    motor2.write(num)
-    servo1.pulse_width_us( 1500 )
-    servo2.pulse_width_us( 1500 )
-    sleep 2 
-
-    motor1_pwm.duty( 80 )
-    motor1.write(num)
-    motor2_pwm.duty( 80 )
-    motor2.write(num)
-    servo1.pulse_width_us( 2000 )
-    servo2.pulse_width_us( 2000 )
-    sleep 2
+    
+    sleep 1
 end
+
+motor1_pwm.duty( 0 )
+motor1.write( 1 )
+motor2_pwm.duty( 0 )
+motor2.write( 1 )
+servo1.pulse_width_us( 1000 )
+servo2.pulse_width_us( 1000 )
+sleep 2 
+
+motor1_pwm.duty( 50 )
+motor1.write( 1 )
+motor2_pwm.duty( 50 )
+motor2.write( 1 )
+servo1.pulse_width_us( 1500 )
+servo2.pulse_width_us( 1500 )
+sleep 2 
+
+motor1_pwm.duty( 100 )
+motor1.write( 1 )
+motor2_pwm.duty( 100 )
+motor2.write( 1 )
+servo1.pulse_width_us( 2000 )
+servo2.pulse_width_us( 2000 )
+sleep 2
+
+motor1_pwm.duty( 100 )
+motor1.write( 0 )
+motor2_pwm.duty( 100 )
+motor2.write( 0 )
+servo1.pulse_width_us( 1000 )
+servo2.pulse_width_us( 1000 )
+sleep 2 
+
+motor1_pwm.duty( 50 )
+motor1.write( 0 )
+motor2_pwm.duty( 50 )
+motor2.write( 0 )
+servo1.pulse_width_us( 1500 )
+servo2.pulse_width_us( 1500 )
+sleep 2 
+
+motor1_pwm.duty( 0 )
+motor1.write( 0 )
+motor2_pwm.duty( 0 )
+motor2.write( 0 )
+servo1.pulse_width_us( 2000 )
+servo2.pulse_width_us( 2000 )
+sleep 2 
 
 motor1.write(1)
 motor2.write(1)
-  
+
 loop do
-  if lux1.read == 0
+  if lux1.read < 1
     motor1_pwm.duty( 100 )
   else
     motor1_pwm.duty( 0 ) 
   end
-  if lux2.read == 0
+  if lux2.read < 1 
     motor2_pwm.duty( 100 )
   else
     motor2_pwm.duty( 0 )
