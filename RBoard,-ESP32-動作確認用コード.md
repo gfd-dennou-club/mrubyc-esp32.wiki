@@ -202,6 +202,7 @@ motor2_pwm = PWM.new(33, frequency:440, timer:1, channel:2)
     puts "----------"
     puts lux1.read
     puts lux2.read
+    puts lux3.read
     puts lux4.read
 
     num = i % 2
