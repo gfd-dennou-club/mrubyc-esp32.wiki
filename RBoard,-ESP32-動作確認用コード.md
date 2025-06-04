@@ -112,14 +112,6 @@ lux4 = ADC.new(20)
 i2c = I2C.new()
 sht35 = SHT35.new( i2c )
 
-motor1 = GPIO.new(11, GPIO::OUT)
-motor1_pwm = PWM.new(2, frequency:440, timer:3)
-motor2 = GPIO.new(16, GPIO::OUT)
-motor2_pwm = PWM.new(10, frequency:440, timer:3)
-
-servo1 = PWM.new(12, frequency:50, timer:2)
-servo2 = PWM.new(14, frequency:50, timer:2)
-
 20.times do |i|
     
     puts "----------"
@@ -136,6 +128,14 @@ servo2 = PWM.new(14, frequency:50, timer:2)
     
     sleep 1
 end
+
+motor1 = GPIO.new(11, GPIO::OUT)
+motor1_pwm = PWM.new(2, frequency:440, timer:3)
+motor2 = GPIO.new(16, GPIO::OUT)
+motor2_pwm = PWM.new(10, frequency:440, timer:3)
+
+servo1 = PWM.new(12, frequency:50, timer:2)
+servo2 = PWM.new(14, frequency:50, timer:2)
 
 motor1_pwm.duty( 0 )
 motor1.write( 1 )
