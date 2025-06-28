@@ -279,3 +279,28 @@ loop do
   sleep(0.1)
 end
 ```
+
+```
+lux35 = ADC.new(35)
+lux2  = ADC.new(2)
+motor1 = GPIO.new(25, GPIO::OUT)
+motor1_pwm = PWM.new(26, timer:1, channel:1)
+motor2 = GPIO.new(32, GPIO::OUT)
+motor2_pwm = PWM.new(33, timer:1, channel:2)
+motor1.write(1)
+motor2.write(1)
+
+until lux35.read_raw < 100 && lux2.read_raw < 100  
+  if lux35.read_raw < 100
+    motor1_pwm.duty( 100 )  
+  else
+    motor1_pwm.duty( 0 )  
+  end
+  if lux2.read_raw < 100
+    motor2_pwm.duty( 100 )
+  else
+    motor2_pwm.duty( 0 )
+  end
+  sleep(0.1)
+end
+```
