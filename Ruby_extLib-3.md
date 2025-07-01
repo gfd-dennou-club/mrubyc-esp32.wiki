@@ -380,7 +380,7 @@ void app_main(void) {
 }
 ```
 
-main/mrblib.c が増えたので，それもコンパイルするよう main/CMakeLists.txt に記述する．
+main/mrblib.c が増えたので，それもコンパイルするよう main/CMakeLists.txt を修正する．
 
 ```
 set(srcs
@@ -508,4 +508,4 @@ Ctrl-] (Ctrlキーと ] キーを一緒に打鍵する) と monitor が終わる
 ## 補足：Make のルール作成
 
 上記では mrbc コマンドを手動で実行していたが，Make のルールを作成しておくとコマンド一発で自動実行されるので簡単である．
-例えば main/component.mk を [[本リポジトリに含まれる main/component.mk|https://github.com/gfd-dennou-club/mrubyc-esp32/blob/master/main/component.mk]] のように設定しておけばよい．
+例えば main/component.mk を [[本リポジトリに含まれる main/Makefile|https://github.com/gfd-dennou-club/mrubyc-esp32/blob/master/Makefile]] のように設定しておけばよい．
