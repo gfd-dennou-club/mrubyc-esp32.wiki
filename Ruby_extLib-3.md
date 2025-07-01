@@ -1,6 +1,6 @@
 # ポーティング & C 言語で mruby/c 拡張ライブラリの作成
 
-mruby/c は mruby, Ruby と同様に， ソースコードをバイトコード (中間コード) にコンパイルし, それを仮想マシン (Virtual Machine; VM) で実行するような処理の流れになっている. コンパイルまでの複雑な処理と仮想マシンの実行環境を 別々にすることができるため，mruby/c では以下のように一連の処理をパソコンとマイコンに分けている．
+mruby/c は mruby, Ruby と同様に， ソースコードをバイトコード (中間コード) にコンパイルし, それを仮想マシン (Virtual Machine; VM) で実行するような処理の流れになっている. コンパイルまでの複雑な処理と仮想マシンの実行環境を別々にすることができるため，mruby/c では以下のように一連の処理をパソコンとマイコンに分けている．
 + Rubyプログラムをバイトコードにコンパイル →パソコンで行う
 + VM (Virtual machine) を使って実行 →マイコンで行う
 ![mrubyc-compile](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/6428ebc9-f6c3-4b95-8766-50600011698f)
@@ -15,6 +15,7 @@ mruby/c では Parser と Code Generator の部分 (mrbc コマンド) は mruby
 ESP-IDF のサンプルをコピーして，それを作業用プロジェクトとする．
 
 ```shell
+$ cd ~/esp
 $ cp -r ~/esp/esp-idf/examples/get-started/hello_world ./mrubyc-hello_world
 $ cd mrubyc-hello_world/
 ```
@@ -22,38 +23,58 @@ $ cd mrubyc-hello_world/
 ESP-IDF では，components ディレクトリ以下に読み込むソースを置き，
 そのソースディレクトリ内にコンパイル方法を指示する component.mk ファイルを置くのが流儀である． 
 そのため，components ディレクトリを作成し，そこに mrubyc のソースを git clone する．
-なお，mruby-3.1.0 を使うので，mrubyc のブランチは release3.1 とすること．
+なお，mruby-3.3.0 を使うので，mrubyc のブランチは release3.3.1 とすること．
 
 ```shell
 $ mkdir components
 $ cd components
-$ git clone -b release3.1 https://github.com/mrubyc/mrubyc.git
+$ git clone -b release3.3.1 https://github.com/mrubyc/mrubyc.git
 $ cd ../
 ```
 
-make のルールを記述する．components/mrubyc/component.mk の中身は以下のようにする．
+ビルドを自動化するために CMake のルールを記述する．omponents/mrubyc-3.3.1/CMakeLists.txt の中身は以下のようにする．
 
 ```c
-CFLAGS = -mlongcalls -DMRBC_USE_HAL_ESP32
-COMPONENT_ADD_INCLUDEDIRS := src
-COMPONENT_SRCDIRS := src
+set(srcs "src/alloc.c"
+         "src/c_array.c"
+         "src/c_hash.c"
+         "src/c_math.c"
+         "src/c_numeric.c"
+         "src/c_object.c"
+         "src/c_range.c"
+         "src/c_string.c"
+         "src/class.c"
+         "src/console.c"
+         "src/error.c"
+         "src/global.c"
+         "src/keyvalue.c"
+         "src/load.c"
+         "src/mrblib.c"
+         "src/hal.c"
+         "src/rrt0.c"
+         "src/symbol.c"
+         "src/value.c"
+         "src/vm.c")
+
+idf_component_register(SRCS "${srcs}"
+                       INCLUDE_DIRS src
+                       PRIV_INCLUDE_DIRS src
+                       PRIV_REQUIRES driver
+                       REQUIRES idf_spiffs)
 ```
 
-main/component.mk の中身は以下のようにする．
-
-```c
-CFLAGS = -mlongcalls -DMRBC_USE_HAL_ESP32
-```
-
-hal (Hardware Abstraction Layer) はマイコンの種類に依存するので， src 以下の hal_esp32 (ESP32 用) を hal へリネームする.
+hal (Hardware Abstraction Layer) はマイコンの種類に依存するので， 以下のように関係のファイルを components/mrubyc/src 以下へコピーする．これは，mrubyc-3.3.1/hal 以下をそのまま使うとエラーとなってしまったための処置である．
 
 ```shell
-$ cd main/
-$ ln -s ../components/mrubyc/src/hal_esp32/hal.* .
-$ cd ../
+$ cd components/mrubyc/src/
+$ wget https://raw.githubusercontent.com/gfd-dennou-club/mrubyc-esp32/refs/heads/master/components/mrubyc-3.3.1/hal/esp32/hal.c
+$ wget https://raw.githubusercontent.com/gfd-dennou-club/mrubyc-esp32/refs/heads/master/components/mrubyc-3.3.1/hal/esp32/hal.h
+$ mv rrt0.c rrt0.c.bk
+$ wget https://raw.githubusercontent.com/gfd-dennou-club/mrubyc-esp32/refs/heads/master/components/mrubyc-3.3.1/src/rrt0.c
+$ cd ../../..
 ```
 
-メインプログラム (main/hello_world_main.c) を編集して簡素化しておく．
+メインプログラム (main/main.c) を編集する．
 
 ```c
 #include <stdio.h>
@@ -69,9 +90,9 @@ void app_main(void)
 mrubyc ディレクトリ内のソースのコンパイル & 実行
 
 ```shell
-$ make
-$ make flash 
-$ make monitor
+$ idf.py build
+$ idf.py flash 
+$ idf.py monitor
     ...(略)...
   0, Hello world!
   1, Hello world!
