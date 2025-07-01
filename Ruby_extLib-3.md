@@ -231,7 +231,7 @@ mruby/c のクラスを自作する場合は， [[[準備] C 言語で Ruby 拡�
 
 ### パターン (1) : C 言語側で Greeter クラスの定義
 
-C 側のメインプログラム (main/hello_world_main.c) を以下のように修正する．[[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]] では
+C 側のメインプログラム (main/main.c) を以下のように修正する．[[[準備] C 言語で Ruby 拡張ライブラリの作成|Ruby_extLib-2]] では
 クラス定義に rb_define_class，メソッド定義に rb_define_method 関数を用いたが， 
 mruby/c では mrbc_define_class と mrbc_define_method 関数を用いる．
 
@@ -347,7 +347,7 @@ $ less main/mrblib.c
   };
 ```
 
-C 言語側のメインプログラム (main/hello_world_main.c) の修正し，mruby/c 側で作成したクラスを読み込むようにする．
+C 言語側のメインプログラム (main/main.c) の修正し，mruby/c 側で作成したクラスを読み込むようにする．
 
 ```c
 #include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
@@ -425,7 +425,7 @@ end
 $ mrbc -B myclass_bytecode --remove-lv -o main/mrblib.c mrblib/greeter.rb mrblib/calc.rb
 ```
 
-C 側のプログラム (main/hello_world_main.c) を修正する．今回は mruby/c 側から呼び出す C 側の関数も 1 つのファイルにまとめた．当然，別のファイルに分けることも出来る．
+C 側のプログラム (main/main.c) を修正する．今回は mruby/c 側から呼び出す C 側の関数も 1 つのファイルにまとめた．当然，別のファイルに分けることも出来る．
 
 ```c
 #include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
