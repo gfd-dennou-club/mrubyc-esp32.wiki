@@ -289,13 +289,16 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀で行えば良い．
 
 ```shell
-$ make
-$ make flash monitor
+$ idf.py build
+$ idf.py flash 
+$ idf.py monitor
 
   ....(略)....
   Hello world! by C
   Hello world! by C
 ```
+
+Ctrl-] (Ctrlキーと ] キーを一緒に打鍵する) と monitor が終わる．
 
 ### パターン (2) : mruby/c 側で Greeter クラスの定義
 
@@ -380,13 +383,15 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀で行えば良い．
 
 ```shell
-$ make
-$ make flash monitor
+$ idf.py build
+$ idf.py flash 
+$ idf.py monitor
 
   ....(略)....
   Hello World! by mruby/c
   Hello World! by mruby/c
 ```
+Ctrl-] (Ctrlキーと ] キーを一緒に打鍵する) と monitor が終わる．
 
 ## C で定義した関数を mruby/c で利用する
 
@@ -479,12 +484,15 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀に従って， make すれば良い．
 
 ```shell
-$ make
-$ make flash monitor
+$ idf.py build
+$ idf.py flash 
+$ idf.py monitor
 
   Hello World! by mruby/c
   1 + 2 = 3
 ```
+
+Ctrl-] (Ctrlキーと ] キーを一緒に打鍵する) と monitor が終わる．
 
 ## 補足：Make のルール作成
 
