@@ -380,6 +380,17 @@ void app_main(void) {
 }
 ```
 
+main/mrblib.c が増えたので，それもコンパイルするよう main/CMakeLists.txt に記述する．
+
+```
+set(srcs
+         "mrblib.c"
+         "main.c")
+
+idf_component_register(SRCS ${srcs}
+                    INCLUDE_DIRS ".")
+```
+
 メインプログラムのコンパイルと実行．ESP-IDF の流儀で行えば良い．
 
 ```shell
