@@ -16,14 +16,14 @@ ESP-IDF のサンプルをコピーして，それを作業用プロジェクト
 
 ```shell
 $ cd ~/esp
-$ cp -r ~/esp/esp-idf/examples/get-started/hello_world ./mrubyc-hello_world
+$ cp -r ~/esp/esp-idf/examples/get-started/sample_project ./mrubyc-hello_world
 $ cd mrubyc-hello_world/
 ```
 
 ESP-IDF では，components ディレクトリ以下に読み込むソースを置き，
 そのソースディレクトリ内にコンパイル方法を指示する component.mk ファイルを置くのが流儀である． 
 そのため，components ディレクトリを作成し，そこに mrubyc のソースを git clone する．
-なお，mruby-3.3.0 を使うので，mrubyc のブランチは release3.3.1 とすること．
+なお，mruby-3.3.1 を使うので，mrubyc のブランチは release3.3.1 とすること．
 
 ```shell
 $ mkdir components
@@ -103,6 +103,7 @@ $ idf.py monitor
   98, Hello world!
   99, Hello world!
 ```
+Ctrl-] (Ctrlキーと ] キーを一緒に打鍵する) と monitor が終わる．
 
 ## mruby/c 化 (C 言語に mruby/c コードを組み込む)
 
@@ -114,8 +115,9 @@ $ mkdir src
 ```
 
 カレントディレクトリに .ruby-version を作成する．
-```
-mruby-3.1.0
+
+```shell
+$ echo "mruby-3.3.0" > .ruby-version
 ```
 
 
@@ -129,13 +131,14 @@ end
 ```
 
 ![mrubyc-compile](https://github.com/gfd-dennou-club/mrubyc-esp32/assets/32918854/9894a8c7-03a7-43c2-81f8-239466e20c80)
+
 上記の mruby/c コードを mrbc でコンパイルして中間コード (バイトコード) を生成する． 
-mruby/c 側のメインプログラムはヘッダファイルとして C 言語側のメインプログラム (main/hello_world_main.c) に読み込むので，出力ファイル名は main/master.h としている．
+mruby/c 側のメインプログラムはヘッダファイルとして C 言語側のメインプログラム (main/main.c) に読み込むので，出力ファイル名は main/master.h としている．
 
 ```shell
 $ mrbc -B master -o main/master.h  src/master.rb
-$ ls main/master.*
-   main/master.h  main/master.rb         (<-- .h ファイルが出来ている)
+$ ls main/master.h
+   main/master.h          (<-- .h ファイルが出来ている)
 ```
 
 コンパイルした結果得られたファイル (main/master.h) 内を見てみると， 上述の mrbc コマンドの -B の引数で渡した名前 (master) の 配列が定義されており，そこの中にバイトコードが埋め込まれていることが分かる．
@@ -166,8 +169,8 @@ $ less main/master.h
   };
 ```
 
-mruby/c のコードを組み込む先のメインプログラム (main/hello_world_main.c) を作成する． これは C 言語で書く．
-main/hello_world_main.c を以下のように修正する．
+mruby/c のコードを組み込む先のメインプログラム (main/main.c) を作成する． これは C 言語で書く．
+main/main.c を以下のように修正する．
 
 ```c
 #include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
@@ -194,14 +197,15 @@ void app_main(void) {
 メインプログラムのコンパイルと実行．ESP-IDF の流儀に従って， make すれば良い．
 
 ```shell
-$ make
-$ make flash monitor
+$ idf.py build
+$ idf.py flash monitor
 
   ....(略)....
   98 Hello World! from ESP32 by mruby/c
   99 Hello World! from ESP32 by mruby/c
 ```
 
+Ctrl-] (Ctrlキーと ] キーを一緒に打鍵する) と monitor が終わる．
 
 ## mruby/c 化 (クラス定義あり)
 
