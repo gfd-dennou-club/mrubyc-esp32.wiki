@@ -32,7 +32,7 @@ $ git clone -b release3.3.1 https://github.com/mrubyc/mrubyc.git
 $ cd ../
 ```
 
-ビルドを自動化するために CMake のルールを記述する．omponents/mrubyc-3.3.1/CMakeLists.txt の中身は以下のようにする．
+ビルドを自動化するために CMake のルールを記述する．components/mrubyc/CMakeLists.txt の中身は以下のようにする．
 
 ```c
 set(srcs "src/alloc.c"
