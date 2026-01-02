@@ -1,5 +1,5 @@
 
-<img width="1400" height="1050" alt="image" src="https://github.com/user-attachments/assets/4f77e54b-5d84-4426-8234-7a1f1e73dfe1" />
+<img width="450" height="438" alt="image" src="https://github.com/user-attachments/assets/520811d4-d9b6-4e84-904c-9ef0094970aa" />
 
 https://wiki.seeedstudio.com/ja/Grove-Touch_Sensor/
 
