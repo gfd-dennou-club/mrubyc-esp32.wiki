@@ -1,7 +1,7 @@
 
 <img width="413" height="373" alt="image" src="https://github.com/user-attachments/assets/058697ae-6bd6-4859-8e3c-4d1fbcdbf46c" />
 
-
+https://wiki.seeedstudio.com/ja/Grove-Temperature_Sensor_V1.2/
 ## 特徴
 
 + ADC（アナログ-デジタル変換）機能を使用して温度を読み取る
