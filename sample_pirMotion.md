@@ -9,23 +9,7 @@
 + センサの前から手を遠ざけても，数秒間は戻り値が 0 と 1 を繰り返す．→ タクトスイッチと同様なチャタリング的振る舞いを示す
 + したがって，戻り値が 1 になったら，数秒の待ち時間を入れるのがよさそう．→ デバウンス時間の設定をする
 
-## サンプル (良くない例)
-
-https://github.com/user-attachments/assets/56738f12-4eb1-43b9-a943-b6f7a7a40ae5
-
-
-以下，GPIO 13 に接続した PIR モーションセンサーで検知．戻り値を標準出力に表示する．GPIO は 13 ではなく，例えば入力専用の 36 などでも良い．
-
-```ruby
-sw1  = GPIO.new( 13, GPIO::IN | GPIO::PULL_UP )
-
-loop do
-  puts sw1.read
-  sleep 0.2
-end
-```
-
-## サンプル (これが期待される動作か)
+## サンプル
 
 https://github.com/user-attachments/assets/fff2ae9f-6e2d-4f9f-95c7-d7c5b01d350c
 
@@ -56,3 +40,20 @@ loop do
   sleep 0.1
 end
 ```
+
+## 参考：サンプル (チャタリング的振る舞いの確認用)
+
+https://github.com/user-attachments/assets/56738f12-4eb1-43b9-a943-b6f7a7a40ae5
+
+
+以下，GPIO 13 に接続した PIR モーションセンサーで検知．戻り値を標準出力に表示する．GPIO は 13 ではなく，例えば入力専用の 36 などでも良い．
+
+```ruby
+sw1  = GPIO.new( 13, GPIO::IN | GPIO::PULL_UP )
+
+loop do
+  puts sw1.read
+  sleep 0.2
+end
+```
+
