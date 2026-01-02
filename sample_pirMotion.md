@@ -51,7 +51,7 @@ loop do
 
   last_state = current_state # 次回のループのために現在の状態を「前回」として記憶
   num += 1
-  p last_state, num
+  #p last_state, num
 
   sleep 0.1
 end
