@@ -1,40 +1,57 @@
-## はじめに
+# mruby/c 環境構築
 
-本ドキュメントは OS として Linux (Debian) や Raspberry Pi を用いることを想定しています．
+以下では，ruby, mruby のインストールには rbenv を用いる．
 
-## Debian パッケージのインストール
 
-```
-# apt update
-# apt install ruby
-```
-
-## USB デバイスのアクセス権限の設定
-
-Debian 系の場合は，ユーザを dialout グループに入れておかないとセンサに書き込みができない．
+## rbenb のインストール
 
 ```
-# usermod -a -G dialout <自分のユーザ名>
+$ cd $HOME
+$ git clone https://github.com/rbenv/rbenv.git $HOME/.rbenv
 ```
 
-## esptool.py のインストール
+パスを通す．
 
-VM の書き込みで使う epstool.py をインストール．
 ```
-$ sudo pip install esptool 
-```
-## mruby のビルド
-
-mruby は ver. 3.3.0 をインストールする．本 mrubyc-esp32 リポジトリが mruby-3.3.0 に依存しているからである
-  
-```
-$ git clone -b 3.3.0 https://github.com/mruby/mruby.git
-$ cd mruby
-$ ./minirake
-$ sudo cp bin/* /usr/local/bin/
+$ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> $HOME/.bashrc
+$ echo 'eval "$(rbenv init -)"' >> $HOME/.bashrc
+$ source .bashrc
 ```
 
-## mkspiffs のビルド
+ruby-build をインストール．
+
+```
+$ mkdir -p "$(rbenv root)"/plugins
+$ git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
+```
+
+## Ruby のインストール
+
+Ruby 3.4.8 をインストールする.
+
+```
+$ sudo apt-get install -y libssl-dev libyaml-dev
+$ rbenv install 3.4.8
+```
+
+たったいまインストールしたCRubyをグローバルデフォルトに設定する．
+ruby 3.4.8 のような出力があれば OK.
+
+```
+$ rbenv global 3.4.8
+$ ruby --version
+```
+
+## mruby のインストール
+
+mruby/c は mruby のコンパイラを利用するので，mruby のインストールが必須となっている．
+mruby と mruby/c のバージョンは合わせる必要がある．以下では ver. 3.4.0 を用いる．
+
+```
+$ rbenv install mruby-3.4.0
+```
+
+## mkspiffs のインストール
 
 rubyのバイナリデータをSPIFFS用のイメージにする「[mkspiffs](https://github.com/igrr/mkspiffs)」をインストールする．
 
@@ -59,3 +76,12 @@ SPIFFS configuration:
   SPIFFS_USE_MAGIC_LENGTH: 1
   SPIFFS_ALIGNED_OBJECT_INDEX_TABLES: 0
 ```
+
+## USB デバイスのアクセス権限の設定
+
+Debian 系の場合は，ユーザを dialout グループに入れておかないとセンサに書き込みができない．
+
+```
+# usermod -a -G dialout <自分のユーザ名>
+```
+
