@@ -11,7 +11,7 @@ $ sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 10
 
 $ mkdir ~/esp
 $ cd ~/esp
-$ git clone --recursive -b v5.3.3 https://github.com/espressif/esp-idf.git
+$ git clone --recursive -b v5.5.2 https://github.com/espressif/esp-idf.git
 $ cd esp-idf
 $ ./install.sh
 
