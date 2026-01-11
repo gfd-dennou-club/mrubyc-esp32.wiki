@@ -58,15 +58,6 @@ ESP-IDF の環境変数を export する．上記の通りにインストール�
 $ source ~/esp/esp-idf/export.sh
 ```
 
-make menuconfig で "Serial flasher config" と "mrubyc-esp32 Configuration" の項目を確認してから，make, make flash する．
-
-```shell
-$ make menuconfig
-
-   "Serial flasher config" において，ESP32 マイコンのデバイス名を指定する．
-   "mrubyc-esp32 Configuration" において，ESP32 マイコンのどの機能を有効にするか選択する (動作確認の時は特に変更する必要はない)．
-```
-
 make コマンドで VM がコンパイルされる．
 
 ```shell
