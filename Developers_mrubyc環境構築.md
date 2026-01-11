@@ -51,6 +51,10 @@ mruby と mruby/c のバージョンは合わせる必要がある．以下で�
 $ rbenv install mruby-3.4.0
 ```
 
+なお，リポジトリ内の [.ruby-version](https://github.com/gfd-dennou-club/mrubyc-esp32/blob/master/.ruby-version) に
+本リポジトリをビルドする際に使う mruby のバージョンが書かれている．そのため，rbenv global コマンドで mruby-3.4.0 を指定する必要はない．
+
+
 ## mkspiffs のインストール
 
 rubyのバイナリデータをSPIFFS用のイメージにする「[mkspiffs](https://github.com/igrr/mkspiffs)」をインストールする．
