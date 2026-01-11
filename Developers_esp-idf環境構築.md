@@ -1,7 +1,7 @@
 ## ESP-IDF 環境の構築
 
 本ドキュメントでは Linux (Debian) 環境において ESP32 マイコンの公式開発環境である ESP-IDF のインストール方法を述べる．
-本ライブラリは ESP-IDF の 5.3 系 (2025/04/21 現在の最新は v5.4.1) に対応している．
+本ライブラリは ESP-IDF の 5.5 系 (2026/01/10 現在の最新は v5.5.2) で書かれている．
 
 公式ドキュメント: https://docs.espressif.com/projects/esp-idf/en/latest/get-started/linux-setup.html
 
