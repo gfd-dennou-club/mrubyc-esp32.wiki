@@ -1,6 +1,7 @@
 ## 利用の手順
 
-menuconfig で ESP-EYE を有効にする．
+menuconfig で ESP-EYE を使うために，PSRAM を有効にする．
+さらに，IRAM が不足するので，Wi-Fi の IRAM 利用を無効化する．
 
 ```
 $ make menuconfig
