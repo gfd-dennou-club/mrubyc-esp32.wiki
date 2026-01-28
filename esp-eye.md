@@ -56,8 +56,7 @@ end
 ```
 
 注：最初の 1 枚目は露光不足になりがちだが，2 枚目からは問題なくなる．
-
-<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/bcef2eb4-c2b8-4f7a-a34b-3dd75ff7a62d" />
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/c37fda92-079a-4063-97a3-b795e9775a41" />
 
 
 ## 参考：Linux サーバでのファイル受け取り
