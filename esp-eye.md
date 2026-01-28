@@ -18,12 +18,6 @@ $ make menuconfig
     + [ ] WiFi RX IRAM speed optimization  <-- チェックを外す
 ```
 
-上記の操作を行った設定ファイルがディレクトリ内にあるので，menuconfig を行う代わりに，それをコピーしてもよい．
-
-```shell
-$  cp sdkconfig.camera sdkconfig
-```
-
 esp32-camera を有効にする
 
 ```shell
