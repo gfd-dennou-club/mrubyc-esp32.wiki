@@ -37,3 +37,50 @@ $ make clean
 $ make flash spiffs monitor
 ```
 
+## 利用
+
+ESP-EYE はローカルに保存できない．そのため，mrubyc-esp32 では，HTTP.capture_and_post メソッドを用意し，
+写真撮影とサーバへのデータ送信を一度に行っている．以下の例では 1 分おきに写真をサーバに送っている．
+
+```ruby
+wlan = WLAN.new()
+wlan.connect("SSID", "PASS")
+
+puts "ifconfig: #{wlan.ifconfig}"
+puts "mac: #{wlan.mac}"
+puts "ip: #{wlan.ip}"
+
+url = "https://xxxxxx/~sugiyama/camera.php" #送信先サーバ
+
+loop do
+  response = HTTP.capture_and_post(url)  #撮影と送信を一度に行う
+  puts "Server responded: #{response}"
+
+  sleep 60
+end
+```
+
+
+## 参考：Linux サーバでのファイル受け取り
+
+以下は受け取ったデータを camera ディレクトリに保存するための PHP スクリプトである
+
+```php
+<?php
+
+$upload_dir = "./camera/";
+$file_name = "pic_" . date("Ymd_His") . ".jpg";
+$file_path = $upload_dir . $file_name;
+
+$jpg_data = file_get_contents('php://input');
+if ($jpg_data) {
+    file_put_contents($file_path, $jpg_data);
+    echo "Success: Image received.";
+
+} else {
+    header("HTTP/1.1 400 Bad Request");
+    echo "Error: No data received.";
+}
+?>
+```
+
