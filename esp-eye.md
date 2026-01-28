@@ -57,6 +57,9 @@ end
 
 注：最初の 1 枚目は露光不足になりがちだが，2 枚目からは問題なくなる．
 
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/9b803224-c0fb-4c35-8937-979ea8c6eafd" />
+
+
 ## 参考：Linux サーバでのファイル受け取り
 
 以下は受け取ったデータを camera ディレクトリに保存するための PHP スクリプトである
