@@ -25,6 +25,7 @@
   + [[M5stack BALA2 Fire|m5_bala2]]
   + [[GROVEスターターキットの利用|sample_grovekit]]
   + [[モーションセンサー|sample_pirMotion]]
+  + [[ESP-EYE|esp-eye]]
 
 開発者向け
 + [[プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み]]
