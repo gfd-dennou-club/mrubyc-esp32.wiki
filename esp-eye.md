@@ -45,8 +45,8 @@ $ make flash spiffs monitor
 
 ## 利用
 
-ESP-EYE はローカルに保存できない．そのため，mrubyc-esp32 では，HTTP.capture_and_post メソッドを用意し，
-写真撮影とサーバへのデータ送信を一度に行っている．以下の例では 1 分おきに写真をサーバに送っている．
+ESP-EYE は記録媒体を持たないため，mrubyc-esp32 では HTTP.capture_and_post メソッドを用意し，
+写真撮影とサーバへのデータ送信を一度に行えるようにしている．以下の例では 1 分おきに写真をサーバに送っている．
 
 ```ruby
 wlan = WLAN.new()
