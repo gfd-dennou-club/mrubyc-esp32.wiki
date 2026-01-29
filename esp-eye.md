@@ -1,6 +1,6 @@
 ## ESP-EYE
 
-<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/0796e06f-6c70-4585-a2ce-66d02c590294" />
+<img width="320" src="https://github.com/user-attachments/assets/0796e06f-6c70-4585-a2ce-66d02c590294" />
 
 + ボードにはESP32チップ、2メガピクセルカメラ、マイク、8 MバイトのPSRAM、4Mバイトのフラッシュが搭載されている．
   + 現時点では，カメラで撮影した映像を Linux サーバへ送信できるようにしている．マイクは未対応．
