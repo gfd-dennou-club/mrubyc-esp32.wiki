@@ -1,3 +1,13 @@
+## ESP-EYE
+
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/0796e06f-6c70-4585-a2ce-66d02c590294" />
+
++ ボードにはESP32チップ、2メガピクセルカメラ、マイク、8 MバイトのPSRAM、4Mバイトのフラッシュが搭載されている．
+  + 現時点では，カメラで撮影した映像を Linux サーバへ送信できるようにしている．マイクは未対応．
+
++ 顔検出・認識プラットフォーム ESP-WHO に対応しているようだが，個人的には必要性を感じていないので ESP-WHO を試す予定は今のところ無い．
+  + 送信先の Linux サーバで頑張る方が筋が良い気がしている．
+
 ## 利用の手順
 
 menuconfig で ESP-EYE を使うために，PSRAM を有効にする．
