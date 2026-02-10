@@ -13,9 +13,9 @@ sntp = SNTP.new( mode )
 ```
 
 ## 時刻の再取得
-### set
+### read
 ```ruby
-sntp.set
+sntp.read
 ```
 ## 文字列で日付を返す
 ### str_date 
