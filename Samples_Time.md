@@ -19,6 +19,7 @@ end
 ## NTP サーバと同期
 
 ```ruby
+# Wi-Fi へアクセス
 wlan = WLAN.new()
 wlan.connect("essid", "pass")
 
