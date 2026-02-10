@@ -16,7 +16,7 @@ loop do
 end
 ```
 
-## NTP サーバと同期
+## NTP サーバと同期する場合
 
 ```ruby
 # Wi-Fi へアクセス
