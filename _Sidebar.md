@@ -11,6 +11,7 @@
   + [[SPI|Class_SPI]]
   + [[WiFi|Class_WLAN]]
     + [[SNTP|Class_SNTP]]
+  + [[WiFi|Class_Time]]
 + サンプルプログラム
   + [[GPIO|Samples_GPIO]]
   + [[PWM|Samples_PWM]]
@@ -21,6 +22,7 @@
   + [[WiFi|Samples_WLAN]]
     + [[SNTP|Samples_SNTP]]
     + [[WiFi注意事項|Samples_WLAN2]]
+  + [[WiFi|Samples_Time]]
   + [[Matz葉がにロボ (モータードライバ，サーボモータ，ライトセンサ)|Sample_kanirobo]]
   + [[M5stack BALA2 Fire|m5_bala2]]
   + [[GROVEスターターキットの利用|sample_grovekit]]
