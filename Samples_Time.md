@@ -23,8 +23,8 @@ wlan = WLAN.new()
 wlan.connect("essid", "pass")
 
 # 同期
-Time.sync_ntp()
-#Time.mktime(2026,2,10,8,30,0)
+Time.sync_ntp("ntp.nict.jp")  
+#Time.sync_ntp()  #デフォルトの NTP サーバに接続する場合はサーバ名を省略可
 
 loop do
   puts "時刻更新"
