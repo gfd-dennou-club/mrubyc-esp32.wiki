@@ -36,7 +36,7 @@ EIM を起動し，"Start Installation (or New Installation)" をクリック
 "Start Installation" をクリック．約 3.5 GB の容量が必要となる．デフォルトでは C ドライブ直下に esp フォルダが作られ，そこにインストールされる．
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/bdce8d5c-f31b-4c74-95a9-50fdf9fbed38" />
 
-インストールが進む．20~30 分程度の時間がかかる．
+インストールが進む．1 時間程度の時間がかかる．
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/ec24f70c-7276-44f2-b253-6801b2fb7f91" />
 
 
