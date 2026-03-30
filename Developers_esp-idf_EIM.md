@@ -38,6 +38,7 @@ Windows PowerShell を管理者権限で実行し，Winget コマンドで CLI �
 ## 動作確認 (デバイスマネージャー)
 
 PC にマイコンを接続する．デバイスマネージャーを起動し，「ポート (COM と LPT)」を確認する．「USB Serial Port (COM ...)」が存在するかを確認する．
+
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/2cc35390-c120-4f28-87ed-347bc4814482" />
 
 ## 動作確認
