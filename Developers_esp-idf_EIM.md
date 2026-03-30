@@ -39,13 +39,13 @@ Windows PowerShell を管理者権限で実行し，Winget コマンドで CLI �
 
 PC にマイコンを接続する．デバイスマネージャーを起動し，「ポート (COM と LPT)」を確認する．「USB Serial Port (COM ...)」が存在するかを確認する．
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/2cc35390-c120-4f28-87ed-347bc4814482" />
+<img width="560" alt="image" src="https://github.com/user-attachments/assets/a65d7957-5a87-4e2a-a5ec-08a94b98350b" />
 
 ## 動作確認
 
 デスクトップ上にアイコンが作成されるので，それをクリックする
 
-<img width="115" height="69" alt="image" src="https://github.com/user-attachments/assets/d7fdbfbf-2eee-4887-a3e7-b9f2ec7279d9" />
+<img width="150" alt="image" src="https://github.com/user-attachments/assets/d7fdbfbf-2eee-4887-a3e7-b9f2ec7279d9" />
 
 ESP-IDF の L チカのサンプルを取得し，それを動かしてみる．
 
