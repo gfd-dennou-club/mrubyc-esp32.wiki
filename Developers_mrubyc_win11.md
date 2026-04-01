@@ -23,7 +23,7 @@ Windows 用のバイナリを用意する．公式では Windows 用バイナリ
 
 ### [参考] mruby のクロスコンパイル
 
-WSL2 上でコンパイルするために，mruby を git clone する．
+以下は自分で Windows 用バイナリを作るときの手順である．WSL2 上でコンパイルするために，mruby を git clone する．
 
 ```
 $ sudo apt update
