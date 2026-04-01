@@ -1,19 +1,5 @@
 # mruby/c 環境構築 (Windows 11)
 
-## [必要なら] Ruby のインストール
-
-PowerShell から Ruby が実行できるか確認しておく．PowerShell から ruby -v を実行してバージョンが表示されれば OK．
-
-```
-> ruby -v
-```
-
-もし Ruby がインストールされていない場合は，Ruby をインストールする．[[Ruby 公式|https://www.ruby-lang.org/ja/documentation/installation/]] よりダウンロードしてインストールするか，PowerShell を管理者で実行し winget コマンドでインストールする．
-
-```
-> winget install ruby
-```
-
 ## mruby のインストール
 
 Windows 用のバイナリを用意する．公式では Windows 用バイナリが配布されていないので以下に置くが，利用は自己責任で．
@@ -62,13 +48,7 @@ https://github.com/igrr/mkspiffs/releases から，mkspiffs-0.2.X-esp-idf-win32.
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/c8c79153-8e7f-424e-b67d-273ad404a411" />
 
-## GNU make のインストール
 
-make コマンドが必要なのでインストールしておく
-
-```
-> winget install GnuWin32.Make
-```
 
 ## パスを設定
 
@@ -76,7 +56,7 @@ make コマンドが必要なのでインストールしておく
 2. 「システム」 → 「システムの詳細設定」
 3. 「環境変数(N)…」をクリック
 4. 上半分の 「ユーザー環境変数」 で Path を選択 → 「編集」
-5.「新規」 → C:\bin と C:\Program Files (x86)\GnuWin32 を入力
+5.「新規」 → **C:\bin **を入力
 
 <img width="511" height="161" alt="image" src="https://github.com/user-attachments/assets/86c32406-1f6d-42d2-a615-1435733d96e7" />
 
@@ -87,7 +67,7 @@ make コマンドが必要なのでインストールしておく
 > cd C:\esp\v5.5.4\
 > git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
 > cd .\mrubyc-esp32\
-> make flash
-> make spiffs 
-> make monitor
+> idf.py flash
+> idf.py storage-flash 
+> idf.py monitor
 ```
