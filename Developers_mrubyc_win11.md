@@ -2,11 +2,13 @@
 
 ## [必要なら] Ruby のインストール
 
-もし Ruby がインストールされていない場合は，mruby のインストール前に Ruby をインストールしておく．
+PowerShell から Ruby が実行できるか確認しておく．PowerShell から ruby -v を実行してバージョンが表示されれば OK．
 
-インストールしていない場合は，[[Ruby 公式|https://www.ruby-lang.org/ja/documentation/installation/]] よりダウンロードしてインストールすれば良い．
+```
+> ruby -v
+```
 
-もしくは，PowerShell を管理者で実行し winget コマンドでインストールすることもできる．
+もし Ruby がインストールされていない場合は，Ruby をインストールする．[[Ruby 公式|https://www.ruby-lang.org/ja/documentation/installation/]] よりダウンロードしてインストールするか，PowerShell を管理者で実行し winget コマンドでインストールする．
 
 ```
 > winget install ruby
@@ -14,7 +16,7 @@
 
 ## mruby のインストール
 
-Windows 用のバイナリが公開されていない．コンパイルしたものを以下に置きますが，利用は自己責任で．
+Windows 用のバイナリを用意する．公式では Windows 用バイナリが配布されていないので以下に置くが，利用は自己責任で．
 
 [mrbc.zip (mruby 3.4.0)](https://github.com/user-attachments/files/26396439/mrbc.zip)
 
@@ -44,7 +46,7 @@ $ ls build/cross-mingw/bin/
   mirb.exe  mrbc.exe  mrdb.exe  mruby.exe  mruby-strip.exe
 ```
 
-mrbc.exe を C:\bin にコピーする．
+mrbc.exe を適当なフォルダ (今回は C:\bin) にコピーする．
 
 ```
 $ cp mrbc.exe /mnt/c/bin/
@@ -53,9 +55,10 @@ $ cp mrbc.exe /mnt/c/bin/
 
 ## mkspiffs 
 
+公式が Windows 用バイナリを配布しているので，
 https://github.com/igrr/mkspiffs/releases から，mkspiffs-0.2.X-esp-idf-win32.zip をダウンロードして展開する．
 
-展開したファイル内の mkspiffs.exe を C:\bin にコピーする．
+展開したファイル内の mkspiffs.exe を適当なフォルダ (今回は C:\bin) にコピーする．
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/c8c79153-8e7f-424e-b67d-273ad404a411" />
 
