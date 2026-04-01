@@ -1,9 +1,6 @@
 # mruby/c 環境構築 (Windows 11)
 
-以下では，mruby のインストールに rbenv を用いる．
-もし Ruby がインストールされていない場合は，rbenv を使ってインストールすることもできる．
-
-## Ruby のインストール
+## [必要なら] Ruby のインストール
 
 もし Ruby がインストールされていない場合は，mruby のインストール前に Ruby をインストールしておく．
 
@@ -17,10 +14,12 @@
 
 ## mruby のインストール
 
-Windows 用のバイナリが公開されていないようなので，自分でコンパイルする．
+Windows 用のバイナリが公開されていない．コンパイルしたものを以下に置きますが，利用は自己責任で．
+
+[mrbc.zip (3.4.0)](https://github.com/user-attachments/files/26396439/mrbc.zip)
 
 
-### mruby のクロスコンパイル
+### [参考] mruby のクロスコンパイル
 
 WSL2 上でコンパイルするために，mruby を git clone する．
 
@@ -44,7 +43,12 @@ $ ls build/cross-mingw/bin/
 
   mirb.exe  mrbc.exe  mrdb.exe  mruby.exe  mruby-strip.exe
 ```
+
 mrbc.exe を C:\bin にコピーする．
+
+```
+$ cp mrbc.exe /mnt/c/bin/
+```
 
 
 ## mkspiffs 
@@ -55,27 +59,32 @@ https://github.com/igrr/mkspiffs/releases から，mkspiffs-0.2.X-esp-idf-win32.
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/c8c79153-8e7f-424e-b67d-273ad404a411" />
 
+## GNU make のインストール
+
+make コマンドが必要なのでインストールしておく
+
+```
+> winget install GnuWin32.Make
+```
+
 ## パスを設定
 
 1. スタートメニューを右クリック
 2. 「システム」 → 「システムの詳細設定」
 3. 「環境変数(N)…」をクリック
 4. 上半分の 「ユーザー環境変数」 で Path を選択 → 「編集」
-5.「新規」 → C:\bin を入力
+5.「新規」 → C:\bin と C:\Program Files (x86)\GnuWin32 を入力
 
 <img width="511" height="161" alt="image" src="https://github.com/user-attachments/assets/86c32406-1f6d-42d2-a615-1435733d96e7" />
 
-## テスト
 
-まずは make をインストールする．ちょっと古いようだが，
-
-```
-> winget install GnuWin32.Make
-```
+## mruby/c for ESP32 の動作テスト
 
 ```
 > cd C:\esp\v5.5.4\
 > git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
 > cd .\mrubyc-esp32\
-> make
+> make flash
+> make spiffs 
+> make monitor
 ```
