@@ -16,7 +16,7 @@
 
 Windows 用のバイナリが公開されていない．コンパイルしたものを以下に置きますが，利用は自己責任で．
 
-[mrbc.zip (3.4.0)](https://github.com/user-attachments/files/26396439/mrbc.zip)
+[mrbc.zip (mruby 3.4.0)](https://github.com/user-attachments/files/26396439/mrbc.zip)
 
 
 ### [参考] mruby のクロスコンパイル
