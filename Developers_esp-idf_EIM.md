@@ -2,6 +2,9 @@
 
 [[Espresiff のマニュアル|https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/windows-setup.html]] を参考にして Windows11 に ESP-IDF 環境をインストールする．
 
+インストール中に，残り時間が「数時間」と出ることがあるが，たいていの場合は 10～30 分程度でインストールが完了する．
+「数時間」と表示されても慌てず騒がず待って欲しい．
+
 ## 準備
 
 Git と Python がインストールされているか確認する．もしインストールされていないときは，ESP-IDF をインストールする前に 
