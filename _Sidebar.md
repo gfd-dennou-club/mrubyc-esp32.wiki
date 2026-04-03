@@ -38,7 +38,8 @@
     + [[mruby/c 環境構築|Developers_mrubyc環境構築]]
     + [[Windows 11 の WSL2 で make を行うための設定・毎回の作業]]
   + Windows native
-    + [[ESP-IDF 環境構築(Windows11 using EIM)|Developers_esp-idf_EIM]]
+    + [[ESP-IDF 環境構築(Windows11 with EIM) CLI (PowerShell) 利用|Developers_esp-idf_EIM]]
+    + [[ESP-IDF 環境構築(Windows11 with EIM) GUI 利用|Developers_esp-idf_EIM_GUI]]
     + [[mruby/c 環境構築(Window11)|Developers_mrubyc_win11]]
 + [[他リポジトリで定義されたクラスの追加|Developers_外部のデバイス用クラスの取り込み]] 
 + 拡張ライブラリ開発
