@@ -76,18 +76,11 @@ PC にマイコンを接続する．デバイスマネージャーを起動し�
 
 ESP-IDF の L チカのサンプルを取得し，それを動かしてみる．
 
-まずはデスクトップ上に専用のフォルダを作成し，そこへ移動する．
+C:\esp\v5.5.4 以下にサンプルプロジェクトを作成し，そこへ移動する．
 
 ```
-> mkdir esp-5.5.4
-> cd .\esp-5.5.4\
-```
-
-次に，サンプルを取得して，そのフォルダに移動する．
-
-```
-> cp -r 'C:\esp\v5.5.4\esp-idf\examples\get-started\blink\' ./
-> idf.py menuconfig
+> cd C:\esp\v5.5.4\
+> cp -r .\esp-idf\examples\get-started\blink .
 > cd .\blink\
 ```
 
