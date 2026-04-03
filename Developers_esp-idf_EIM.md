@@ -1,39 +1,60 @@
-# ESP-IDF のセットアップ (Windows11 using ESP-IDF Installation Manager (EIM))
+# EIM-CLI を用いた ESP-IDF のセットアップ (Windows11 with ESP-IDF Installation Manager (EIM-CLI))
 
 [[Espresiff のマニュアル|https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/windows-setup.html]] を参考にして Windows11 に ESP-IDF 環境をインストールする．
 
 ## 準備
 
-Git と Python をインストールしておく必要がある．
-既にこれらがインストールされている場合は特に何もする必要がないが，
-インストールされていない場合にはインストールする．
+Git と Python がインストールされているか確認する．もしインストールされていないときは，ESP-IDF をインストールする前に 
+git, python をインストールすること．
 
-例えば以下のように，Windows PowerShell を管理者権限で実行し， winget コマンドでインストールすることができる．
+インストールされているか確認するためには，PowerShell を立ち上げ，以下のようにコマンドを実行してみる．
+Python や git のバージョンが表示されれば OK である．
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/02570259-7545-4b4d-9ba6-891669c7a61a" />
+
+```
+> python --version
+Python 3.13.12
+
+> git -v
+git version 2.53.0.windows.2
+``` 
+
+もしインストールされていなければ，Python や Git のホームページから
+インストーラーをダウンロードして実行しても良いが，PowerShell 上で
+winget コマンドでインストールするのが簡単である．
+その場合は，Windows PowerShell を「管理者権限」で起動し (アイコンを右クリックすると「管理者として実行」が表示される)， 
+以下のように winget コマンドでインストールする．
 
 ```
 > winget.exe install Git.Git 
 > winget.exe install Python
 ```
 
-## EIM (ESP-IDF Installation Manager) のインストール
+git, python をインストールしたら，右上のバツ印をクリックして PowerShell を閉じること．
 
-EIM には GUI 版と CLI 版があるが，今回は GUI でのインストールは諦め，CLI 版を使うことにした．
-何度か試したが，GUI 版では Submodules のインストール段階でダウンロードがなかなか進まなく時間ばかりがかかった．
 
-Windows PowerShell を管理者権限で実行し，Winget コマンドで CLI 版をインストールする．
+## EIM-CLI (ESP-IDF Installation Manager CLI 版) のインストール
+
+EIM には GUI 版と CLI 版があるが，このドキュメントでは CLI 版を利用する．
+Windows PowerShell を「管理者権限」で起動し (アイコンを右クリックすると「管理者として実行」が表示される)， 
+Winget コマンドで CLI 版をインストールする．
 
 ```
 > winget install Espressif.EIM-CLI
 ```
 
-## CLI 版でのセットアップ
+EIM-CLI をインストールしたら，右上のバツ印をクリックして PowerShell を閉じること．
+
+## EIM CLI 版でのセットアップ
 
 インストール前に Windows PowerShell を再起動する必要がある．
 今回は 2026/03/30 現在，mrubyc-esp32 でサポートしている v5.5.4 をインストールする．-i オプションでバージョンを指定する．
 
 ```
-> eim install -i v5.5.1
+> eim install -i v5.5.4
 ```
+
 
 ## 動作確認 (デバイスマネージャー)
 
