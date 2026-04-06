@@ -7,8 +7,8 @@
 
 ## 準備
 
-Git と Python がインストールされているか確認する．もしインストールされていないときは，ESP-IDF をインストールする前に 
-git, python をインストールすること．
+VS code，Git，Python がインストールされているか確認する．もしインストールされていないときは，ESP-IDF をインストールする前に 
+VS code，git, python をインストールすること．
 
 インストールされているか確認するためには，PowerShell を立ち上げ，以下のようにコマンドを実行してみる．
 Python や git のバージョンが表示されれば OK である．
@@ -21,9 +21,14 @@ Python 3.13.12
 
 > git -v
 git version 2.53.0.windows.2
+
+> code -v
+1.113.0
+cfbea10c5ffb233ea9177d34726e6056e89913dc
+x64
 ``` 
 
-もしインストールされていなければ，Python や Git のホームページから
+もしインストールされていなければ，VS Code, Python, Git のホームページから
 インストーラーをダウンロードして実行しても良いが，PowerShell 上で
 winget コマンドでインストールするのが簡単である．
 その場合は，Windows PowerShell を「管理者権限」で起動し (アイコンを右クリックすると「管理者として実行」が表示される)， 
@@ -32,9 +37,10 @@ winget コマンドでインストールするのが簡単である．
 ```
 > winget.exe install Git.Git 
 > winget.exe install Python
+> winget.exe install vscode
 ```
 
-git, python をインストールしたら，右上のバツ印をクリックして PowerShell を閉じること．
+vscode, git, python をインストールしたら，右上のバツ印をクリックして PowerShell を閉じること．
 
 
 ## EIM-CLI (ESP-IDF Installation Manager CLI 版) のインストール
