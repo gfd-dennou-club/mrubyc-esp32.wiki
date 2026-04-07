@@ -1,12 +1,8 @@
-**このドキュメントは古いです．最新の mrubyc-esp32 では動きません．**
-
 ## はじめに
 
 マイコンで mruby/c を使う場合，マイコンの開発環境に mruby/c 関連のソースを加えて，VM をコンパイルすることになる．
 本リポジトリでは，ESP32 マイコンの公式開発環境 (ESP-IDF 環境, C 言語) のソースツリーに mruby/c 関連のソースコードを
 加え，C 言語と mruby/c コードを一緒にコンパイルしている．この時，メインプログラムはあくまで C 言語側である．
-なお，Ruby では RubyGems, mruby では mrbgems としてそれぞれライブラリ管理の仕組みが存在するが，
-mruby/c では同等な拡張ポイントはない．
 
 本リポジトリのディレクトリ構造は，ESP-IDF の標準形に準拠している．
 main 以下に C 言語のファイル，components 以下にユーザの拡張ライブラリを置くことになっているため，
@@ -17,31 +13,21 @@ mruby/c の VM を make するためのソースコードは components 以下�
    $ tree -L 4 iotex-mrubyc-esp32/
 
      mrubyc-template-esp32/
-     ├── Makefile
-     ├── bin                    実行ファイル
-     ├── components             外部リポジトリから取り込んだソースの置き場
-     │   └── mrubyc              mruby/c の VM のソースなど
+     ├── CMakeLists.txt
+     ├── components               外部リポジトリから取り込んだソースの置き場
+     │   └── mrubyc-3.4.0         mruby/c の VM のソースなど          
    ..........(中略)...............
      ├── main                   C 言語のソース置き場
-     │   ├── component.mk
-     │   └ mrbc_esp32_gpio.c    
-     │   └ mrbc_esp32_gpio.h
-   ..........(中略)...............
-     │   └── main.c            メインプログラム (C 言語側)
-     └── mrblib                リポジトリ独自の Ruby ソース置き場 (クラス定義)  
-     │   ├── adc.rb
-     │   ├── gpio.rb
+     │   ├── CMakeLists.txt
+     │   ├── Kconfig.projbuild
+     │   ├── main.c             メインプログラム (C 言語側)
+     │   ├── mrbc_esp32_adc.c
    ..........(中略)...............
      └── src                   メインプログラム (Ruby 側)
          ├── master.rb
          └── slave.rb
 
 ```
-
-## 環境設定
-
-+ [[ESP-IDF 環境構築|Developers_esp-idf環境構築]]
-+ [[mruby/c 環境構築|Developers_mrubyc環境構築]]
 
 ## VM のコンパイルとマイコンへの書き出し
 
@@ -52,31 +38,21 @@ $ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
 $ cd mrubyc-esp32
 ```
 
-ESP-IDF の環境変数を export する．上記の通りにインストールしていれば ~/esp/esp-idf/export.sh に
-環境変数設定用のスクリプトが存在する．別のディレクトリに esp-idf をインストールした場合には，
-~/esp/esp-idf の部分を適切に書き換えて欲しい．
+idf.py build コマンドで VM がコンパイルされる．
 
 ```shell
-$ source ~/esp/esp-idf/export.sh
+$ idf.py build
 ```
 
-make コマンドで VM がコンパイルされる．
+idf.py flash コマンドで VM がマイコンへの書き込まれる
 
 ```shell
-$ make 
-```
-
-make flash コマンドで VM がマイコンへの書き込まれる
-
-マイコンの書き込み
-
-```shell
-$ make flash         
+$ idf.py flash         
 ```
 
 ## プログラムの作成と実行 [シングルタスク]
 
-メインプログラムは master.rb に設置する．
+メインプログラムは src/master.rb に設置する．
 以下は "Hello World" を定期的に表示するだけのプログラムとなっている．
 
 ```shell
@@ -88,13 +64,12 @@ $ cat src/master.rb
   end  
 ```
 
-
-make spiffs で master.rb をコンパイルしてマイコンに書き込む．
-さらに，make monitor でモニタ出力，を行うことができる．
-モニタ出力を止めるときは Ctrl-] を打鍵する．spiffs と monitor は同時に make の引数として与えることができる．
+idf.py spiffs-flash で master.rb をコンパイルしてマイコンに書き込む．
+さらに，idf.py monitor でモニタ出力，を行うことができる．
+モニタ出力を止めるときは Ctrl-] を打鍵する．spiffs-flash と monitor は同時に idf.py の引数として与えることができる．
 
 ```shell
-$ make spiffs monitor
+$ idf.py spiffs-flash monitor
 ```
 
 
@@ -104,8 +79,6 @@ $ make spiffs monitor
 mrubyc-esp32 リポジトリで配布している VM はマルチタスクに対応している．マルチタスクで動かす場合には，
 src ディレクトリ以下の master.rb と slave.rb の 2 つに，並行して動作させるプログラムを書きこめばよい．
 なお，シングルタスクでの動作に戻す場合は，src/slave.rb ファイルの中身を全てコメントアウトすれば良い．
-
-### Ruby コードの作成
 
 マスターとスレーブで異なる周期で Hello World を表示するだけでなく，スレーブで設定した変数をマスターで表示する
 サンプルプログラムは以下のようになる．
@@ -136,30 +109,13 @@ $ vi src/slave.rb
      end
 ```
 
-### 作成した ruby コードのコンパイルとマイコンへの書き込み
+マルチタスクの場合も，プログラムの書き込み方法はシングルタスクの場合と同じである．
+idf.py spiffs-flash で master.rb をコンパイルしてマイコンに書き込む．
+さらに，idf.py monitor でモニタ出力，を行うことができる．
+モニタ出力を止めるときは Ctrl-] を打鍵する．spiffs-flash と monitor は同時に idf.py の引数として与えることができる．
 
-master.rb および slave.rb を書き換えるたびにコンパイルとマイコンへの書き込みを実行する．これは make spiffs というコマンドでまとめて行うことができる．
-
-```
-$ make spiffs
-
-    Toolchain path: /home/user/.espressif/tools/xtensa-esp32-elf/esp-2020r3-8.4.0/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc
-    Toolchain version: esp-2020r3
-    Compiler version: 8.4.0
-    .... 以下略 ....
-```
-
-### モニタ出力の確認 
-
-モニタ出力の確認は make monitor コマンドで行うことができる．モニタを終了する場合は Ctrl-] を打鍵すること (コントロールキーと ] キーを同時に押すこと)．
-以下の例は，コンパイル・マイコンへの書き込み・モニタ出力を同時に行うものとなっている．
-
-```
-$ make spiffs monitor
-
-  Toolchain path: /home/user/.espressif/tools/xtensa-esp32-elf/esp-2020r3-8.4.0/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc
-  Toolchain version: esp-2020r3
-  Compiler version: 8.4.0
+```shell
+$ idf.py spiffs-flash monitor
 
   ...(中略)...
 
