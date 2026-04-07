@@ -39,16 +39,6 @@ $ cp mrbc.exe /mnt/c/bin/
 ```
 
 
-## mkspiffs 
-
-公式が Windows 用バイナリを配布しているので，
-https://github.com/igrr/mkspiffs/releases から，mkspiffs-0.2.X-esp-idf-win32.zip をダウンロードして展開する．
-
-展開したファイル内の mkspiffs.exe を適当なフォルダ (今回は C:\bin) にコピーする．
-
-<img width="700" alt="image" src="https://github.com/user-attachments/assets/c8c79153-8e7f-424e-b67d-273ad404a411" />
-
-
 
 ## パスを設定
 
@@ -68,6 +58,6 @@ https://github.com/igrr/mkspiffs/releases から，mkspiffs-0.2.X-esp-idf-win32.
 > git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
 > cd .\mrubyc-esp32\
 > idf.py flash
-> idf.py storage-flash 
+> idf.py spiffs-flash 
 > idf.py monitor
 ```
