@@ -30,8 +30,7 @@
   + [[ESP-EYE|esp-eye]]
 
 開発者向け
-+ [[プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み_2]]
-  + [[[旧]プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み]] 
++ [[プログラム作成・VMコンパイル・書き込み|Developers_プログラム作成・VMコンパイル・書き込み]]
 + 環境構築
   + WSL2 環境
     + [[ESP-IDF 環境構築(WSL2, Linux)|Developers_esp-idf環境構築]]
