@@ -36,7 +36,7 @@ $ source  ~/esp/esp-idf/export.sh
 コンパイルと書き込み・実行，モニター
 
 ```shell
-$ make flash
-$ make spiffs monitor
+$ idf.py flash
+$ idf.py spiffs-flash monitor
 ```
 
