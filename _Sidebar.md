@@ -10,7 +10,6 @@
   + [[I2C|Class_I2C]]
   + [[SPI|Class_SPI]]
   + [[WiFi|Class_WLAN]]
-    + [[SNTP|Class_SNTP]]
   + [[Time|Class_Time]]
 + サンプルプログラム
   + [[GPIO|Samples_GPIO]]
@@ -20,7 +19,6 @@
   + [[I2C|Samples_I2C]]
   + [[SDcard|Samples_SDcard]]
   + [[WiFi|Samples_WLAN]]
-    + [[SNTP|Samples_SNTP]]
     + [[WiFi注意事項|Samples_WLAN2]]
   + [[Time|Samples_Time]]
   + [[Matz葉がにロボ (モータードライバ，サーボモータ，ライトセンサ)|Sample_kanirobo]]
