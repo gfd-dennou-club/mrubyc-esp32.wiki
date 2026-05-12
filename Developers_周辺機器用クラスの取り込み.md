@@ -19,20 +19,18 @@ mrubyc-esp32 以下の components 以下に
 ```shell
 $ cd mrubyc-esp32
 $ cd components/
-$ git clone https://github.com/gfd-dennou-club/mrubyc-gem-rx8035sa.git
 $ git clone https://github.com/gfd-dennou-club/mrubyc-gem-grove.git
-$ cd ..
 ```
 
 mrubyc-gem-grove については，mrubyc-gem-grove/src/ 以下に周辺機器用クラスライブラリのファイルが複数置いてある．
 実際に利用したいクラスを mrubyc-gem-grove/src/ から mrubyc-gem-grove/mrblib/ へコピーする．
-make select, make remove コマンドを用いると， mrubyc-gem-grove/src/ から mrubyc-gem-grove/mrblib/ へのコピーがグラフィカルに行える．
-ws2813 を使う場合には [wiki](https://github.com/gfd-dennou-club/mrubyc-gem-grove/wiki/LED_WS2813) を参考に追加コンポーネントのインストールが必要である．
 
-(必要なら) ESP-IDF の環境設定を読み込む
+例として液晶モニタ用クラスが定義されている aqm0802a.rb を利用する場合は以下のようにする．
 
 ```shell
-$ source  ~/esp/esp-idf/export.sh
+$ cd mrubyc-gem-grove
+$ cp src/aqm0802a.rb mrblib/
+$ cd ../../
 ```
 
 コンパイルと書き込み・実行，モニター
