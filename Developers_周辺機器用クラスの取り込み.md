@@ -2,7 +2,6 @@
 
 以下のリポジトリとの連携のやり方について述べる．
 
-+ Real Time Clock rx8035sa : https://github.com/gfd-dennou-club/mrubyc-gem-rx8035sa
 + GROVE sensors : https://github.com/gfd-dennou-club/mrubyc-gem-grove/wiki
 
 ## 手順
@@ -10,10 +9,15 @@
 本体のリポジトリ (mrubyc-esp32) の components ディレクトリ以下に，
 デバイス用のリポジトリを展開する．
 
+まず，mrubyc-esp32 リポジトリを git clone していない場合は clone する． 
 ```shell
 $ git clone https://github.com/gfd-dennou-club/mrubyc-esp32.git
-$ cd mrubyc-esp32
+```
 
+mrubyc-esp32 以下の components 以下に
+
+```shell
+$ cd mrubyc-esp32
 $ cd components/
 $ git clone https://github.com/gfd-dennou-club/mrubyc-gem-rx8035sa.git
 $ git clone https://github.com/gfd-dennou-club/mrubyc-gem-grove.git
