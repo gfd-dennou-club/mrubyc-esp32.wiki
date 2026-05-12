@@ -2,7 +2,6 @@
 
 以下のリポジトリとの連携のやり方について述べる．
 
-+ LCD module aqm0802a : https://github.com/gfd-dennou-club/mrubyc-gem-aqm0802a
 + Real Time Clock rx8035sa : https://github.com/gfd-dennou-club/mrubyc-gem-rx8035sa
 + GROVE sensors : https://github.com/gfd-dennou-club/mrubyc-gem-grove/wiki
 
@@ -17,7 +16,6 @@ $ cd mrubyc-esp32
 
 $ cd components/
 $ git clone https://github.com/gfd-dennou-club/mrubyc-gem-rx8035sa.git
-$ git clone https://github.com/gfd-dennou-club/mrubyc-gem-aqm0802a.git
 $ git clone https://github.com/gfd-dennou-club/mrubyc-gem-grove.git
 $ cd ..
 ```
