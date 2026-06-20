@@ -23,7 +23,7 @@ $ sudo apt install ruby-dev
 
 Ruby の開発キット (DevKit) 付きパッケージをインストールする必要がある．この開発キットに mruby.h だけでなく，コンパイルに使う gcc や make などが含まれている．インストールには主に 2 つのやり方がある．
 
-+ RubyInstaller for Windows の Web (https://rubyinstaller.org/downloads/)から "Ruby + DevKit" と書かれたインストーラーをダウンロードして利用する
++ RubyInstaller for Windows の Web (https://rubyinstaller.org/downloads/) から "Ruby + DevKit" と書かれたインストーラーをダウンロードして利用する
 
 + PowerShell 上で winget コマンドで "Ruby x.x with MSYS2" と書かれたパッケージをインストールする 
 
