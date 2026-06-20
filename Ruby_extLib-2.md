@@ -3,7 +3,7 @@
 Ruby のモジュールやクラスを C 言語で書くことができる．
 高速に処理したい部分を C 言語で実装することは良くあることである．
 
-## 前準備
+## 前準備 (Linux の場合)
 
 ### C コンパイラ
 Ruby のコンパイルに用いたものと同じものが必要となる．Debian (Linux) では gcc が使われているので，gcc パッケージをインストールしておけば良い．
@@ -18,6 +18,53 @@ apt install コマンドで ruby-dev パッケージをインストールすれ�
 $ sudo apt update
 $ sudo apt install ruby-dev
 ```
+
+## 前準備 (Windows11 の場合)
+
+Ruby の開発キット (DevKit) 付きパッケージをインストールする必要がある．この開発キットに mruby.h だけでなく，コンパイルに使う gcc や make などが含まれている．インストールには主に 2 つのやり方がある．
+
++ RubyInstaller for Windows の Web (https://rubyinstaller.org/downloads/)から "Ruby + DevKit" と書かれたインストーラーをダウンロードして利用する
+
++ PowerShell 上で winget コマンドで "Ruby x.x with MSYS2" と書かれたパッケージをインストールする 
+
+
+以下では winget を利用するケースについて詳説する．まずパッケージの ID を確認する．"with MSYS2" の ID 列を控える．
+
+```shell
+> winget search ruby
+名前                ID                                    バージョン  一致          ソース
+---------------------------------------------------------------------------------------
+(...略...)
+Ruby 3.4            RubyInstallerTeam.Ruby.3.4              3.4.9-1     Command: ruby winget
+Ruby 4.0            RubyInstallerTeam.Ruby.4.0              4.0.5-1     Command: ruby winget
+(...略...)
+Ruby 3.4 with MSYS2 RubyInstallerTeam.RubyWithDevKit.3.4    3.4.9-1     Command: ruby winget
+Ruby 4.0 with MSYS2 RubyInstallerTeam.RubyWithDevKit.4.0    4.0.5-1     Command: ruby winget
+(...略...)
+```
+
+次に，ID を指定する形で winget コマンドでインストールする．
+
+```shell
+> winget install --id RubyInstallerTeam.RubyWithDevKit.4.0 
+```
+
+### 補足：既に Ruby パッケージが入っている場合
+
+既に入っている Ruby パッケージの実体を調べるには以下のコマンドで把握できる．
+
+```shell
+winget list --query Ruby
+```
+
+このコマンドで Ruby が表示されるが，パッケージ名に "withDevKit" が付いていない場合は，開発キットのインストールが必要となる．
+現在のパッケージを winget uninstall --id RubyInstallerTeam.Ruby.4.0 のように削除して入れ直しても良いが，
+以下のコマンドで DevKit（MSYS2）の追加インストールをするのが簡単である．
+
+```shell
+> ridk install
+```
+
 
 ## 利用する関数
 
