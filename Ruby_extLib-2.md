@@ -49,22 +49,36 @@ Ruby 4.0 with MSYS2 RubyInstallerTeam.RubyWithDevKit.4.0    4.0.5-1     Command:
 > winget install --id RubyInstallerTeam.RubyWithDevKit.4.0 
 ```
 
-### 補足：既に Ruby パッケージが入っている場合
-
-既に入っている Ruby パッケージの実体を調べるには以下のコマンドで把握できる．
+この開発環境には GNU make など含まれており，ruby.h を呼ぶ場合などは単に make と打つのではなく，
 
 ```shell
-winget list --query Ruby
+$ ridk exec make
 ```
 
-このコマンドで Ruby が表示されるが，パッケージ名に "withDevKit" が付いていない場合は，開発キットのインストールが必要となる．
+としないといけない．そうしないとパスが狂ってコンパイルに失敗する．
+
+### 補足：既に Ruby パッケージが入っている場合
+
+現在利用している Ruby のインストール場所を調べるには以下のようにする．
+
+```shell
+> where.exe ruby
+> ruby -e "puts RbConfig::TOPDIR"
+``` 
+
+また，既に入っている Ruby パッケージの実体を調べるには以下のコマンドで把握できる．
+
+```shell
+> winget list --query Ruby
+```
+
+この winget list --query Ruby コマンドで Ruby が表示されるが，パッケージ名に "withDevKit" が付いていない場合は，開発キットのインストールが必要となる．
 現在のパッケージを winget uninstall --id RubyInstallerTeam.Ruby.4.0 のように削除して入れ直しても良いが，
 以下のコマンドで DevKit（MSYS2）の追加インストールをするのが簡単である．
 
 ```shell
 > ridk install
 ```
-
 
 ## 利用する関数
 
@@ -171,7 +185,7 @@ create_makefile("greeter")
 
 ```shell
 $ ruby extconf.rb
-$ make
+$ make   (Windows11 の場合は，ridk exec make)
 $ ls
    Makefile  extconf.rb  greeter.so  hello1.c  hello1.o
 ```
@@ -247,7 +261,7 @@ create_makefile("greeter")
 
 ```shell
 $ ruby extconf.rb
-$ make
+$ make   (Windows11 の場合は，ridk exec make)
 $ ls
   Makefile  extconf.rb  greeter.so  hello2.c  hello2.o
 ```
@@ -331,7 +345,7 @@ create_makefile("calc")
 
 ```shell
 $ ruby extconf.rb
-$ make
+$ make   (Windows11 の場合は，ridk exec make)
 $ ls
   Makefile  add.c  add.o  calc.so  extconf.rb
 ```
@@ -411,7 +425,7 @@ create_makefile("calc")
 
 ```shell
 $ ruby extconf.rb
-$ make
+$ make   (Windows11 の場合は，ridk exec make)
 $ ls
   Makefile  add.c  add.o  calc.so  extconf.rb
 ```
