@@ -15,46 +15,47 @@ mruby/c では Parser と Code Generator の部分 (mrbc コマンド) は mruby
 ESP-IDF のサンプルをコピーして，それを作業用プロジェクトとする．
 
 ```shell
-$ cd ~/esp
-$ cp -r ~/esp/esp-idf/examples/get-started/sample_project ./mrubyc-hello_world
-$ cd mrubyc-hello_world/
+$ cd ~/esp   (作業ディレクトリに移動)
+$ idf.py create-project mrubyc-hello
+$ cd mrubyc-hello
 ```
 
 ESP-IDF では，components ディレクトリ以下に読み込むソースを置き，
 そのソースディレクトリ内にコンパイル方法を指示する component.mk ファイルを置くのが流儀である． 
 そのため，components ディレクトリを作成し，そこに mrubyc のソースを git clone する．
-なお，mruby-3.3.1 を使うので，mrubyc のブランチは release3.3.1 とすること．
+なお，mruby-3.4.0 を使うので，mrubyc のブランチは release3.4.1 とすること．
 
 ```shell
 $ mkdir components
 $ cd components
-$ git clone -b release3.3.1 https://github.com/mrubyc/mrubyc.git
+$ git clone -b release3.4.1 https://github.com/mrubyc/mrubyc.git
 $ cd ../
 ```
 
 ビルドを自動化するために CMake のルールを記述する．components/mrubyc/CMakeLists.txt の中身は以下のようにする．
 
 ```c
-set(srcs "src/alloc.c"
-         "src/c_array.c"
-         "src/c_hash.c"
-         "src/c_math.c"
-         "src/c_numeric.c"
-         "src/c_object.c"
-         "src/c_range.c"
-         "src/c_string.c"
-         "src/class.c"
-         "src/console.c"
-         "src/error.c"
-         "src/global.c"
-         "src/keyvalue.c"
-         "src/load.c"
-         "src/mrblib.c"
-         "src/hal.c"
-         "src/rrt0.c"
-         "src/symbol.c"
-         "src/value.c"
-         "src/vm.c")
+set(srcs "hal/esp32/hal.c"
+         "src/alloc.c"
+	 "src/c_array.c"
+	 "src/c_hash.c"
+	 "src/c_math.c"
+	 "src/c_numeric.c"
+	 "src/c_object.c"
+ 	 "src/c_proc.c"
+	 "src/c_range.c"
+	 "src/c_string.c"
+	 "src/class.c"
+	 "src/console.c"
+	 "src/error.c"
+	 "src/global.c"
+	 "src/keyvalue.c"
+	 "src/load.c"
+	 "src/mrblib.c"	 
+	 "src/rrt0.c"
+	 "src/symbol.c"
+	 "src/value.c"
+	 "src/vm.c")
 
 idf_component_register(SRCS "${srcs}"
                        INCLUDE_DIRS src
@@ -74,7 +75,7 @@ $ wget https://raw.githubusercontent.com/gfd-dennou-club/mrubyc-esp32/refs/heads
 $ cd ../../..
 ```
 
-メインプログラム (main/main.c) を編集する．
+メインプログラム (main/mrubyc-hello.c) を編集する．
 
 ```c
 #include <stdio.h>
