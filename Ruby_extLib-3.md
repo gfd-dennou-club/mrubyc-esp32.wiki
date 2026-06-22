@@ -29,6 +29,27 @@ ESP-IDF では，components ディレクトリ以下に読み込むソースを�
 $ mkdir components
 $ cd components
 $ git clone -b release3.4.1 https://github.com/mrubyc/mrubyc.git
+```
+
+mruby/c の自動生成ヘッダファイルを作成する．src ディレクトリ内で make autogen すれば作成できるはずだが， 
+なぜか Windows11 ではいっこうに make が終わらない．そのため Windows11 では make autogen で実行されるコマンドを陽に実行する方がよい．
+
+```shell
+$ cd mrubyc/src
+$ ruby ../support/make_method_table.rb c_array.c
+$ ruby ../support/make_method_table.rb error.c
+$ ruby ../support/make_method_table.rb c_numeric.c
+$ ruby ../support/make_method_table.rb c_hash.c
+$ ruby ../support/make_method_table.rb c_math.c
+$ ruby ../support/make_method_table.rb c_object.c
+$ ruby ../support/make_method_table.rb c_proc.c
+$ ruby ../support/make_method_table.rb c_range.c
+$ ruby ../support/make_method_table.rb c_string.c
+$ ruby ../support/make_method_table.rb symbol.c
+$ ruby ../support/make_method_table.rb rrt0.c
+$ ruby ../support/make_class_table.rb -o _autogen_builtin_class.h c_object.c symbol.c c_numeric.c c_string.c c_proc.c c_range.c c_array.c c_hash.c error.c c_math.c
+$ ruby ../support/make_symbol_table.rb --path-c . --path-rb ../mrblib -o _autogen_builtin_symbol.h
+$ ruby ../support/generate_unicode_case_tables.rb UnicodeData.txt _autogen_unicode_case.h
 $ cd ../
 ```
 
@@ -58,21 +79,16 @@ set(srcs "hal/esp32/hal.c"
 	 "src/vm.c")
 
 idf_component_register(SRCS "${srcs}"
-                       INCLUDE_DIRS src
-                       PRIV_INCLUDE_DIRS src
+                       INCLUDE_DIRS src hal/esp32
+                       PRIV_INCLUDE_DIRS src hal/esp32
                        PRIV_REQUIRES driver
                        REQUIRES idf_spiffs)
 ```
 
-hal (Hardware Abstraction Layer) はマイコンの種類に依存するので， 以下のように関係のファイルを components/mrubyc/src 以下へコピーする．これは，mrubyc-3.3.1/hal 以下をそのまま使うとエラーとなってしまったための処置である．
+CMakeLists.txt を作り終わったらプロジェクトのトップディレクトリに戻る．
 
 ```shell
-$ cd components/mrubyc/src/
-$ wget https://raw.githubusercontent.com/gfd-dennou-club/mrubyc-esp32/refs/heads/master/components/mrubyc-3.3.1/hal/esp32/hal.c
-$ wget https://raw.githubusercontent.com/gfd-dennou-club/mrubyc-esp32/refs/heads/master/components/mrubyc-3.3.1/hal/esp32/hal.h
-$ mv rrt0.c rrt0.c.bk
-$ wget https://raw.githubusercontent.com/gfd-dennou-club/mrubyc-esp32/refs/heads/master/components/mrubyc-3.3.1/src/rrt0.c
-$ cd ../../..
+$ cd ../..
 ```
 
 メインプログラム (main/mrubyc-hello.c) を編集する．
@@ -118,7 +134,7 @@ $ mkdir src
 カレントディレクトリに .ruby-version を作成する．
 
 ```shell
-$ echo "mruby-3.3.0" > .ruby-version
+$ echo "mruby-3.4.0" > .ruby-version
 ```
 
 
@@ -145,7 +161,7 @@ $ ls main/master.h
 コンパイルした結果得られたファイル (main/master.h) 内を見てみると， 上述の mrbc コマンドの -B の引数で渡した名前 (master) の 配列が定義されており，そこの中にバイトコードが埋め込まれていることが分かる．
 
 ```shell
-$ less main/master.h
+$ cat main/master.h
 
   #include <stdint.h>
   #ifdef __cplusplus
@@ -170,8 +186,8 @@ $ less main/master.h
   };
 ```
 
-mruby/c のコードを組み込む先のメインプログラム (main/main.c) を作成する． これは C 言語で書く．
-main/main.c を以下のように修正する．
+mruby/c のコードを組み込む先のメインプログラム (main/mrubyc-hello.c) を作成する． これは C 言語で書く．
+main/mrubyc-hello.c を以下のように修正する．
 
 ```c
 #include "mrubyc.h"  //mruby/c のヘッダファイルの読み込み
@@ -329,7 +345,7 @@ $ mrbc -B myclass_bytecode --remove-lv -o main/mrblib.c  mrblib/greeter.rb
 ```
 
 ```
-$ less main/mrblib.c
+$ cat main/mrblib.c
 
   #include <stdint.h>
   #ifdef __cplusplus
@@ -386,7 +402,7 @@ main/mrblib.c が増えたので，それもコンパイルするよう main/CMa
 ```
 set(srcs
          "mrblib.c"
-         "main.c")
+         "mrubyc-hello.c")
 
 idf_component_register(SRCS ${srcs}
                     INCLUDE_DIRS ".")
@@ -506,7 +522,3 @@ $ idf.py monitor
 
 Ctrl-] (Ctrlキーと ] キーを一緒に打鍵する) と monitor が終わる．
 
-## 補足：Make のルール作成
-
-上記では mrbc コマンドを手動で実行していたが，Make のルールを作成しておくとコマンド一発で自動実行されるので簡単である．
-例えば main/component.mk を [[本リポジトリに含まれる main/Makefile|https://github.com/gfd-dennou-club/mrubyc-esp32/blob/master/Makefile]] のように設定しておけばよい．
