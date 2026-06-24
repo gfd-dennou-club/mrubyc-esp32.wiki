@@ -36,20 +36,24 @@ mruby/c の自動生成ヘッダファイルを作成する．src ディレク�
 
 ```shell
 $ cd mrubyc/src
-$ ruby ../support/make_method_table.rb c_array.c
-$ ruby ../support/make_method_table.rb error.c
-$ ruby ../support/make_method_table.rb c_numeric.c
-$ ruby ../support/make_method_table.rb c_hash.c
-$ ruby ../support/make_method_table.rb c_math.c
-$ ruby ../support/make_method_table.rb c_object.c
-$ ruby ../support/make_method_table.rb c_proc.c
-$ ruby ../support/make_method_table.rb c_range.c
-$ ruby ../support/make_method_table.rb c_string.c
-$ ruby ../support/make_method_table.rb symbol.c
-$ ruby ../support/make_method_table.rb rrt0.c
-$ ruby ../support/make_class_table.rb -o _autogen_builtin_class.h c_object.c symbol.c c_numeric.c c_string.c c_proc.c c_range.c c_array.c c_hash.c error.c c_math.c
-$ ruby ../support/make_symbol_table.rb --path-c . --path-rb ../mrblib -o _autogen_builtin_symbol.h
-$ ruby ../support/generate_unicode_case_tables.rb UnicodeData.txt _autogen_unicode_case.h
+```
+```shell
+ruby ../support/make_method_table.rb c_array.c
+ruby ../support/make_method_table.rb error.c
+ruby ../support/make_method_table.rb c_numeric.c
+ruby ../support/make_method_table.rb c_hash.c
+ruby ../support/make_method_table.rb c_math.c
+ruby ../support/make_method_table.rb c_object.c
+ruby ../support/make_method_table.rb c_proc.c
+ruby ../support/make_method_table.rb c_range.c
+ruby ../support/make_method_table.rb c_string.c
+ruby ../support/make_method_table.rb symbol.c
+ruby ../support/make_method_table.rb rrt0.c
+ruby ../support/make_class_table.rb -o _autogen_builtin_class.h c_object.c symbol.c c_numeric.c c_string.c c_proc.c c_range.c c_array.c c_hash.c error.c c_math.c
+ruby ../support/make_symbol_table.rb --path-c . --path-rb ../mrblib -o _autogen_builtin_symbol.h
+ruby ../support/generate_unicode_case_tables.rb UnicodeData.txt _autogen_unicode_case.h
+```
+```shell
 $ cd ../
 ```
 
