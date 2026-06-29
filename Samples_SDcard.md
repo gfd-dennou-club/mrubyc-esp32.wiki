@@ -33,22 +33,22 @@ f5.close
 puts ""
 
 puts "------ディレクトリ内の表示-------"
-puts DIRENT.childrenFiles("/sdcard")
+puts Dir.childrenFiles("/sdcard")
 puts ""
-#puts DIRENT.childrenDirs("/sdcard")
+#puts Dir.childrenDirs("/sdcard")
 #puts ""
-#puts DIRENT.children("/sdcard")
+#puts Dir.children("/sdcard")
 #puts ""
 
 puts "------ファイル名の変更と確認-------"
 # rename bar.txt to piyo.txt
 File.rename("/sdcard/herohero.txt", "/sdcard/hogehero.txt")
-puts DIRENT.childrenFiles("/sdcard")
+puts Dir.childrenFiles("/sdcard")
 puts ""
 
 puts "------ファイルの削除と確認-------"
 File.delete("/sdcard/hogehero.txt")
-puts DIRENT.childrenFiles("/sdcard")
+puts Dir.childrenFiles("/sdcard")
 puts ""
 
 # Clear up.
