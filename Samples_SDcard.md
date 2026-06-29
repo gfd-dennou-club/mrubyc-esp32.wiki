@@ -4,10 +4,7 @@ SPI 接続で SD Card を読み書きする例．ピン番号をマイコンの�
 
 ```ruby
 spi = SPI.new(miso_pin:19, mosi_pin:23, clk_pin:18)
-
-sdspi = SDSPI.new(spi, cs_pin:2)
-sdspi.mount("/sdcard")
-puts ""
+sdspi = SDSPI.new($spi, cs_pin:2, mount_point:'/sdcard')
 
 puts "-----ファイル出力-----"
 f1 = File.open("/sdcard/herohero.txt", "w") #新規作成
