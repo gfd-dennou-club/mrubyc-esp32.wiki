@@ -10,7 +10,7 @@ src/master.rb を以下のように編集する．make monitor でネットワ�
 ### Web サーバ上の HTML ファイルにアクセスする例
 
 ```
-wlan = WLAN.new('STA')
+wlan = WLAN.new()
 wlan.connect("SSID", "パスフレーズ")  # 自分の環境に合わせて設定．2.4GHz帯を使うこと．
 
 # ネットワークパラメタを表示
@@ -32,7 +32,7 @@ puts "PROGRAM FINISHED"
 ### Web サーバ上の PHP スクリプトに GET メソッドでデータを渡す例
 
 ```
-wlan = WLAN.new('STA')
+wlan = WLAN.new()
 wlan.connect("SSID", "パスフレーズ")  # 自分の環境に合わせて設定．2.4GHz帯を使うこと．
 
 # ネットワークパラメタを表示
@@ -54,7 +54,7 @@ puts "PROGRAM FINISHED"
 ### Web サーバ上の PHP スクリプトに GET メソッドでデータを渡す例．BASIC 認証利用の場合．
 
 ```
-wlan = WLAN.new('STA')
+wlan = WLAN.new()
 wlan.connect("SSID", "パスフレーズ")  # 自分の環境に合わせて設定．2.4GHz帯を使うこと．
 
 # ネットワークパラメタを表示
@@ -76,7 +76,7 @@ puts "PROGRAM FINISHED"
 ### Web サーバ上の PHP スクリプトに POST メソッドでデータを渡す例．
 
 ```
-wlan = WLAN.new('STA')
+wlan = WLAN.new()
 wlan.connect("SSID", "パスフレーズ")  # 自分の環境に合わせて設定．2.4GHz帯を使うこと．
 
 # ネットワークパラメタを表示
@@ -101,7 +101,7 @@ puts "PROGRAM FINISHED"
 ### Web サーバ上の PHP スクリプトに POST メソッドでデータを渡す例．BASIC 認証利用の場合．
 
 ```
-wlan = WLAN.new('STA')
+wlan = WLAN.new()
 wlan.connect("SSID", "パスフレーズ")  # 自分の環境に合わせて設定．2.4GHz帯を使うこと．
 
 # ネットワークパラメタを表示
