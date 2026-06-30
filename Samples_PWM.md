@@ -51,7 +51,7 @@ end
 
 
 ```
-servo = PWM.new(27, timer:2, channel:3, frequency:50)  # 周波数は 50 に．timer と channel はオプション
+servo = PWM.new(27, timer:2, frequency:50, duty:0)  # 周波数は 50 に．timer はオプション
 loop do
   servo.pulse_width_us( 1000 )
   sleep 1
