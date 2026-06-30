@@ -36,24 +36,19 @@ Time.sync_ntp()                #デフォルトのサーバを利用する場合
 time = Time.now
 ```
 ## 文字列で日付を返す
-### str_date 
+### date 
 ```ruby
-time.str_date #=> 2022-01-02
+time.date #=> 22-01-02
 ```
 ## 文字列で時刻を返す
-### str_time
+### time
 ```ruby
 time.str_time #=> 22:10:33
 ```
 ## 文字列でに日時を返す
-### str_datetime
-```ruby
-time.str_datetime  #=>20220102221033
-```
-## 日時の配列を返す
 ### datetime
 ```ruby
-time.datetime  #=>[2022, 1, 2, 22, 10, 33]
+time.str_datetime  #=>22-01-02 22:10:33
 ```
 
 ## 年 (4 桁)
