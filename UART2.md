@@ -9,5 +9,5 @@ $ idf.py menuconfig
       (16) UART RX on GPIO<num>     
 ```
 
-こうすることで，flash は UART0 で行わねばならないが，spiffs は UART2 で行うことができる．
+こうすることで，kaniwriter から UART2 経由でプログラムを書き込み可能となる．
 ログ出力は UART2 に表示される．
