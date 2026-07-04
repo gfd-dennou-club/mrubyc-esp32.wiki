@@ -3,9 +3,6 @@
 ```shell
 $ idf.py menuconfig
 
-   mrubyc-esp32 
-      UART Number for SPIFFS (UART2)
-
    Component config → ESP-STDIO
       Channel for console output (Custom UART)
       (17) UART TX on GPIO<num>
