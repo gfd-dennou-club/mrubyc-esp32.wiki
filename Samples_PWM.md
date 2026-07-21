@@ -18,13 +18,13 @@ PWM クラスのメソッドについては，[[Class_PWM]] を参照された�
 
 ```
 # インスタンスの作成. スピーカの接続されているピン (GPIO 15) を使う設定に.
-pwm0 = PWM.new( 15 )
+pwm15 = PWM.new( 15, timer:0, frequency:1000, duty:0 )
       
-pwm0.freq(440) # 周波数の設定．440Hz に
-pwm0.duty(50)  # デューティー比を 50% に
+pwm15.frequency(440) # 周波数の設定．440Hz に
+pwm15.duty(50)  # デューティー比を 50% に
 sleep 5        # 5 秒鳴らし続ける
       
-pwm0.duty(0)   # デューティー比を 0% に = 消音
+pwm15.duty(0)   # デューティー比を 0% に = 消音
 ```
 
 ## LED の明るさ変化
@@ -33,13 +33,14 @@ LED (GPIO 13) の明るさを 10 秒間隔で変化させる
 
 ```
 #インスタンスの作成. LED の接続されているピン (GPIO 13) を PWM で利用．
-pwm = PWM.new(13)
-while true
-   10.times do |i|
-      pwm.duty( 10 * i )  # LED の接続されているピンのチャネルのデューティ比を変える
-      sleep 1
-   end
-   sleep 0.1   # 少し休む
+pwm13 = PWM.new( 13, timer:0, frequency:1000, duty:0 )
+loop do
+  i = 0
+  10.times do
+    pwm13.duty( 10 * i )
+    sleep(1)
+  end
+  sleep(0.1)
 end
 ```
 
@@ -51,13 +52,13 @@ end
 
 
 ```
-servo = PWM.new(27, timer:2, frequency:50, duty:0)  # 周波数は 50 に．timer はオプション
+pwm27 = PWM.new(27, timer:2, frequency:50, duty:0)  # 周波数は 50 に．timer はオプション
 loop do
-  servo.pulse_width_us( 1000 )
+  pwm27.pulse_width_us( 1000 )
   sleep 1
-  servo.pulse_width_us( 1500 )
+  pwm27.pulse_width_us( 1500 )
   sleep 1
-  servo.pulse_width_us( 2000 )
+  pwm27.pulse_width_us( 2000 )
   sleep 1
 end
 ```
