@@ -16,10 +16,10 @@ ADC クラスのメソッドについては，[[Class_ADC]] を参照された�
 アナログセンサからの読み込み例
 
 ```
-lux = ADC.new(39)
+adc39 = ADC.new(39)
 loop do
-  puts( lux.read_raw )   #電圧に変換する前の数値
-  puts( lux.read)        #電圧
+  puts( adc39.read_raw )   #電圧に変換する前の数値
+  puts( adc39.read)        #電圧
   sleep 1
 end
 ```
@@ -29,19 +29,18 @@ end
 [[教育ボードのサーミスタ温度計|Board_サーミスタ温度計]] を使う場合のプログラム例
 
 ```
-# A/D 変換 初期化
-adc = ADC.new( 39 )
+adc39 = ADC.new( 39 )
 
-#温度計測用変数初期化
-B = 3435.0
-To = 25.0
-V = 3300.0
-Rref = 10.0
+$B = 3435.0
+$To = 25.0
+$V = 3300.0
+$Rref = 10.0
 
 loop do
-  voltage = adc.read() * 1000.0  # V -> mV
-  temp = 1.0 / ( 1.0 / B * Math.log( (V - voltage) / (voltage/ Rref) / Rref) + 1.0 / (To + 273.0) ) - 273.0
-  puts "#{voltage} mV --> #{temp} C"
+  $voltage = adc39.read() * 1000.0  # V -> mV
+  $temp = 1.0 / ( 1.0 / $B * Math.log( ($V - $voltage) / ($voltage/ $Rref) / $Rref) + 1.0 / ($To + 273.0) ) - 273.0
+  puts($voltage)
+  puts($temp)
   sleep(2)
 end
 ```
