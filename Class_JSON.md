@@ -39,7 +39,7 @@ p json
 
 ### json = JSON.parser_first(str)
 
-途中で切れた JSON 文字列から，先頭の要素だけ取り出す
+途中で切れた JSON 文字列から，先頭の要素だけ取り出す．
 
 例
 ```ruby
