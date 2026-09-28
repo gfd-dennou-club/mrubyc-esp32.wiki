@@ -31,16 +31,16 @@ end
 ```
 adc39 = ADC.new( 39 )
 
-$B = 3435.0
-$To = 25.0
-$V = 3300.0
-$Rref = 10.0
+B = 3435.0
+To = 25.0
+V = 3300.0
+Rref = 10.0
 
 loop do
-  $voltage = adc39.read() * 1000.0  # V -> mV
-  $temp = 1.0 / ( 1.0 / $B * Math.log( ($V - $voltage) / ($voltage/ $Rref) / $Rref) + 1.0 / ($To + 273.0) ) - 273.0
-  puts($voltage)
-  puts($temp)
+  voltage = adc39.read() * 1000.0  # V -> mV
+  temp = 1.0 / ( 1.0 / B * Math.log( (V - voltage) / (voltage/ Rref) / Rref) + 1.0 / (To + 273.0) ) - 273.0
+  puts("#{voltage} V")
+  puts("#{$temp} C")
   sleep(2)
 end
 ```
