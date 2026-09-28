@@ -5,3 +5,8 @@
 ### SLEEP.deep( sec )
 
 sec (秒単位) だけディープスリープする．
+
+例
+```ruby
+SLEEP.deep( 100 )
+```
