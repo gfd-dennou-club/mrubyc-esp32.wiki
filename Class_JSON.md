@@ -65,17 +65,6 @@ JSON 文字列を解析してハッシュへ化する
 
 例
 ```ruby
-str = '{ "Ocean": { "Squid":10, "Octopus":8 } }'
-json = JSON.parser(str)
-p json
-```
-
-### Time.sync_ntp ( ntp_server )
-
-NTP サーバを使って時刻合わせをする．一度行えば，マイコンは定期的に NTP サーバと同期を取る．
-
-例
-```ruby
 data = {
   "Ocean" => {
     "Squid" => 10,
