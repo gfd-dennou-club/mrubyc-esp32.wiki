@@ -40,7 +40,7 @@ loop do
   voltage = adc39.read() * 1000.0  # V -> mV
   temp = 1.0 / ( 1.0 / B * Math.log( (V - voltage) / (voltage/ Rref) / Rref) + 1.0 / (To + 273.0) ) - 273.0
   puts("#{voltage} V")
-  puts("#{$temp} C")
+  puts("#{temp} C")
   sleep(2)
 end
 ```
