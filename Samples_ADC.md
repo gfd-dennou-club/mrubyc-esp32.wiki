@@ -40,7 +40,7 @@ loop do
   voltage = adc39.read() * 1000.0  # V -> mV
   temp = 1.0 / ( 1.0 / B * Math.log( (V - voltage) / (voltage/ Rref) / Rref) + 1.0 / (To + 273.0) ) - 273.0
   puts("#{voltage} V")
-  puts("#{sprintf('%.2f',temp)} C")
+  puts("#{sprintf('%.2f',temp)} C")  #小数点以下 2 桁まで表示
   sleep(2)
 end
 ```
