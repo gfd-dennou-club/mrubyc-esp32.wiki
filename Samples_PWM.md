@@ -38,6 +38,7 @@ loop do
   i = 0
   10.times do
     pwm13.duty( 10 * i )
+    i += 1
     sleep(1)
   end
   sleep(0.1)
