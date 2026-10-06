@@ -48,6 +48,7 @@ mruby/c は mruby のコンパイラを利用するので，mruby のインス�
 mruby と mruby/c のバージョンは合わせる必要がある．以下では ver. 3.4.0 を用いる．
 
 ```
+$ sudo apt-get install -y rake
 $ rbenv install mruby-3.4.0
 ```
 
