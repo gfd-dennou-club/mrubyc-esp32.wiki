@@ -7,7 +7,7 @@
 ```
 WSL2 # apt-get install hwdata usbip
 
-WSL2 # apt-get install linux-perf-5.10
+WSL2 # apt-get install linux-perf
 ```
 
 Windows PowerShell を管理者権限で実行して，usbipd.exe をインストール
