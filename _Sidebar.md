@@ -23,6 +23,8 @@
     + [[WiFi注意事項|Samples_WLAN2]]
   + [[Time|Samples_Time]]
   + [[DeepSleep|Samples_SLEEP]]
+  + [[System.restart|Samples_restart]]
+  + [[M5LCD|Samples_M5LCD]]
   + [[JSON|Samples_JSON]]
   + [[Matz葉がにロボ (モータードライバ，サーボモータ，ライトセンサ)|Sample_kanirobo]]
   + [[M5stack BALA2 Fire|m5_bala2]]
