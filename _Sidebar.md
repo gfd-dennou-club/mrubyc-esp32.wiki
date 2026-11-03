@@ -12,6 +12,7 @@
   + [[WiFi|Class_WLAN]]
   + [[Time|Class_Time]]
   + [[JSON|Class_JSON]]
+  + [[M5LCD|Class_M5LCD]]
 + サンプルプログラム
   + [[GPIO|Samples_GPIO]]
   + [[PWM|Samples_PWM]]
