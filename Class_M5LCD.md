@@ -113,7 +113,8 @@ AtomS3Rでは通常、次の値を返します。
 ## 画面サイズの確認例
 
 ```ruby
-display = M5LCD.new
+spi = SPI.new
+display = M5LCD.new(spi)
 
 puts "width:  #{display.width}"
 puts "height: #{display.height}"
@@ -564,7 +565,8 @@ display.text(
 # M5LCD sample for AtomS3R
 # Display size: 128 x 128
 
-display = M5LCD.new
+spi = SPI.new
+display = M5LCD.new(spi)
 
 # 画面サイズの取得
 screen_width  = display.width
@@ -720,7 +722,7 @@ display.text(
 
 | メソッド | 引数またはキーワード | 戻り値 |
 |---|---|---|
-| `M5LCD.new` | なし | `M5LCD` |
+| `M5LCD.new` | spi, 'rotation' | `M5LCD` |
 | `width` | なし | `Integer` |
 | `height` | なし | `Integer` |
 | `clear` | `color:` | `nil` |
