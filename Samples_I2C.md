@@ -30,42 +30,51 @@ I2C クラスのメソッドについては，[[Class_I2C]] を参照された�
 @lcd_address = 0x3e   # LCD のアドレス
 @rtc_address = 0x32   # RTC のアドレス
 
+# [A/D 変換](https://wbt-old.matsue-ct.ac.jp/mod/url/view.php?id=11552) 初期化
+adc = ADC.new( 39 )
+
+#温度計測用変数初期化
+B = 3435.0
+To = 25.0
+V = 3300.0
+Rref = 10.0
+
 # コマンド (cmd) 送信
 def lcd_cmd(i2c, cmd)
-  i2c.write(@lcd_address, [ ... , cmd])
+  i2c.write(@lcd_address, [ 0x00 , cmd])
 end
 
 # 文字列 (data) 送信
 def lcd_data(i2c, data)
-  i2c.write(@lcd_address, [ ... , data])
+  i2c.write(@lcd_address, [ 0x40 , data])
 end
 
 # LCD の画面クリア
 def lcd_clear(i2c)
-  lcd_cmd(i2c, ....)
+  lcd_cmd(i2c, 0x01)
   sleep 0.1
 end
 
 # LCD のカーソルを 1 行目の 1 文字目へ
 def lcd_home0(i2c)
-  lcd_cmd(i2c, .....)
+  lcd_cmd(i2c, 0x80 | 0x00 )
   sleep 0.1
 end
 
 # LCD のカーソルを 2 行目の 1 文字目へ
 def lcd_home1(i2c)
-  lcd_cmd(i2c, ......)
+  lcd_cmd(i2c, 0x80 | 0x40 )
   sleep 0.1
 end
 
 # LCD の初期化
 def lcd_init(i2c)
   sleep 0.2
-  [......................].each do |cmd|
+  [0x38, 0x39, 0x14, 0x70, 0x56, 0x6c].each do |cmd|
     lcd_cmd(i2c, cmd)
   end
   sleep(0.3)
-  [......................].each do |cmd|
+  [0x38, 0x0c, 0x01].each do |cmd|
     lcd_cmd(i2c, cmd)
   end
   sleep(0.1)
@@ -84,9 +93,24 @@ def rtc2_init(i2c)
   sleep 0.1
 end
 
-# RTC の値のセット．
-def rtc2_set(i2c)
-  i2c.write(@rtc_address, [0x00, 0x50, 0x59, 0x23|0x80, 0x01, 0x09, 0x10, 0x24])  # 時刻の指定
+# 温度 の値のセット．
+def temp_set(i2c, temp)
+  bcd_temp_i = (temp / 10).to_i(2) << 4 | (temp % 10).to_i(2)
+end
+
+def rtc2_set( i2c, year, mon, mday, wday, hour, min, sec )
+#  p year, mon, mday, wday, hour, min, sec
+
+  # BCDコードへ変換. 年(下2桁), 月, 日, 曜日, 時, 分, 秒
+  year0 = (year / 10).to_i(2) << 4 | (year % 10).to_i(2)
+  mon0  = (mon  / 10).to_i(2) << 4 | (mon  % 10).to_i(2)
+  mday0 = (mday / 10).to_i(2) << 4 | (mday % 10).to_i(2)
+  wday0 = (wday / 10).to_i(2) << 4 | (wday % 10).to_i(2)
+  hour0 = (hour / 10).to_i(2) << 4 | (hour % 10).to_i(2)
+  min0  = (min  / 10).to_i(2) << 4 | (min  % 10).to_i(2)
+  sec0  = (sec  / 10).to_i(2) << 4 | (sec  % 10).to_i(2)
+
+  i2c.write(@rtc_address, [0x00, sec0, min0, hour0|0x80, wday0, mday0, mon0, year0])
   sleep 0.1
   i2c.write(@rtc_address, [0xF0, 0x00])
   sleep 0.1
@@ -105,7 +129,6 @@ def rtc2_get(i2c, tt)
   tt['sec']  = buf[1]
 end
 
-
 #I2C 初期化
 i2c = I2C.new(22, 21)
 
@@ -119,52 +142,42 @@ lcd_print(i2c, "Hello!")
 lcd_home1(i2c)
 lcd_print(i2c, "from ESP")
 
-sleep(5)
+sleep(2)
+
+lcd_clear(i2c)
 
 # RTC 初期化. 時刻設定
 rtc2_init(i2c)
-rtc2_set(i2c)
+rtc2_set(i2c, 25, 9, 30, 2, 23, 59, 0)
+
+ctrl_mode = 0
+
+RTC_MODE = 0
+TEMP_MODE = 1
 
 while true
-  # 時刻表示
-  tt = {}            #ハッシュ定義
-  rtc2_get(i2c, tt)  #時刻取得
+  if ctrl_mode == RTC_MODE
+    # 時刻表示
+    tt = {}            #ハッシュ定義
+    rtc2_get(i2c, tt)  #時刻取得
 
-  time0 = sprintf("%02x-%02x-%02x", tt['year'], tt['mon'], tt['mday'])  # 年月日
-  time1 = sprintf("%02x:%02x:%02x", tt['hour'], tt['min'], tt['sec'])   # 時分秒
+    time0 = sprintf("%02x-%02x-%02x", tt['year'], tt['mon'], tt['mday'])  # 年月日
+    time1 = sprintf("%02x:%02x:%02x", tt['hour'], tt['min'], tt['sec'])   # 時分秒
 
-  lcd_home0(i2c)
-  lcd_print(i2c, time0)
+    lcd_home0(i2c)
+    lcd_print(i2c, time1)
+    ctrl_mode = TEMP_MODE
+  elsif
+    voltage = adc.read() * 1000.0  # V -> mV
+    temp = 1.0 / ( 1.0 / B * Math.log((V - voltage) / (voltage/ Rref) / Rref) + 1.0 / (To + 273.0) ) - 273.0
+    temp = temp.to_s
 
-  lcd_home1(i2c)
-  lcd_print(i2c, time1)
+    lcd_home1(i2c)
+    lcd_print(i2c, temp)
+    ctrl_mode = RTC_MODE
+  end
 
   sleep(1)
-end
-```
-
-### 補足
-
-RTC へ入力する時刻を，決め打ちではなく，メソッドの引数で指定する場合は，以下のように修正すると良い．
-但し，メソッドの入力値は 10 進数整数であることを前提としている．
-
-```ruby
-def rtc2_set( i2c, year, mon, mday, wday, hour, min, sec )
-#  p year, mon, mday, wday, hour, min, sec
-
-  # BCDコードへ変換. 年(下2桁), 月, 日, 曜日, 時, 分, 秒
-  year0 = (year / 10).to_i(2) << 4 | (year % 10).to_i(2)
-  mon0  = (mon  / 10).to_i(2) << 4 | (mon  % 10).to_i(2)
-  mday0 = (mday / 10).to_i(2) << 4 | (mday % 10).to_i(2)
-  wday0 = (wday / 10).to_i(2) << 4 | (wday % 10).to_i(2)
-  hour0 = (hour / 10).to_i(2) << 4 | (hour % 10).to_i(2)
-  min0  = (min  / 10).to_i(2) << 4 | (min  % 10).to_i(2)
-  sec0  = (sec  / 10).to_i(2) << 4 | (sec  % 10).to_i(2)
-
-  i2c.write(@rtc_address, [0x00, sec0, min0, hour0|0x80, wday0, mday0, mon0, year0])
-  sleep 0.1
-  i2c.write(@rtc_address, [0xF0, 0x00])
-  sleep 0.1
 end
 ```
 
