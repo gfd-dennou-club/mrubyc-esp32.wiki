@@ -289,7 +289,7 @@ loop do
 
   # バッファに残っているデータを削除．
   # これを入れないとバッファにデータが残りつづける．
-  gps.clear_tx_buffer
+  gps.clear_rx_buffer
 
   # 待ち時間 (合計で約10秒待つ)
   sleep 7
