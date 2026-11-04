@@ -126,11 +126,11 @@ display.line(
 # --------------------------------------------------
 
 # 星のような模様をpixelで描く
-display.pixel(8, 103, [255, 0, 0])
-display.pixel(9, 102, [255, 0, 0])
-display.pixel(9, 103, [255, 0, 0])
-display.pixel(9, 104, [255, 0, 0])
-display.pixel(10, 103, [255, 0, 0])
+display.pixel(pos:[8, 103], color:[255, 0, 0])
+display.pixel(pos:[9, 102], color:[255, 0, 0])
+display.pixel(pos:[9, 103], color:[255, 0, 0])
+display.pixel(pos:[9, 104], color:[255, 0, 0])
+display.pixel(pos:[10, 103], color:[255, 0, 0])
 
 
 # --------------------------------------------------
