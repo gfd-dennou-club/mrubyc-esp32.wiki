@@ -13,7 +13,8 @@ AtomS3Rの画面サイズは次のとおりです。
 ## 基本的な使い方
 
 ```ruby
-display = M5LCD.new
+spi = SPI.new
+display = M5LCD.new(spi)
 
 display.clear(
   color: [255, 255, 255]
@@ -49,10 +50,10 @@ display.text(
 
 ## `M5LCD.new`
 
-ディスプレイを初期化して、`M5LCD` オブジェクトを生成します。
+ディスプレイを初期化して、`M5LCD` オブジェクトを生成します。spi オブジェクトを引数にとります．
 
 ```ruby
-display = M5LCD.new
+display = M5LCD.new(spi)
 ```
 
 ### 戻り値
