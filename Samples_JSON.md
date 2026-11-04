@@ -134,7 +134,7 @@ puts str
 ## 気象庁から温度データ取得
 ```
 wlan = WLAN.new()
-wlan.connect("SugiyamaLab", "matsue-ct.ac.jp")  # 自分の環境に合わせて設定．2.4GHz帯を使うこと．
+wlan.connect("ssid", "pass")  # 自分の環境に合わせて設定．2.4GHz帯を使うこと．
 
 # ネットワークパラメタを表示
 puts wlan.ifconfig  # 全パラメタ
