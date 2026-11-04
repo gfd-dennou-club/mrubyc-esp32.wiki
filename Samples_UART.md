@@ -205,9 +205,9 @@ puts gps.read( 10 )
 puts "> gps.read [remaining]"
 puts gps.read( gps.bytes_available )
 
-# 入力データをclear_tx_buffer で消去する
-puts "> gps.clear_tx_buffer"
-gps.clear_tx_buffer
+# 入力データをclear_rx_buffer で消去する
+puts "> gps.clear_rx_buffer"
+gps.clear_rx_buffer
 
 # データ消去直後なので，何もバッファに残っていないので，表示されない
 puts "> gps.read"
