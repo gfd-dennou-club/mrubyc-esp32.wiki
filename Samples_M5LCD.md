@@ -2,8 +2,9 @@
 # AtomS3R M5LCD sample
 # Display size: 128 x 128
 
-display = M5LCD.new()  # デフォルトは rotation = 0
-#display = M5LCD.new(rotation: 1) # M5stack Basic の場合は rotation = 1 に．
+spi = SPI.new
+display = M5LCD.new(spi)  # デフォルトは rotation = 0
+#display = M5LCD.new(spi, rotation: 1) # M5stack Basic の場合は rotation = 1 に．
 
 # --------------------------------------------------
 # 画面サイズの取得
