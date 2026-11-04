@@ -45,9 +45,9 @@ gps = UART.new(2, baudrate:9600)
 sleep 1  #設定変更の前に多少の時間を置く
 gps.puts("$PMTK314,-1*04\r\n")
 
-# 入力データをclear_tx_buffer で消去する
-puts "> gps.clear_tx_buffer"
-gps.clear_tx_buffer
+# 入力データをclear_rx_buffer で消去する
+puts "> gps.clear_rx_buffer"
+gps.clear_rx_buffer
 
 ###
 ### 到着したデータを読み込んで表示
@@ -122,7 +122,7 @@ loop do
 
   # バッファに残っているデータを削除．
   # これを入れないとバッファにデータが残りつづける．
-  gps.clear_tx_buffer
+  gps.clear_rx_buffer
 
   # 10 秒待つ
   sleep 10
