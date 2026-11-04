@@ -27,33 +27,33 @@ $ git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby
 
 ## Ruby のインストール
 
-Ruby 3.4.8 をインストールする.
+Ruby 4.0.6 をインストールする.
 
 ```
 $ sudo apt-get install -y libssl-dev libyaml-dev
-$ rbenv install 3.4.8
+$ rbenv install 4.0.6
 ```
 
 たったいまインストールしたCRubyをグローバルデフォルトに設定する．
-ruby 3.4.8 のような出力があれば OK.
+ruby 4.0.6 のような出力があれば OK.
 
 ```
-$ rbenv global 3.4.8
+$ rbenv global 4.0.6
 $ ruby --version
 ```
 
 ## mruby のインストール
 
 mruby/c は mruby のコンパイラを利用するので，mruby のインストールが必須となっている．
-mruby と mruby/c のバージョンは合わせる必要がある．以下では ver. 3.4.0 を用いる．
+mruby と mruby/c のバージョンは合わせる必要がある．以下では ver. 4.0.0 を用いる．
 
 ```
 $ sudo apt-get install -y rake
-$ rbenv install mruby-3.4.0
+$ rbenv install mruby-4.0.0
 ```
 
 なお，リポジトリ内の [.ruby-version](https://github.com/gfd-dennou-club/mrubyc-esp32/blob/master/.ruby-version) に
-本リポジトリをビルドする際に使う mruby のバージョンが書かれている．そのため，rbenv global コマンドで mruby-3.4.0 を指定する必要はない．
+本リポジトリをビルドする際に使う mruby のバージョンが書かれている．そのため，rbenv global コマンドで mruby-4.0.0 を指定する必要はない．
 
 
 
