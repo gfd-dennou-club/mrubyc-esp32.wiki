@@ -4,12 +4,12 @@
 ```ruby
 str = '{ "Ocean": { "Squid":10, "Octopus":8 } }'
 
-json = JSON.parser(str)
+json = JSON.parse(str)
 
 p json
 p json["Ocean"]["Squid"]
 
-puts json.pretty_generate
+puts JSON.pretty_generate(json)
 
 str2 = JSON.generate(
   {
@@ -50,10 +50,10 @@ str = <<JSON
     "temp": [23
 JSON
 
-json = JSON.parser_first(str)
+json = JSON.parse_first(str)
 
 p json
-puts json.pretty_generate
+puts JSON.pretty_generate(json)
 ```
 
 出力例
@@ -172,7 +172,7 @@ loop do
         puts response
 
         begin
-            json = JSON.parser_first(response)
+            json = JSON.parse_first(response)
             json.each do |observation_time, observation|
             temp_data = observation["temp"]
 
