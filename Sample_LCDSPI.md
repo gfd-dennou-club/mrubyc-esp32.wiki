@@ -1,3 +1,8 @@
+M5 Stack Basic などで使われる ILI934x のディスプレイ用クラス．
+
+M5 stack Basic などを使う場合は，ディスプレイはこの LCDSPI クラスを使い，I2C センサーには I2C センサーを使うとよい
+(M5Unified クラスでも画面表示できるが，その際は外部の I2C センサーが使えなくなる．M5 stack Basic などは，内部と外部の I2C バスが同じなので)．
+
 ```
 # LCDSPI sample for M5Stack Basic / Gray / Fire
 
@@ -88,7 +93,7 @@ display.pixel(pos: [4, 4], color: [255, 0, 0])
 num = 0
 loop do
   display.text(
-    "#{num}",
+    "#{num % 100}",
     pos: [280, 215],
     pointsize: 16,
     color: [255, 255, 255],
