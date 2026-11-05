@@ -656,3 +656,66 @@ loop do
 end
 =end
 ```
+
+## IMU 校正
+
+### 校正中の動かし方
+
+ジャイロ；静かな机の上へ本体を置き、動かさずに保持します。ジャイロは静止時に各軸が0度毎秒になるよう補正します。
+
+加速度：本体の各面を順番に下へ向け、静止させます。各方向で約2秒保持するのが目安です。M5Unifiedの公式例も、できるだけ多くの面を下にして静止させることを推奨しています。
+
+地磁気：地磁気センサを搭載している場合は、本体をゆっくり多方向へ回転させます。
+
+
+```
+ M5Unified IMU calibration sample
+m5 = M5Unified.new(
+  rotation: 1,
+  imu: true,
+  rtc: false,
+  speaker: false,
+  microphone: false
+)
+
+unless m5.imu_available?
+  puts "IMU is not available"
+  exit
+end
+
+puts "IMU calibration starts"
+puts "1. Keep the unit still for gyro calibration"
+puts "2. Put each face down and hold for about 2 seconds"
+puts "3. Slowly rotate in several directions if a magnetometer is present"
+
+# 64 is the strength used by the official M5Unified example.
+m5.imu_calibration_start(
+  accel: 64,
+  gyro: 64,
+  mag: 64
+)
+
+# About 15 seconds at 100 Hz.
+1_500.times do
+  m5.imu_calibration_update
+  sleep 0.01
+end
+
+if m5.imu_calibration_finish(save: true)
+  puts "Calibration completed and saved to NVS"
+else
+  puts "Calibration save failed"
+end
+
+# Confirm corrected values.
+20.times do
+  if m5.imu_read
+    puts "ACC #{m5.ax}, #{m5.ay}, #{m5.az}"
+    puts "GYR #{m5.gx}, #{m5.gy}, #{m5.gz}"
+    if m5.mag_available?
+      puts "MAG #{m5.mx}, #{m5.my}, #{m5.mz}"
+    end
+  end
+  sleep 0.1
+end
+```
