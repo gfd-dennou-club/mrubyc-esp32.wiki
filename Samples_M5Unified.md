@@ -418,10 +418,10 @@ if m5.imu_available?
     if m5.imu_read
       puts "sample #{i + 1}"
 
-      # 加速度 ax, ay, az
+      # 加速度 accel_x, accel_y, accel_z
       # 単位は通常 g. 1 g は地球の重力加速度 9.8 m/s^2
       if m5.accel_available?
-        puts "  ACC:  #{m5.ax}, #{m5.ay}, #{m5.az}"
+        puts "  ACC:  #{m5.accel_x}, #{m5.accel_y}, #{m5.accel_z}"
       else
         puts "  ACC:  unavailable"
       end
@@ -429,14 +429,14 @@ if m5.imu_available?
       # ジャイロ
       # 単位は通常 degree/second (度/秒)
       if m5.gyro_available?
-        puts "  GYRO: #{m5.gx}, #{m5.gy}, #{m5.gz}"
+        puts "  GYRO: #{m5.gyro_x}, #{m5.gyro_y}, #{m5.gyro_z}"
       else
         puts "  GYRO: unavailable"
       end
 
-      # 地磁気 mx, my, mz      
-      if m5.mag_available?
-        puts "  MAG:  #{m5.mx}, #{m5.my}, #{m5.mz}"
+      # 地磁気 mx, my, mz
+      if m5.magnet_available?
+        puts "  MAG:  #{m5.magnet_x}, #{m5.magnet_y}, #{m5.magnet_z}"
       else
         puts "  MAG:  unavailable"
       end
@@ -646,10 +646,10 @@ loop do
   end
 
   if m5.imu_available? && m5.imu_read
-    puts "ACC #{m5.ax}, #{m5.ay}, #{m5.az}"
-    puts "GYR #{m5.gx}, #{m5.gy}, #{m5.gz}"
+    puts "ACC #{m5.accel_x}, #{m5.accel_y}, #{m5.accel_z}"
+    puts "GYR #{m5.gyro_x}, #{m5.gyro_y}, #{m5.gyro_z}"
     if m5.mag_available?
-      puts "MAG #{m5.mx}, #{m5.my}, #{m5.mz}"
+      puts "MAG #{m5.magnet_x}, #{m5.magnet_y}, #{m5.magnet_z}"
     end
   end
 
@@ -945,10 +945,10 @@ end
 # Confirm corrected values.
 20.times do
   if m5.imu_read
-    puts "ACC #{m5.ax}, #{m5.ay}, #{m5.az}"
-    puts "GYR #{m5.gx}, #{m5.gy}, #{m5.gz}"
-    if m5.mag_available?
-      puts "MAG #{m5.mx}, #{m5.my}, #{m5.mz}"
+    puts "ACC #{m5.accel_x}, #{m5.accel_y}, #{m5.accel_z}"
+    puts "GYR #{m5.gyro_x}, #{m5.gyro_y}, #{m5.gyro_z}"
+    if m5.magnet_available?
+      puts "MAG #{m5.magnet_x}, #{m5.magnet_y}, #{m5.magnet_z}"
     end
   end
   sleep 0.1
