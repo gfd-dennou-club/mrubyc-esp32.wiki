@@ -26,7 +26,7 @@
   + [[DeepSleep|Samples_SLEEP]]
   + [[System.restart|Samples_restart]]
   + [[LCDSPI|Sample_LCDSPI]]
-  + [[M5LCD|Samples_M5LCD]]
+  + [[M5Unified|Samples_M5Unified]]
   + [[JSON|Samples_JSON]]
   + [[Matz葉がにロボ (モータードライバ，サーボモータ，ライトセンサ)|Sample_kanirobo]]
   + [[M5stack BALA2 Fire|m5_bala2]]
