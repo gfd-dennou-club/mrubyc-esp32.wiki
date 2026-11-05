@@ -25,6 +25,7 @@
   + [[Time|Samples_Time]]
   + [[DeepSleep|Samples_SLEEP]]
   + [[System.restart|Samples_restart]]
+  + [[LCDSPI|Sample_LCDSPI]]
   + [[M5LCD|Samples_M5LCD]]
   + [[JSON|Samples_JSON]]
   + [[Matz葉がにロボ (モータードライバ，サーボモータ，ライトセンサ)|Sample_kanirobo]]
