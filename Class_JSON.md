@@ -4,7 +4,7 @@ JSON パーサー
 
 ## プリティプリント
 
-### json.pretty_generate
+### JSON.pretty_generate(data)
 
 
 例
@@ -26,18 +26,18 @@ p JSON.pretty_print(json)
 
 ## ハッシュ化
 
-### json = JSON.parser(str)
+### json = JSON.parse(str)
 
 JSON 文字列を解析してハッシュ化する
 
 例
 ```ruby
 str = '{ "Ocean": { "Squid":10, "Octopus":8 } }'
-json = JSON.parser(str)
+json = JSON.parse(str)
 p json
 ```
 
-### json = JSON.parser_first(str)
+### json = JSON.parse_first(str)
 
 途中で切れた JSON 文字列から，先頭の要素だけ取り出す．
 
@@ -53,7 +53,7 @@ str = <<JSON
    "temp": [23
 JSON
  
-json = JSON.parser_first(str) 
+json = JSON.parse_first(str) 
 p json
 ```
 
