@@ -10,8 +10,8 @@ JSON パーサー
 例
 ```ruby
 str = '{ "Ocean": { "Squid":10, "Octopus":8 } }'
-json = JSON.parser(str)
-p json.pretty_print
+json = JSON.parse(str)
+p JSON.pretty_print(json)
 ```
 
 表示
