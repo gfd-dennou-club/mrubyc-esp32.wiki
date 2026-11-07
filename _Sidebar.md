@@ -11,7 +11,6 @@
   + [[SPI|Class_SPI]]
   + [[WiFi|Class_WLAN]]
   + [[Time|Class_Time]]
-  + [[M5LCD|Class_M5LCD]]
   + [[JSON|Class_JSON]]
 + サンプルプログラム
   + [[GPIO|Samples_GPIO]]
