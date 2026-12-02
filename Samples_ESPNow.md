@@ -1,3 +1,55 @@
+## 抜刀ゲーム
+
+### 送信側
+
+```
+player_id = 1
+
+sw = GPIO.new(22, GPIO::IN | GPIO::PULL_UP)
+led = WS2813.new(27, led_count: 1)
+
+# LED 点灯
+led.write_all(r: 40, g: 40, b: 40)
+
+sw_prev = sw.read
+cooldown = 0
+
+espnow = ESPNow.new('send', 'd4:8c:49:e8:86:68')
+
+loop do
+  sw_val = sw.read
+
+  cooldown -= 1 if cooldown > 0
+
+  if cooldown == 0 && sw_val != sw_prev
+    if sw_val == 1
+      # 抜刀
+      espnow.send("#{player_id}P_DRAW")
+    else
+      # 納刀
+      espnow.send("#{player_id}P_SHEATH")
+    end
+
+    sw_prev = sw_val
+    cooldown = 20
+  end
+
+  sleep_ms(2)
+end
+```
+
+### 受信側
+
+```
+espnow = ESPNow.new("recv")
+
+loop do
+  if data = espnow.recv_first
+    puts data
+  end
+  sleep_ms(10)
+end
+```
 
 ## 空気砲の射的ゲーム
 
