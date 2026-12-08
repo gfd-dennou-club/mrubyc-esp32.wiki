@@ -691,28 +691,13 @@ m5 = M5Unified.new(
   clear_display: true
 )
 
-puts "M5Unified initialized"
-puts
-
-# 外部センサー
-# 
-i2c = I2C.new(sda_pin: 2, scl_pin: 1)
-dps310 = DPS310.new(i2c, osr: :x16 )
-3.times do |i|
-  if dps310.read
-    puts "Temp: #{dps310.temperature} C"
-    puts "Pres: #{dps310.pressure / 100.0} hPa"
-  end
-  sleep 1
-end
-
 
 # --------------------------------------------------
 # 画面サイズの取得
 # --------------------------------------------------
 
-screen_width  = m5.width
-screen_height = m5.height
+screen_width  = m5.lcd_width
+screen_height = m5.lcd_height
 
 puts "Display size: #{screen_width} x #{screen_height}"
 
@@ -721,7 +706,7 @@ puts "Display size: #{screen_width} x #{screen_height}"
 # 画面全体を背景色で消去
 # --------------------------------------------------
 
-m5.clear(
+m5.lcd_clear(
   color: [230, 240, 255]
 )
 
@@ -730,7 +715,7 @@ m5.clear(
 # 外枠を描画
 # --------------------------------------------------
 
-m5.rect(
+m5.lcd_rect(
   pos: [0, 0],
   size: [screen_width, screen_height],
   color: [0, 60, 120],
@@ -742,14 +727,14 @@ m5.rect(
 # タイトル部分を塗りつぶす
 # --------------------------------------------------
 
-m5.rect(
+m5.lcd_rect(
   pos: [2, 2],
   size: [124, 20],
   color: [0, 80, 160],
   fill: true
 )
 
-m5.text(
+m5.lcd_text(
   "Matz.ba.Gany ROBO",
   pos: [7, 8],
   pointsize: 8,
@@ -761,7 +746,7 @@ m5.text(
 # 区切り線
 # --------------------------------------------------
 
-m5.line(
+m5.lcd_line(
   pos_start: [4, 26],
   pos_end: [123, 26],
   width: 2,
@@ -774,7 +759,7 @@ m5.line(
 # --------------------------------------------------
 
 # 塗りつぶした円
-m5.circle(
+m5.lcd_circle(
   pos: [25, 52],
   radius: 16,
   color: [255, 80, 80],
@@ -782,7 +767,7 @@ m5.circle(
 )
 
 # 円周だけの円
-m5.circle(
+m5.lcd_circle(
   pos: [67, 52],
   radius: 16,
   color: [0, 100, 220],
@@ -790,7 +775,7 @@ m5.circle(
 )
 
 # 小さい塗りつぶし円
-m5.circle(
+m5.lcd_circle(
   pos: [105, 52],
   radius: 10,
   color: [50, 190, 80],
@@ -802,21 +787,21 @@ m5.circle(
 # 太さの異なる線
 # --------------------------------------------------
 
-m5.line(
+m5.lcd_line(
   pos_start: [8, 77],
   pos_end: [120, 77],
   width: 1,
   color: [0, 0, 0]
 )
 
-m5.line(
+m5.lcd_line(
   pos_start: [8, 83],
   pos_end: [120, 83],
   width: 3,
   color: [255, 100, 0]
 )
 
-m5.line(
+m5.lcd_line(
   pos_start: [8, 91],
   pos_end: [120, 91],
   width: 5,
@@ -829,20 +814,20 @@ m5.line(
 # --------------------------------------------------
 
 # 星のような模様をpixelで描く
-m5.pixel(pos:[8, 103], color:[255, 0, 0])
-m5.pixel(pos:[9, 102], color:[255, 0, 0])
-m5.pixel(pos:[9, 103], color:[255, 0, 0])
-m5.pixel(pos:[9, 104], color:[255, 0, 0])
-m5.pixel(pos:[10, 103], color:[255, 0, 0])
+m5.lcd_pixel(pos:[8, 103], color:[255, 0, 0])
+m5.lcd_pixel(pos:[9, 102], color:[255, 0, 0])
+m5.lcd_pixel(pos:[9, 103], color:[255, 0, 0])
+m5.lcd_pixel(pos:[9, 104], color:[255, 0, 0])
+m5.lcd_pixel(pos:[10, 103], color:[255, 0, 0])
 
 
 # --------------------------------------------------
 # 画面サイズを表示
 # --------------------------------------------------
 
-m5.text(
+m5.lcd_text(
   "#{screen_width}x#{screen_height}",
-  pos: [18, 100],
+  pos: [8, 8],
   pointsize: 8,
   color: [0, 0, 0]
 )
@@ -852,7 +837,7 @@ m5.text(
 # 背景色付き文字列
 # --------------------------------------------------
 
-m5.text(
+m5.lcd_text(
   "READY",
   pos: [80, 100],
   pointsize: 8,
@@ -865,82 +850,159 @@ m5.text(
 # 画面下部
 # --------------------------------------------------
 
-m5.rect(
+m5.lcd_rect(
   pos: [2, 116],
   size: [124, 10],
   color: [0, 40, 80],
   fill: true
 )
 
-m5.text(
+m5.lcd_text(
   "mruby/c + M5GFX",
   pos: [13, 117],
   pointsize: 8,
   color: [255, 255, 255]
 )
 
-``` 
+
+# ------------------------------------------------------------
+# 9. バッテリー・電源情報
+# ------------------------------------------------------------
+
+puts "--------------------------------"
+puts "9. Power and battery"
+puts "--------------------------------"
+
+puts "battery level:   #{m5.battery_level} %"
+puts "battery voltage: #{m5.battery_voltage} mV"
+puts "battery current: #{m5.battery_current} mA"
+puts "charging:        #{m5.battery_charging?}"
+puts
 
 
-## IMU 校正
+# ------------------------------------------------------------
+# 11. Speaker
+# ------------------------------------------------------------
 
-### 校正中の動かし方
+# ------------------------------------------------------------
+# 12. IMU
+# ------------------------------------------------------------
 
-ジャイロ；静かな机の上へ本体を置き、動かさずに保持します。ジャイロは静止時に各軸が0度毎秒になるよう補正します。
+puts "--------------------------------"
+puts "12. IMU"
+puts "--------------------------------"
 
-加速度：本体の各面を順番に下へ向け、静止させます。各方向で約2秒保持するのが目安です。M5Unifiedの公式例も、できるだけ多くの面を下にして静止させることを推奨しています。
+if m5.imu_available?
+  puts "IMU: available"
 
-地磁気：地磁気センサを搭載している場合は、本体をゆっくり多方向へ回転させます。
+  10.times do |i|
+    if m5.imu_read
+      puts "sample #{i + 1}"
 
+      # 加速度 accel_x, accel_y, accel_z
+      # 単位は通常 g. 1 g は地球の重力加速度 9.8 m/s^2
+      if m5.imu_accel_available?
+        puts "  ACC:  #{m5.imu_accel_x}, #{m5.imu_accel_y}, #{m5.imu_accel_z}"
+      else
+        puts "  ACC:  unavailable"
+      end
 
-```
- M5Unified IMU calibration sample
-m5 = M5Unified.new(
-  rotation: 1,
-  imu: true,
-  rtc: false,
-  speaker: false,
-  microphone: false
-)
+      # ジャイロ
+      # 単位は通常 degree/second (度/秒)
+      if m5.imu_gyro_available?
+        puts "  GYRO: #{m5.imu_gyro_x}, #{m5.imu_gyro_y}, #{m5.imu_gyro_z}"
+      else
+        puts "  GYRO: unavailable"
+      end
 
-unless m5.imu_available?
-  puts "IMU is not available"
-  exit
-end
+      # 地磁気 mx, my, mz
+      if m5.imu_magnet_available?
+        puts "  MAG:  #{m5.imu_magnet_x}, #{m5.imu_magnet_y}, #{m5.imu_magnet_z}"
+      else
+        puts "  MAG:  unavailable"
+      end
 
-puts "IMU calibration starts"
-puts "1. Keep the unit still for gyro calibration"
-puts "2. Put each face down and hold for about 2 seconds"
-puts "3. Slowly rotate in several directions if a magnetometer is present"
-
-# 64 is the strength used by the official M5Unified example.
-m5.imu_calibration_start(
-  accel: 64,
-  gyro: 64,
-  mag: 64
-)
-
-# About 15 seconds at 100 Hz.
-1_500.times do
-  m5.imu_calibration_update
-  sleep 0.01
-end
-
-if m5.imu_calibration_finish(save: true)
-  puts "Calibration completed and saved to NVS"
-else
-  puts "Calibration save failed"
-end
-
-# Confirm corrected values.
-20.times do
-  if m5.imu_read
-    puts "ACC #{m5.accel_x}, #{m5.accel_y}, #{m5.accel_z}"
-    puts "GYR #{m5.gyro_x}, #{m5.gyro_y}, #{m5.gyro_z}"
-    if m5.magnet_available?
-      puts "MAG #{m5.magnet_x}, #{m5.magnet_y}, #{m5.magnet_z}"
+      puts "  TEMP: #{m5.imu_temperature}"
+    else
+      puts "IMU read failed"
     end
+
+    sleep 0.2
   end
-  sleep 0.1
+else
+  puts "IMU: not available"
 end
+
+puts
+
+# ------------------------------------------------------------
+# 14. Button
+# ------------------------------------------------------------
+
+puts "--------------------------------"
+puts "14. Buttons"
+puts "--------------------------------"
+puts "Press the A, B, C, and Power buttons for 10 seconds"
+
+m5.lcd_clear(
+  color: [240, 240, 240]
+)
+
+m5.lcd_text(
+  "Button test",
+  pos: [10, 10],
+  pointsize: 8,
+  color: [0, 0, 0]
+)
+
+# 約10秒間テストする
+# 500回 × 0.02秒 = 約10秒
+500.times do
+  # ボタンイベントの状態を更新
+  m5.button_read
+
+  # Button A
+  if m5.button_a_was_pressed?
+    puts "Button A: pressed"
+
+    m5.lcd_text(
+      "Button A",
+      pos: [10, 30],
+      pointsize: 8,
+      color: [255, 255, 255],
+      background: [0, 100, 200]
+    )
+  end
+
+  if m5.button_a_was_released?
+    puts "Button A: released"
+  end
+
+  if m5.button_a_clicked?
+    puts "Button A: clicked"
+  end
+
+  sleep 0.02
+end
+
+
+# ------------------------------------------------------------
+# 終了画面
+# ------------------------------------------------------------
+
+m5.lcd_clear(
+  color: [20, 70, 130]
+)
+
+m5.lcd_text(
+  "TEST COMPLETE",
+  pos: [10, 30],
+  pointsize: 8,
+  color: [255, 255, 255]
+)
+
+puts
+puts "================================"
+puts " All tests completed"
+puts "================================"
 ```
