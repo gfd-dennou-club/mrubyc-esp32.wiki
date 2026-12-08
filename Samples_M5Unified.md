@@ -21,11 +21,6 @@ M5 stack Basic は I2C センサー使えない → 画面は LCDSPI クラス�
 #   3 = Power Button
 # ============================================================
 
-# 現状では，SPI.new は M5Unified.new より先に行わないといけない
-spi = SPI.new(miso_pin:38, mosi_pin:23, clk_pin:18)     # M5 stack Core2
-#spi = SPI.new(miso_pin:19, mosi_pin:23, clk_pin:18)      # M5 stack Basic
-sdspi = SDSPI.new(spi, cs_pin:4, mount_point:'/sdcard')  # M5 stack Basic, Core2
-
 # ------------------------------------------------------------
 # 初期化
 # ------------------------------------------------------------
@@ -43,21 +38,14 @@ m5 = M5Unified.new(
   output_power: true,
   clear_display: true
 )
+=begin
+spi = SPI.new(miso_pin:38, mosi_pin:23, sclk_pin:18)     # M5 stack Core2
+#spi = SPI.new(miso_pin:19, mosi_pin:23, sclk_pin:18)    # M5 stack Basic
+sdspi = SDSPI.new(spi, cs_pin:4, mount_point:'/sdcard')  # M5 stack Basic, Core2
+
 
 puts "M5Unified initialized"
 puts
-
-# 外部センサー
-# 
-i2c = I2C.new(sda_pin: 32, scl_pin: 33)
-dps310 = DPS310.new(i2c, osr: :x16 )
-3.times do |i|
-  if dps310.read
-    puts "Temp: #{dps310.temperature} C"
-    puts "Pres: #{dps310.pressure / 100.0} hPa"
-  end
-  sleep 1
-end
 
 puts "-----ファイル出力-----"
 f1 = File.open("/sdcard/herohero.txt", "w") #新規作成
@@ -106,7 +94,7 @@ puts ""
 
 # Clear up.
 sdspi.umount()
-
+=end
 # ------------------------------------------------------------
 # 1. ボード情報
 # ------------------------------------------------------------
@@ -127,8 +115,8 @@ puts "--------------------------------"
 puts "2. Display size"
 puts "--------------------------------"
 
-screen_width  = m5.width
-screen_height = m5.height
+screen_width  = m5.lcd_width
+screen_height = m5.lcd_height
 
 puts "width:  #{screen_width}"
 puts "height: #{screen_height}"
@@ -143,7 +131,7 @@ puts "--------------------------------"
 puts "3. clear"
 puts "--------------------------------"
 
-m5.clear(
+m5.lcd_clear(
   color: [235, 242, 250]
 )
 
@@ -160,7 +148,7 @@ puts "4. rect"
 puts "--------------------------------"
 
 # 画面外枠
-m5.rect(
+m5.lcd_rect(
   pos: [0, 0],
   size: [screen_width, screen_height],
   color: [0, 60, 120],
@@ -168,7 +156,7 @@ m5.rect(
 )
 
 # 塗りつぶし矩形
-m5.rect(
+m5.lcd_rect(
   pos: [10, 10],
   size: [100, 40],
   color: [0, 90, 180],
@@ -176,7 +164,7 @@ m5.rect(
 )
 
 # 枠線のみ
-m5.rect(
+m5.lcd_rect(
   pos: [120, 10],
   size: [100, 40],
   color: [220, 60, 60],
@@ -196,7 +184,7 @@ puts "5. line"
 puts "--------------------------------"
 
 # 1ピクセル
-m5.line(
+m5.lcd_line(
   pos_start: [10, 65],
   pos_end: [screen_width - 10, 65],
   width: 1,
@@ -204,7 +192,7 @@ m5.line(
 )
 
 # 3ピクセル
-m5.line(
+m5.lcd_line(
   pos_start: [10, 75],
   pos_end: [screen_width - 10, 75],
   width: 3,
@@ -212,7 +200,7 @@ m5.line(
 )
 
 # 5ピクセルの斜線
-m5.line(
+m5.lcd_line(
   pos_start: [10, 90],
   pos_end: [screen_width - 10, 130],
   width: 5,
@@ -232,7 +220,7 @@ puts "6. circle"
 puts "--------------------------------"
 
 # 塗りつぶし円
-m5.circle(
+m5.lcd_circle(
   pos: [45, 155],
   radius: 20,
   color: [255, 80, 80],
@@ -240,7 +228,7 @@ m5.circle(
 )
 
 # 円周
-m5.circle(
+m5.lcd_circle(
   pos: [100, 155],
   radius: 20,
   color: [0, 100, 220],
@@ -264,27 +252,27 @@ pixel_color = [0, 140, 40]
 pixel_x = 150
 pixel_y = 155
 
-m5.pixel(
+m5.lcd_pixel(
   pos: [pixel_x, pixel_y],
   color: pixel_color
 )
 
-m5.pixel(
+m5.lcd_pixel(
   pos: [pixel_x - 1, pixel_y],
   color: pixel_color
 )
 
-m5.pixel(
+m5.lcd_pixel(
   pos: [pixel_x + 1, pixel_y],
   color: pixel_color
 )
 
-m5.pixel(
+m5.lcd_pixel(
   pos: [pixel_x, pixel_y - 1],
   color: pixel_color
 )
 
-m5.pixel(
+m5.lcd_pixel(
   pos: [pixel_x, pixel_y + 1],
   color: pixel_color
 )
@@ -301,14 +289,14 @@ puts "--------------------------------"
 puts "8. text"
 puts "--------------------------------"
 
-m5.text(
+m5.lcd_text(
   "M5Unified",
   pos: [15, 185],
   pointsize: 20,
   color: [0, 0, 0]
 )
 
-m5.text(
+m5.lcd_text(
   "mruby/c",
   pos: [15, 212],
   pointsize: 16,
@@ -331,7 +319,7 @@ puts "--------------------------------"
 puts "battery level:   #{m5.battery_level} %"
 puts "battery voltage: #{m5.battery_voltage} mV"
 puts "battery current: #{m5.battery_current} mA"
-puts "charging:        #{m5.charging?}"
+puts "charging:        #{m5.battery_charging?}"
 puts
 
 
@@ -382,16 +370,19 @@ puts "--------------------------------"
 if m5.speaker_available?
   puts "Speaker: available"
 
-  m5.speaker_volume = 80
+  m5.speaker_set_volume( 20 ) # 80% 音量
 
-  m5.tone(523, 150)   # C5, 150ms
+  m5.speaker_tone(frequency: 523, duration: 1000)   # C5, 150ms
   sleep 0.2
 
-  m5.tone(659, 150)   # E5, 150ms
+  m5.speaker_note(note: "C", duration: 500, octave: 4)
   sleep 0.2
-
-  m5.tone(784, 250)   # G5, 250ms
-  sleep 0.3
+  m5.speaker_note(note: "D", duration: 500, octave: 4)
+  sleep 0.2
+  m5.speaker_note(note: "E", duration: 500, octave: 4)
+  sleep 0.2
+  m5.speaker_note(note: "F", duration: 500, octave: 4)
+  sleep 1
 
   m5.speaker_stop
 
@@ -420,28 +411,28 @@ if m5.imu_available?
 
       # 加速度 accel_x, accel_y, accel_z
       # 単位は通常 g. 1 g は地球の重力加速度 9.8 m/s^2
-      if m5.accel_available?
-        puts "  ACC:  #{m5.accel_x}, #{m5.accel_y}, #{m5.accel_z}"
+      if m5.imu_accel_available?
+        puts "  ACC:  #{m5.imu_accel_x}, #{m5.imu_accel_y}, #{m5.imu_accel_z}"
       else
         puts "  ACC:  unavailable"
       end
 
       # ジャイロ
       # 単位は通常 degree/second (度/秒)
-      if m5.gyro_available?
-        puts "  GYRO: #{m5.gyro_x}, #{m5.gyro_y}, #{m5.gyro_z}"
+      if m5.imu_gyro_available?
+        puts "  GYRO: #{m5.imu_gyro_x}, #{m5.imu_gyro_y}, #{m5.imu_gyro_z}"
       else
         puts "  GYRO: unavailable"
       end
 
       # 地磁気 mx, my, mz
-      if m5.magnet_available?
-        puts "  MAG:  #{m5.magnet_x}, #{m5.magnet_y}, #{m5.magnet_z}"
+      if m5.imu_magnet_available?
+        puts "  MAG:  #{m5.imu_magnet_x}, #{m5.imu_magnet_y}, #{m5.imu_magnet_z}"
       else
         puts "  MAG:  unavailable"
       end
 
-      puts "  TEMP: #{m5.temperature}"
+      puts "  TEMP: #{m5.imu_temperature}"
     else
       puts "IMU read failed"
     end
@@ -468,11 +459,11 @@ if m5.touch_available?
   puts "Touch the screen for 10 seconds"
 
   # タッチテスト用画面
-  m5.clear(
+  m5.lcd_clear(
     color: [255, 255, 255]
   )
 
-  m5.text(
+  m5.lcd_text(
     "Touch test",
     pos: [10, 10],
     pointsize: 18,
@@ -491,7 +482,7 @@ if m5.touch_available?
       x = m5.touch_x
       y = m5.touch_y
 
-      m5.circle(
+      m5.lcd_circle(
         pos: [x, y],
         radius: 3,
         color: [255, 0, 0],
@@ -527,50 +518,107 @@ puts
 puts "--------------------------------"
 puts "14. Buttons"
 puts "--------------------------------"
+puts "Press the A, B, C, and Power buttons for 10 seconds"
 
-puts "Press buttons for 10 seconds"
-puts "Button IDs: 0=A, 1=B, 2=C, 3=Power"
-
-m5.clear(
+m5.lcd_clear(
   color: [240, 240, 240]
 )
 
-m5.text(
+m5.lcd_text(
   "Button test",
   pos: [10, 10],
   pointsize: 18,
   color: [0, 0, 0]
 )
 
+# 約10秒間テストする
 # 500回 × 0.02秒 = 約10秒
 500.times do
   # ボタンイベントの状態を更新
-  m5.update
+  m5.button_read
 
-  4.times do |button_id|
-    if m5.button_was_pressed?(button_id)
-      puts "button #{button_id}: pressed"
+  # Button A
+  if m5.button_a_was_pressed?
+    puts "Button A: pressed"
 
-      m5.text(
-        "Button #{button_id}",
-        pos: [10, 50 + button_id * 28],
-        pointsize: 16,
-        color: [255, 255, 255],
-        background: [0, 100, 200]
-      )
-    end
+    m5.lcd_text(
+      "Button A",
+      pos: [10, 50],
+      pointsize: 16,
+      color: [255, 255, 255],
+      background: [0, 100, 200]
+    )
+  end
 
-    if m5.button_was_released?(button_id)
-      puts "button #{button_id}: released"
-    end
+  if m5.button_a_was_released?
+    puts "Button A: released"
+  end
 
-    if m5.button_clicked?(button_id)
-      puts "button #{button_id}: clicked"
-    end
+  if m5.button_a_clicked?
+    puts "Button A: clicked"
+  end
 
-    if m5.button_pressed_for?(button_id, 1000)
-      puts "button #{button_id}: held for 1 second"
-    end
+  # Button B
+  if m5.button_b_was_pressed?
+    puts "Button B: pressed"
+
+    m5.lcd_text(
+      "Button B",
+      pos: [10, 78],
+      pointsize: 16,
+      color: [255, 255, 255],
+      background: [0, 100, 200]
+    )
+  end
+
+  if m5.button_b_was_released?
+    puts "Button B: released"
+  end
+
+  if m5.button_b_clicked?
+    puts "Button B: clicked"
+  end
+
+  # Button C
+  if m5.button_c_was_pressed?
+    puts "Button C: pressed"
+
+    m5.lcd_text(
+      "Button C",
+      pos: [10, 106],
+      pointsize: 16,
+      color: [255, 255, 255],
+      background: [0, 100, 200]
+    )
+  end
+
+  if m5.button_c_was_released?
+    puts "Button C: released"
+  end
+
+  if m5.button_c_clicked?
+    puts "Button C: clicked"
+  end
+
+  # Power button
+  if m5.button_power_was_pressed?
+    puts "Power button: pressed"
+
+    m5.lcd_text(
+      "Power",
+      pos: [10, 134],
+      pointsize: 16,
+      color: [255, 255, 255],
+      background: [0, 100, 200]
+    )
+  end
+
+  if m5.button_power_was_released?
+    puts "Power button: released"
+  end
+
+  if m5.button_power_clicked?
+    puts "Power button: clicked"
   end
 
   sleep 0.02
@@ -581,18 +629,18 @@ end
 # 終了画面
 # ------------------------------------------------------------
 
-m5.clear(
+m5.lcd_clear(
   color: [20, 70, 130]
 )
 
-m5.text(
+m5.lcd_text(
   "TEST COMPLETE",
   pos: [20, 80],
   pointsize: 24,
   color: [255, 255, 255]
 )
 
-m5.text(
+m5.lcd_text(
   "See serial log",
   pos: [45, 120],
   pointsize: 16,
@@ -603,64 +651,6 @@ puts
 puts "================================"
 puts " All tests completed"
 puts "================================"
-
-=begin
-
-# Core2 / CoreS3 / AtomS3 / AtomS3R example
-
-m5 = M5Unified.new(
-  rotation: 1,
-  imu: true,
-  rtc: true,
-  speaker: true,
-  microphone: false,
-  output_power: true,
-  clear_display: true
-)
-
-m5.clear(color: [245, 245, 245])
-m5.text("M5Unified + mruby/c", pos: [8, 8], pointsize: 16, color: [0, 0, 0])
-
-
-i2c = I2C.new(sda_pin: 32 , scl_pin: 33 )
-
-dps310 = DPS310.new(i2c, osr: :x16 )
-
-2.times do |i|
-  if dps310.read
-    puts "Temp: #{dps310.temperature} C"
-    puts "Pres: #{dps310.pressure / 100.0} hPa"
-  end
-  sleep 1
-end
-
-
-loop do
-  m5.update
-
-  if m5.touch_available?
-    m5.touch_read
-    if m5.touching?
-      m5.circle(pos: [m5.touch_x, m5.touch_y], radius: 3, color: [255, 0, 0])
-    end
-  end
-
-  if m5.imu_available? && m5.imu_read
-    puts "ACC #{m5.accel_x}, #{m5.accel_y}, #{m5.accel_z}"
-    puts "GYR #{m5.gyro_x}, #{m5.gyro_y}, #{m5.gyro_z}"
-    if m5.mag_available?
-      puts "MAG #{m5.magnet_x}, #{m5.magnet_y}, #{m5.magnet_z}"
-    end
-  end
-
-  # Button IDs: 0=A, 1=B, 2=C, 3=Power
-  if m5.button_was_pressed?(0)
-    m5.tone(880, 100) if m5.speaker_available?
-  end
-
-  sleep 0.5
-end
-=end
 ```
 
 ## 小型サイズ (ATOM S3R) のディスプレイ確認用
